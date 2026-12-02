@@ -48,6 +48,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="StudentAccountTSTU.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="StudentAccountTSTU.Crypto">
       <HintPath>..\libs\StudentAccountTSTU.Crypto.dll</HintPath>
     </Reference>
