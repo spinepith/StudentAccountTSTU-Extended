@@ -23,6 +23,7 @@ internal partial class MainViewModel : ViewModelBase {
     private readonly Dictionary<string, Task?> _activeLoadingTasks = new();
     private readonly IHttpService _httpService;
     private readonly WebAccount.WebAccount _webAccount;
+    private readonly MarksChangeTracker? _marksChangeTracker;
 
 
     [ObservableProperty]
@@ -34,6 +35,8 @@ internal partial class MainViewModel : ViewModelBase {
     [ObservableProperty]
     private int _currentPageIndex;
 
+    public int UnseenMarksCount => _marksChangeTracker?.UnseenCount ?? 0;
+
     public Settings Settings => _settings;
 
     internal MainViewModel() {
@@ -42,6 +45,15 @@ internal partial class MainViewModel : ViewModelBase {
         _httpService = App.Services.GetRequiredService<IHttpService>();
         _webAccount = App.Services.GetRequiredService<WebAccount.WebAccount>();
         App.Services.GetRequiredService<StudentProfileStore>();
+
+        _marksChangeTracker = App.Services.GetService<MarksChangeTracker>();
+        if (_marksChangeTracker is not null) {
+            _marksChangeTracker.PropertyChanged += (_, e) => {
+                if (e.PropertyName is nameof(MarksChangeTracker.UnseenCount) or nameof(MarksChangeTracker.HasUnseenChanges))
+                    OnPropertyChanged(nameof(UnseenMarksCount));
+            };
+            _ = _marksChangeTracker.InitializeAsync();
+        }
 
         CurrentPage = new LoginViewModel(this, _settings, _webAccount);
     }
