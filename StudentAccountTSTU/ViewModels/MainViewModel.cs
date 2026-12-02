@@ -90,9 +90,9 @@ internal partial class MainViewModel : ViewModelBase {
         CurrentPageIndex = 0;
         CurrentPage = new LoginViewModel(this, _settings, _webAccount);
         await FileStorage.RemoveDirectoryAsync("Data");
-        var snapshotStore = App.Services?.GetService<ISnapshotStore>();
-        if (snapshotStore is not null)
-            await snapshotStore.ClearAsync();
+        var tracker = App.Services?.GetService<MarksChangeTracker>();
+        if (tracker is not null)
+            await tracker.ClearAllAsync();
     }
 
     internal void NavigateToPage(int index) {

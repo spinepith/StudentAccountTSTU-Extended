@@ -39,6 +39,8 @@ namespace StudentAccountTSTU {
                     : new FileKeyValueStorage()
             );
             services.AddSingleton<ISnapshotStore, KeyValueSnapshotStore>();
+            services.AddSingleton<MarksDiffService>();
+            services.AddSingleton<MarksChangeTracker>();
 
             services.AddSingleton<WebAccount.WebAccount>(
                 provider => {
