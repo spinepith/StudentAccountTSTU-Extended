@@ -122,4 +122,7 @@ internal partial class BrowserStorage : IStorage {
 
     [JSImport("setLocalStorageItem", "app_storage.js")]
     public static partial void SetLocalStorageItem(string key, string value);
+
+    [JSImport("removeLocalStorageItem", "app_storage.js")]
+    public static partial void RemoveLocalStorageItem(string key);
 }
