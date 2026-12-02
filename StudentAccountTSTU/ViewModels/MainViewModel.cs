@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Services;
+using StudentAccountTSTU.Services.Notifications;
 using StudentAccountTSTU.Services.Storage;
 using StudentAccountTSTU.Stores;
 using StudentAccountTSTU.ViewModels.SettingsViewModels;
@@ -89,6 +90,9 @@ internal partial class MainViewModel : ViewModelBase {
         CurrentPageIndex = 0;
         CurrentPage = new LoginViewModel(this, _settings, _webAccount);
         await FileStorage.RemoveDirectoryAsync("Data");
+        var snapshotStore = App.Services?.GetService<ISnapshotStore>();
+        if (snapshotStore is not null)
+            await snapshotStore.ClearAsync();
     }
 
     internal void NavigateToPage(int index) {
