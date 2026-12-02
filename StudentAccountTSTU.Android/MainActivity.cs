@@ -22,6 +22,7 @@ namespace StudentAccountTSTU.Android {
             base.OnCreate(savedInstanceState);
 
             StudentAccountTSTU.PlatformHooks.NotificationServiceFactory = () => new AndroidNotificationService(this);
+            AndroidMarksRefreshJobService.Schedule(this);
 
             if (System.OperatingSystem.IsAndroidVersionAtLeast(33) &&
                 CheckSelfPermission(global::Android.Manifest.Permission.PostNotifications) != Permission.Granted) {
