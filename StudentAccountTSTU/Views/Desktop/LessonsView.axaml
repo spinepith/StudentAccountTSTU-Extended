@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:models="using:StudentAccountTSTU.Models"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Desktop.LessonsView"
@@ -37,7 +38,24 @@
                            IsVisible="{CompiledBinding Lessons, Converter={x:Static ObjectConverters.IsNull}}"/>
 
                 <ScrollViewer Grid.Row="1" IsVisible="{CompiledBinding Lessons, Converter={x:Static ObjectConverters.IsNotNull}}">
-                     <ItemsControl ItemsSource="{CompiledBinding Lessons}">
+                    <StackPanel Spacing="8">
+                        <Border Background="#20FFFFFF"
+                                CornerRadius="20"
+                                Padding="12"
+                                IsVisible="{CompiledBinding HasUnseenChanges}">
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="Label" Text="ЧТО НОВОГО" FontSize="14"/>
+                                <ItemsControl ItemsSource="{CompiledBinding UnseenChanges}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="models:MarkChange">
+                                            <TextBlock Text="{CompiledBinding DisplayText}" TextWrapping="Wrap" Margin="0,2"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <ItemsControl ItemsSource="{CompiledBinding Lessons}">
 
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="x:String">
@@ -57,7 +75,8 @@
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
 
-                    </ItemsControl>
+                        </ItemsControl>
+                    </StackPanel>
                  </ScrollViewer>
 
                  <Button Grid.Row="2" VerticalAlignment="Stretch" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
