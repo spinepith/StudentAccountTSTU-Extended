@@ -12,6 +12,8 @@ using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Services;
+using StudentAccountTSTU.Services.Notifications;
+using StudentAccountTSTU.Services.Storage;
 using StudentAccountTSTU.Stores;
 using StudentAccountTSTU.ViewModels;
 using StudentAccountTSTU.Views.Desktop;
@@ -31,6 +33,12 @@ namespace StudentAccountTSTU {
 
             services.AddSingleton<WebAccount.Interfaces.IHttpService, HttpService>();
             services.AddSingleton<Settings>(provider => Settings.Load());
+            services.AddSingleton<IKeyValueStorage>(
+                _ => OperatingSystem.IsBrowser()
+                    ? new BrowserKeyValueStorage()
+                    : new FileKeyValueStorage()
+            );
+            services.AddSingleton<ISnapshotStore, KeyValueSnapshotStore>();
 
             services.AddSingleton<WebAccount.WebAccount>(
                 provider => {
