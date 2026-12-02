@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -89,9 +90,14 @@ internal partial class MainViewModel : ViewModelBase {
         IsAuthenticated = true;
         CurrentPageIndex = 0;
         NavigateToPage(CurrentPageIndex);
+
+        if (OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() || OperatingSystem.IsLinux())
+            App.Services?.GetService<MarksRefreshService>()?.StartPeriodicRefresh(TimeSpan.FromMinutes(30));
     }
 
     internal async Task Logout() {
+        App.Services?.GetService<MarksRefreshService>()?.StopPeriodicRefresh();
+
         if (_httpService is HttpService httpService) {
             httpService.Cts.Cancel();
             httpService.Cts.Dispose();

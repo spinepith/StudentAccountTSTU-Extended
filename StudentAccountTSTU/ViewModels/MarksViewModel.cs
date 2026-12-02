@@ -122,7 +122,12 @@ internal partial class MarksViewModel : ViewModelBase {
     private async Task SaveMarksSnapshotAsync(List<Marks.Lesson> lessonsData) {
         var tracker = App.Services?.GetService<MarksChangeTracker>();
         if (tracker is not null) {
-            await tracker.ProcessFetchedLessonsAsync(lessonsData, CurrentUserName, isPartialSubject: _lessonName is not "Все");
+            var changes = await tracker.ProcessFetchedLessonsAsync(lessonsData, CurrentUserName, isPartialSubject: _lessonName is not "Все");
+            if (changes.Count > 0) {
+                var refreshService = App.Services?.GetService<MarksRefreshService>();
+                if (refreshService is not null)
+                    await refreshService.NotifyChangesAsync(changes);
+            }
             return;
         }
 
