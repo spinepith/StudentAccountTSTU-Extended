@@ -67,7 +67,26 @@
                 </RadioButton>
 
                 <RadioButton x:Name="MarksButton" Classes="Page" GroupName="Menu" Padding="4" IsChecked="False" IsHitTestVisible="False">
-                    <Svg Path="/Assets/UI/marks_BORDER.svg"/>
+                    <Grid>
+                        <Svg Path="/Assets/UI/marks_BORDER.svg"/>
+                        <Border x:Name="MarksBadge"
+                                IsVisible="False"
+                                Background="#FF4D4F"
+                                CornerRadius="8"
+                                MinWidth="16"
+                                Height="16"
+                                Padding="4,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Margin="0,2,2,0">
+                            <TextBlock x:Name="MarksBadgeText"
+                                       Foreground="White"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
                 </RadioButton>
 
                 <RadioButton x:Name="ScheduleButton" Classes="Page" GroupName="Menu" Padding="4" IsChecked="False" IsHitTestVisible="False">

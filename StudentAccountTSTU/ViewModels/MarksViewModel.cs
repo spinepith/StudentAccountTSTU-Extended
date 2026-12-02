@@ -6,6 +6,10 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
+using StudentAccountTSTU.Models;
+using StudentAccountTSTU.Services.Notifications;
 using StudentAccountTSTU.Services.Storage;
 
 using WebAccount.Models;
@@ -104,12 +108,44 @@ internal partial class MarksViewModel : ViewModelBase {
         }
 
         if (lessonsData is not null) {
+            CurrentUserName ??= await _webAccount.GetUserNameAsync();
+            await SaveMarksSnapshotAsync(lessonsData);
+
             Marks = ConvertToWrappedMarks(lessonsData);
             if (_lessonName is not "Все") {
                 var filePath = Path.Combine(marksDirectory, $"{_lessonName}.json");
                 await UpdateLastModifiedDate(filePath);
             }
         }
+    }
+
+    private async Task SaveMarksSnapshotAsync(List<Marks.Lesson> lessonsData) {
+        var tracker = App.Services?.GetService<MarksChangeTracker>();
+        if (tracker is not null) {
+            var changes = await tracker.ProcessFetchedLessonsAsync(lessonsData, CurrentUserName, isPartialSubject: _lessonName is not "Все");
+            if (changes.Count > 0) {
+                var refreshService = App.Services?.GetService<MarksRefreshService>();
+                if (refreshService is not null)
+                    await refreshService.NotifyChangesAsync(changes);
+            }
+            return;
+        }
+
+        var snapshotStore = App.Services?.GetService<ISnapshotStore>();
+        if (snapshotStore is null)
+            return;
+
+        var fetchedSnapshot = MarksSnapshot.FromLessons(lessonsData, CurrentUserName);
+        if (fetchedSnapshot.Subjects.Count == 0)
+            return;
+
+        if (_lessonName is not "Все") {
+            var existing = await snapshotStore.GetLatestSnapshotAsync();
+            if (existing is not null)
+                fetchedSnapshot = existing.MergeWith(fetchedSnapshot);
+        }
+
+        await snapshotStore.SaveSnapshotAsync(fetchedSnapshot);
     }
 
     private List<LessonMarkWrapper> ConvertToWrappedMarks(List<Marks.Lesson> lessons) {

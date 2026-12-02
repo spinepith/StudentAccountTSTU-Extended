@@ -52,6 +52,13 @@
                                 </Grid>
                             </Button>
 
+                            <Button Classes="SettingsRadioButton" Command="{CompiledBinding ToggleNotificationsCommand}" IsVisible="{CompiledBinding ShowNotificationsSetting}">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <TextBlock Grid.Column="0" Text="{x:Static pages:SettingsPages.Notifications}" VerticalAlignment="Center"/>
+                                    <ToggleSwitch Grid.Column="1" IsChecked="{CompiledBinding Settings.NotificationsEnabled}" OffContent="" OnContent="" IsHitTestVisible="False"/>
+                                </Grid>
+                            </Button>
+
                             <Button Classes="SettingsButton" Command="{CompiledBinding ShowRemoveSavedDataButtonCommand}" CommandParameter="{x:Static pages:SettingsPages.CustomSchedule}">
                                 <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
                                     <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{x:Static pages:SettingsPages.RemoveData}" VerticalAlignment="Center"/>

@@ -12,6 +12,8 @@ using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Services;
+using StudentAccountTSTU.Services.Notifications;
+using StudentAccountTSTU.Services.Storage;
 using StudentAccountTSTU.Stores;
 using StudentAccountTSTU.ViewModels;
 using StudentAccountTSTU.Views.Desktop;
@@ -31,6 +33,27 @@ namespace StudentAccountTSTU {
 
             services.AddSingleton<WebAccount.Interfaces.IHttpService, HttpService>();
             services.AddSingleton<Settings>(provider => Settings.Load());
+            services.AddSingleton<IKeyValueStorage>(
+                _ => OperatingSystem.IsBrowser()
+                    ? new BrowserKeyValueStorage()
+                    : new FileKeyValueStorage()
+            );
+            services.AddSingleton<ISnapshotStore, KeyValueSnapshotStore>();
+            services.AddSingleton<MarksDiffService>();
+            services.AddSingleton<MarksChangeTracker>();
+            services.AddSingleton<INotificationService>(
+                _ => OperatingSystem.IsBrowser()
+                    ? new NoOpNotificationService()
+                    : PlatformHooks.NotificationServiceFactory?.Invoke() ?? new NoOpNotificationService()
+            );
+            services.AddSingleton<MarksRefreshService>(
+                provider => new MarksRefreshService(
+                    provider.GetRequiredService<WebAccount.WebAccount>(),
+                    provider.GetRequiredService<Settings>(),
+                    provider.GetRequiredService<MarksChangeTracker>(),
+                    provider.GetRequiredService<INotificationService>()
+                )
+            );
 
             services.AddSingleton<WebAccount.WebAccount>(
                 provider => {
@@ -70,5 +93,6 @@ namespace StudentAccountTSTU {
 
     public static class PlatformHooks {
         public static System.Func<System.Threading.Tasks.Task<string?>>? NativeGaleryAction;
+        public static System.Func<Services.Notifications.INotificationService>? NotificationServiceFactory;
     }
 }

@@ -20,4 +20,5 @@
     <Deploy />
   </Project>
   <Project Path="StudentAccountTSTU/StudentAccountTSTU.csproj" />
+  <Project Path="StudentAccountTSTU.Tests/StudentAccountTSTU.Tests.csproj" />
 </Solution>
