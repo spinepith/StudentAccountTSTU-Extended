@@ -59,6 +59,12 @@ internal partial class LessonsViewModel : ViewModelBase {
         CurrentPage = null;
     }
 
+    [RelayCommand]
+    private async Task MarkChangesAsSeen() {
+        if (_changeTracker is not null)
+            await _changeTracker.MarkAsSeenAsync();
+    }
+
     [RelayCommand(CanExecute = nameof(CanUpdate))]
     private async Task GetData() {
         IsLoading = true;
