@@ -31,6 +31,9 @@ internal sealed class MarksDiffService {
                 else if (hasPrevious && !hasCurrent) {
                     changes.Add(new MarkChange(subject, column, oldValue, null, MarkChangeType.Removed));
                 }
+                else if (hasPrevious && hasCurrent && !string.Equals(oldValue?.Trim(), newValue.Trim(), StringComparison.Ordinal)) {
+                    changes.Add(new MarkChange(subject, column, oldValue, newValue, MarkChangeType.Changed));
+                }
             }
 
             foreach (var (column, oldValue) in previousColumns) {
