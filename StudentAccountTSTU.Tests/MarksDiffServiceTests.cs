@@ -1,5 +1,6 @@
 using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services.Notifications;
+using StudentAccountTSTU.Services.Storage;
 using Xunit;
 
 namespace StudentAccountTSTU.Tests;
@@ -80,6 +81,47 @@ public class MarksDiffServiceTests {
 
         Assert.Equal("15", merged.Subjects["Математика"]["КТ1"]);
         Assert.Equal("17", merged.Subjects["Физика"]["КТ1"]);
+    }
+
+    [Fact]
+    public void ComputeDiff_ReturnsEmpty_OnFirstRunWithoutSnapshot() {
+        var current = CreateSnapshot(("Математика", new() { ["КТ1"] = "15", ["КТ2"] = "20" }));
+
+        var changes = _diffService.ComputeDiff(null, current);
+
+        Assert.Empty(changes);
+    }
+
+    [Fact]
+    public void ComputeDiff_ReturnsEmpty_WhenMarksAreUnchanged() {
+        var previous = CreateSnapshot(("Математика", new() { ["КТ1"] = "15", ["КТ2"] = "" }));
+        var current = CreateSnapshot(("Математика", new() { ["КТ1"] = " 15 ", ["КТ2"] = "   " }));
+
+        var changes = _diffService.ComputeDiff(previous, current);
+
+        Assert.Empty(changes);
+    }
+
+    [Fact]
+    public async Task SnapshotStore_ReturnsNullOnFirstRun_AndPersistsSnapshot() {
+        var tempDir = Path.Combine(Path.GetTempPath(), $"tstu-test-{Guid.NewGuid():N}");
+        try {
+            var storage = new FileKeyValueStorage(tempDir);
+            var store = new KeyValueSnapshotStore(storage);
+
+            Assert.Null(await store.GetLatestSnapshotAsync());
+
+            var snapshot = CreateSnapshot(("Программирование", new() { ["КТ1"] = "25" }));
+            await store.SaveSnapshotAsync(snapshot);
+
+            var loaded = await store.GetLatestSnapshotAsync();
+            Assert.NotNull(loaded);
+            Assert.Equal("25", loaded.Subjects["Программирование"]["КТ1"]);
+        }
+        finally {
+            if (Directory.Exists(tempDir))
+                Directory.Delete(tempDir, recursive: true);
+        }
     }
 
     private static MarksSnapshot CreateSnapshot(params (string Subject, Dictionary<string, string> Columns)[] entries) {
