@@ -46,6 +46,14 @@ namespace StudentAccountTSTU {
                     ? new NoOpNotificationService()
                     : PlatformHooks.NotificationServiceFactory?.Invoke() ?? new NoOpNotificationService()
             );
+            services.AddSingleton<MarksRefreshService>(
+                provider => new MarksRefreshService(
+                    provider.GetRequiredService<WebAccount.WebAccount>(),
+                    provider.GetRequiredService<Settings>(),
+                    provider.GetRequiredService<MarksChangeTracker>(),
+                    provider.GetRequiredService<INotificationService>()
+                )
+            );
 
             services.AddSingleton<WebAccount.WebAccount>(
                 provider => {
