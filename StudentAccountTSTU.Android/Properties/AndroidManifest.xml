@@ -5,4 +5,5 @@
 	<application android:label="ЛКС ТГТУ" android:icon="@drawable/Icon" android:usesCleartextTraffic="true" />
 	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>

@@ -21,6 +21,13 @@ namespace StudentAccountTSTU.Android {
         protected override void OnCreate(Bundle? savedInstanceState) {
             base.OnCreate(savedInstanceState);
 
+            StudentAccountTSTU.PlatformHooks.NotificationServiceFactory = () => new AndroidNotificationService(this);
+
+            if (System.OperatingSystem.IsAndroidVersionAtLeast(33) &&
+                CheckSelfPermission(global::Android.Manifest.Permission.PostNotifications) != Permission.Granted) {
+                RequestPermissions(new[] { global::Android.Manifest.Permission.PostNotifications }, 1001);
+            }
+
             StudentAccountTSTU.PlatformHooks.NativeGaleryAction = () => {
                 _pickImageTcs = new TaskCompletionSource<string?>();
 
