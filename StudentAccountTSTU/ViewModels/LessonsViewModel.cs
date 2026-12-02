@@ -1,10 +1,15 @@
 ﻿using System.IO;
 using System.Threading.Tasks;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
+using StudentAccountTSTU.Models;
+using StudentAccountTSTU.Services.Notifications;
 using StudentAccountTSTU.Services.Storage;
 
 
@@ -13,6 +18,10 @@ namespace StudentAccountTSTU.ViewModels;
 internal partial class LessonsViewModel : ViewModelBase {
     private readonly WebAccount.WebAccount _webAccount;
     private readonly Dictionary<string, Task?> _activeLoadingTasks;
+    private readonly MarksChangeTracker? _changeTracker;
+
+    public ObservableCollection<MarkChange>? UnseenChanges => _changeTracker?.UnseenChanges;
+    public bool HasUnseenChanges => _changeTracker?.HasUnseenChanges ?? false;
 
     [ObservableProperty]
     private ViewModelBase? _currentPage;
@@ -30,6 +39,13 @@ internal partial class LessonsViewModel : ViewModelBase {
     internal LessonsViewModel(Dictionary<string, Task?> activeLoadingTasks, WebAccount.WebAccount webAccount) {
         _activeLoadingTasks = activeLoadingTasks;
         _webAccount = webAccount;
+        _changeTracker = App.Services?.GetService<MarksChangeTracker>();
+        if (_changeTracker is not null) {
+            _changeTracker.PropertyChanged += (_, e) => {
+                if (e.PropertyName is nameof(MarksChangeTracker.HasUnseenChanges) or nameof(MarksChangeTracker.UnseenCount))
+                    OnPropertyChanged(nameof(HasUnseenChanges));
+            };
+        }
 
         _ = InitializeDataAsync();
     }
