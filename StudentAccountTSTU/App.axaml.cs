@@ -41,6 +41,11 @@ namespace StudentAccountTSTU {
             services.AddSingleton<ISnapshotStore, KeyValueSnapshotStore>();
             services.AddSingleton<MarksDiffService>();
             services.AddSingleton<MarksChangeTracker>();
+            services.AddSingleton<INotificationService>(
+                _ => OperatingSystem.IsBrowser()
+                    ? new NoOpNotificationService()
+                    : PlatformHooks.NotificationServiceFactory?.Invoke() ?? new NoOpNotificationService()
+            );
 
             services.AddSingleton<WebAccount.WebAccount>(
                 provider => {
@@ -80,5 +85,6 @@ namespace StudentAccountTSTU {
 
     public static class PlatformHooks {
         public static System.Func<System.Threading.Tasks.Task<string?>>? NativeGaleryAction;
+        public static System.Func<Services.Notifications.INotificationService>? NotificationServiceFactory;
     }
 }
