@@ -75,7 +75,7 @@ namespace StudentAccountTSTU {
 
             var settings = Services.GetRequiredService<Settings>();
             var themeService = Services.GetRequiredService<ThemeService>();
-            themeService.ApplyTheme(settings.Theme);
+            themeService.Initialize(settings);
 
             var mainViewModel = new MainViewModel();
             DataContext = mainViewModel;
