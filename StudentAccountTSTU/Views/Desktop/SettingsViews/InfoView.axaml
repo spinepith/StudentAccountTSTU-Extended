@@ -11,7 +11,7 @@
     <Grid RowDefinitions="*, Auto" RowSpacing="4">
 
         <Border Grid.Row="0"
-                Background="#10FFFFFF"
+                Background="{DynamicResource CardSurfaceBrush}"
                 CornerRadius="28"
                 Padding="4"
                 ClipToBounds="True"

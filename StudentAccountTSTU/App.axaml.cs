@@ -33,6 +33,7 @@ namespace StudentAccountTSTU {
 
             services.AddSingleton<WebAccount.Interfaces.IHttpService, HttpService>();
             services.AddSingleton<Settings>(provider => Settings.Load());
+            services.AddSingleton<ThemeService>();
             services.AddSingleton<IKeyValueStorage>(
                 _ => OperatingSystem.IsBrowser()
                     ? new BrowserKeyValueStorage()
@@ -71,6 +72,10 @@ namespace StudentAccountTSTU {
             );
 
             Services = services.BuildServiceProvider();
+
+            var settings = Services.GetRequiredService<Settings>();
+            var themeService = Services.GetRequiredService<ThemeService>();
+            themeService.Initialize(settings);
 
             var mainViewModel = new MainViewModel();
             DataContext = mainViewModel;

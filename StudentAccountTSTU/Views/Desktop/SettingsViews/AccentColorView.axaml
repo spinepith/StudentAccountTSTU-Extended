@@ -8,10 +8,10 @@
              x:Class="StudentAccountTSTU.Views.Desktop.SettingsViews.AccentColorView"
              x:DataType="vm:AccentColorViewModel">
 
-    <Border Background="#10FFFFFF" CornerRadius="28" Padding="4" ClipToBounds="True">
+    <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
         <Grid RowDefinitions="*, 12*, Auto" RowSpacing="4">
             
-            <Border Grid.Row="0" Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True" Padding="4">
+            <Border Grid.Row="0" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True" Padding="4">
                 <TextBlock Classes="Label"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -21,7 +21,7 @@
                             Margin="8"/>
             </Border>
 
-            <Border Grid.Row="1" Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+            <Border Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                 <ScrollViewer>
                     <Grid Grid.Row="1" RowDefinitions="*, Auto" HorizontalAlignment="Center" VerticalAlignment="Center" RowSpacing="16">
                 
@@ -35,19 +35,19 @@
                                         Text="ПРИМЕРЫ"
                                         TextWrapping="Wrap"/>
 
-                            <Border Background="#20FFFFFF" CornerRadius="26" ClipToBounds="True">
+                            <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="26" ClipToBounds="True">
                                 <SelectableTextBlock Background="#009B77" MinHeight="16" Text="#009B77" HorizontalAlignment="Stretch" TextAlignment="Center"/>
                             </Border>
 
-                            <Border Background="#10FFFFFF" CornerRadius="26" ClipToBounds="True">
+                            <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="26" ClipToBounds="True">
                                 <SelectableTextBlock Background="#FFC107" MinHeight="16" Text="#FFC107" HorizontalAlignment="Stretch" TextAlignment="Center"/>
                             </Border>
 
-                            <Border Background="#10FFFFFF" CornerRadius="26" ClipToBounds="True">
+                            <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="26" ClipToBounds="True">
                                 <SelectableTextBlock Background="#D87093" MinHeight="16" Text="#D87093" HorizontalAlignment="Stretch" TextAlignment="Center"/>
                             </Border>
 
-                            <Border Background="#10FFFFFF" CornerRadius="26" ClipToBounds="True">
+                            <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="26" ClipToBounds="True">
                                 <SelectableTextBlock Background="#4A71F9" MinHeight="16" Text="#4A71F9" HorizontalAlignment="Stretch" TextAlignment="Center"/>
                             </Border>
 
@@ -55,12 +55,12 @@
 
                         <StackPanel Grid.Row="1" Spacing="4">
 
-                            <Border Background="#10FFFFFF" CornerRadius="26" Padding="2" ClipToBounds="True">
+                            <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="26" Padding="2" ClipToBounds="True">
                                 <Label Background="{CompiledBinding Settings.AccentColor}" MinHeight="16" CornerRadius="30" Content="ТЕКУЩИЙ" HorizontalContentAlignment="Center"/>
                             </Border>
 
                             <TextBox HorizontalContentAlignment="Center"
-                                        Background="#10FFFFFF"
+                                        Background="{DynamicResource CardSurfaceBrush}"
                                         BorderBrush="Transparent"
                                         CornerRadius="26"
                                         PlaceholderText="ЦВЕТ"

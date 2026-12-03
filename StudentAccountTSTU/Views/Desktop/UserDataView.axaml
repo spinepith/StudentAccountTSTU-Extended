@@ -10,7 +10,7 @@
 
     <Grid>
 
-        <Border Classes.Blurred="{CompiledBinding IsLoading}" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
+        <Border Classes.Blurred="{CompiledBinding IsLoading}" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
             <Grid ColumnDefinitions="*, 3*" RowDefinitions="Auto, *" ColumnSpacing="4" RowSpacing="4">
 
                 <TextBlock Grid.ColumnSpan="2" Grid.Row="0"
@@ -18,13 +18,13 @@
                            TextAlignment="Center"
                            Text="{CompiledBinding LastUpdated}"
                            TextWrapping="Wrap"
-                           Foreground="#90FFFFFF"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
                            FontSize="10"
                            IsVisible="{CompiledBinding LastUpdated, Converter={x:Static ObjectConverters.IsNotNull}}"/>
 
                 <Grid Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" RowDefinitions="18*, 10*, 4*" RowSpacing="4">
                 
-                    <Border Grid.Row="0" Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+                    <Border Grid.Row="0" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                         <Grid>
 
                             <TextBlock HorizontalAlignment="Center"
@@ -32,7 +32,7 @@
                                        TextAlignment="Center"
                                        Text="ФОТО"
                                        TextWrapping="Wrap"
-                                       Foreground="#90FFFFFF"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
                                        IsVisible="{CompiledBinding UserImage, Converter={x:Static ObjectConverters.IsNull}}"/>
                             
                             <Border IsVisible="{CompiledBinding UserImage, Converter={x:Static ObjectConverters.IsNotNull}}" CornerRadius="20">
@@ -44,7 +44,7 @@
                             </Grid>
                     </Border>
 
-                    <Border Grid.Row="1" Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+                    <Border Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                         <Grid>
 
                             <TextBlock HorizontalAlignment="Center"
@@ -52,7 +52,7 @@
                                        TextAlignment="Center"
                                        Text="ОСНОВНАЯ ИНФОРМАЦИЯ"
                                        TextWrapping="Wrap"
-                                       Foreground="#90FFFFFF"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
                                        IsVisible="{CompiledBinding UserData, Converter={x:Static ObjectConverters.IsNull}}"/>
 
                             <ScrollViewer IsVisible="{CompiledBinding UserData, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -105,7 +105,7 @@
                 
                 <Grid Grid.Column="1" Grid.Row="1" RowDefinitions="*, 7*" RowSpacing="4">
                 
-                    <Border Grid.Row="0" Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+                    <Border Grid.Row="0" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                         <Grid>
 
                             <TextBlock HorizontalAlignment="Center"
@@ -113,7 +113,7 @@
                                        TextAlignment="Center" 
                                        Text="ФИНАНСИРОВАНИЕ"
                                        TextWrapping="Wrap"
-                                       Foreground="#90FFFFFF"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
                                        IsVisible="{CompiledBinding UserData?.Funding, Converter={x:Static ObjectConverters.IsNull}}"/>
 
                             <ScrollViewer IsVisible="{CompiledBinding UserData?.Funding, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -139,7 +139,7 @@
                         </Grid>
                     </Border>
 
-                    <Border Grid.Row="1" Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+                    <Border Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                         <Grid>
                         
                             <TextBlock HorizontalAlignment="Center"
@@ -147,7 +147,7 @@
                                        TextAlignment="Center" 
                                        Text="ПРИКАЗЫ"
                                        TextWrapping="Wrap"
-                                       Foreground="#90FFFFFF"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
                                        IsVisible="{CompiledBinding UserData?.Orders, Converter={x:Static ObjectConverters.IsNull}}"/>
 
                             <ScrollViewer IsVisible="{CompiledBinding UserData?.Funding, Converter={x:Static ObjectConverters.IsNotNull}}">

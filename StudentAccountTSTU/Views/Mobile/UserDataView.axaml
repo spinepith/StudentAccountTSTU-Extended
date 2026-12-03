@@ -12,24 +12,24 @@
 
         <Grid Classes.Blurred="{CompiledBinding IsLoading}" RowDefinitions="*, 15*, 1.4*" RowSpacing="4" Grid.IsSharedSizeScope="True">
 
-            <Border Grid.Row="0" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-                <Border Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True">
+            <Border Grid.Row="0" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+                <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True">
                     <TextBlock VerticalAlignment="Center"
                                HorizontalAlignment="Center"
                                TextAlignment="Center"
                                Text="{CompiledBinding LastUpdated}"
                                TextWrapping="Wrap"
-                               Foreground="#90FFFFFF"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
                                IsVisible="{CompiledBinding LastUpdated, Converter={x:Static ObjectConverters.IsNotNull}}"/>
                 </Border>
             </Border>
 
-            <Border Grid.Row="1" Background="#10FFFFFF" CornerRadius="28" Padding="4">
+            <Border Grid.Row="1" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4">
                 <Border CornerRadius="24" ClipToBounds="True">
                     <ScrollViewer VerticalAlignment="Center">
                         <StackPanel Spacing="4">
                         
-                            <Border Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+                            <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                                 <StackPanel>
 
                                     <Grid Height="128" IsVisible="{CompiledBinding UserImage, Converter={x:Static ObjectConverters.IsNull}}">
@@ -38,7 +38,7 @@
                                                     TextAlignment="Center"
                                                     Text="ФОТО"
                                                     TextWrapping="Wrap"
-                                                    Foreground="#90FFFFFF"/>
+                                                    Foreground="{DynamicResource SecondaryTextBrush}"/>
                                     </Grid>
                             
                                     <Border MinHeight="256" IsVisible="{CompiledBinding UserImage, Converter={x:Static ObjectConverters.IsNotNull}}" CornerRadius="20" ClipToBounds="True">
@@ -48,7 +48,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <Border Background="#20FFFFFF" CornerRadius="24" Padding="8" ClipToBounds="True">
+                            <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="8" ClipToBounds="True">
                                 <StackPanel>
 
                                     <Grid Height="128" IsVisible="{CompiledBinding UserData, Converter={x:Static ObjectConverters.IsNull}}">
@@ -57,7 +57,7 @@
                                                     TextAlignment="Center"
                                                     Text="ОСНОВНАЯ ИНФОРМАЦИЯ"
                                                     TextWrapping="Wrap"
-                                                    Foreground="#90FFFFFF"/>
+                                                    Foreground="{DynamicResource SecondaryTextBrush}"/>
                                     </Grid>
 
                                     <StackPanel IsVisible="{CompiledBinding UserData, Converter={x:Static ObjectConverters.IsNotNull}}" Spacing="4" VerticalAlignment="Center">
@@ -102,7 +102,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <Border Background="#20FFFFFF" CornerRadius="24" Padding="8" ClipToBounds="True">
+                            <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="8" ClipToBounds="True">
                                 <Grid>
 
                                     <Grid Height="128" IsVisible="{CompiledBinding UserData?.Funding, Converter={x:Static ObjectConverters.IsNull}}">
@@ -111,7 +111,7 @@
                                                     TextAlignment="Center" 
                                                     Text="ФИНАНСИРОВАНИЕ"
                                                     TextWrapping="Wrap"
-                                                    Foreground="#90FFFFFF"/>
+                                                    Foreground="{DynamicResource SecondaryTextBrush}"/>
                                     </Grid>
 
                                     <StackPanel IsVisible="{CompiledBinding UserData?.Funding, Converter={x:Static ObjectConverters.IsNotNull}}" Spacing="4" VerticalAlignment="Center">
@@ -135,7 +135,7 @@
                                 </Grid>
                             </Border>
 
-                            <Border Background="#20FFFFFF" CornerRadius="24" Padding="8" ClipToBounds="True">
+                            <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="8" ClipToBounds="True">
                                 <Grid>
                         
                                     <Grid Height="128" IsVisible="{CompiledBinding UserData?.Orders, Converter={x:Static ObjectConverters.IsNull}}">
@@ -144,7 +144,7 @@
                                                 TextAlignment="Center" 
                                                 Text="ПРИКАЗЫ"
                                                 TextWrapping="Wrap"
-                                                Foreground="#90FFFFFF"/>
+                                                Foreground="{DynamicResource SecondaryTextBrush}"/>
                                     </Grid>
 
                                     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" IsVisible="{CompiledBinding UserData?.Orders, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -215,8 +215,8 @@
                 </Border>
             </Border>
 
-            <Border Grid.Row="2" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-                <Button VerticalAlignment="Stretch" Background="#20FFFFFF" CornerRadius="24" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+            <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
             </Border>
 
         </Grid>

@@ -5,6 +5,7 @@
              xmlns:lotie="using:Avalonia.Labs.Lottie"
              xmlns:vm="using:StudentAccountTSTU.ViewModels.SettingsViewModels"
              xmlns:pages="using:StudentAccountTSTU.ViewModels.SettingsViewModels"
+             xmlns:models="using:StudentAccountTSTU.Models"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="650"
              x:Class="StudentAccountTSTU.Views.Desktop.SettingsViews.SettingsView"
              x:DataType="vm:SettingsViewModel">
@@ -15,7 +16,8 @@
             <Setter Property="MinHeight" Value="64"/>
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
             <Setter Property="Padding" Value="16, 0"/>
-            <Setter Property="Background" Value="#15FFFFFF"/>
+            <Setter Property="Background" Value="{DynamicResource InteractiveBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource InteractiveTextBrush}"/>
             <Setter Property="CornerRadius" Value="20"/>
             <Setter Property="IsEnabled" Value="{CompiledBinding !IsLoading}"/>
         </Style>
@@ -24,7 +26,8 @@
             <Setter Property="MinHeight" Value="64"/>
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
             <Setter Property="Padding" Value="16, 0, 0, 0"/>
-            <Setter Property="Background" Value="#15FFFFFF"/>
+            <Setter Property="Background" Value="{DynamicResource InteractiveBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource InteractiveTextBrush}"/>
             <Setter Property="CornerRadius" Value="20"/>
             <Setter Property="IsEnabled" Value="{CompiledBinding !IsLoading}"/>
         </Style>
@@ -33,14 +36,25 @@
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
 
+        <Style Selector="Button.ThemeOption">
+            <Setter Property="MinHeight" Value="42"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+
+        <Style Selector="Button.ThemeOption.Selected">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+        </Style>
+
     </UserControl.Styles>
 
     <Grid>
 
-        <Border Classes.Blurred="{CompiledBinding IsLoading}" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4" IsVisible="{CompiledBinding CurrentPage, Converter={x:Static ObjectConverters.IsNull}}">
+        <Border Classes.Blurred="{CompiledBinding IsLoading}" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4" IsVisible="{CompiledBinding CurrentPage, Converter={x:Static ObjectConverters.IsNull}}">
             <Grid RowDefinitions="*, Auto" RowSpacing="4">
 
-                <Border Grid.Row="0" Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+                <Border Grid.Row="0" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                     <ScrollViewer>
                         <StackPanel Spacing="12">
 
@@ -68,7 +82,7 @@
 
                             <Button Classes="SettingsButton" HorizontalContentAlignment="Center" Content="ПОДТВЕРДИТЬ" Foreground="IndianRed" Command="{CompiledBinding RemoveSavedDataCommand}" IsVisible="{CompiledBinding RemoveDataButtonVisible}"/>
 
-                            <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="#20FFFFFF" Margin="4, 8"/>
+                            <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4, 8"/>
 
                             <Button Classes="SettingsButton" Command="{CompiledBinding SelectSettingsCommand}" CommandParameter="{x:Static pages:SettingsPages.CustomSchedule}">
                                 <Grid ColumnDefinitions="*, *">
@@ -84,9 +98,26 @@
                                 </Grid>
                             </Button>
 
-                            <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="#20FFFFFF" Margin="4, 8"/>
+                            <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4, 8"/>
 
                             <!-- ИНТЕРФЕЙС -->
+                            <Border Background="{DynamicResource SubtleSurfaceBrush}" CornerRadius="20" Padding="16,12">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="{x:Static pages:SettingsPages.Theme}"/>
+                                    <UniformGrid Columns="3" ColumnSpacing="8">
+                                        <Button Classes="ThemeOption" Classes.Selected="{CompiledBinding IsSystemTheme}" Content="СИСТЕМНАЯ"
+                                                Command="{CompiledBinding SetThemeCommand}"
+                                                CommandParameter="{x:Static models:ThemeMode.System}"/>
+                                        <Button Classes="ThemeOption" Classes.Selected="{CompiledBinding IsLightTheme}" Content="СВЕТЛАЯ"
+                                                Command="{CompiledBinding SetThemeCommand}"
+                                                CommandParameter="{x:Static models:ThemeMode.Light}"/>
+                                        <Button Classes="ThemeOption" Classes.Selected="{CompiledBinding IsDarkTheme}" Content="ТЁМНАЯ"
+                                                Command="{CompiledBinding SetThemeCommand}"
+                                                CommandParameter="{x:Static models:ThemeMode.Dark}"/>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Border>
+
                             <Button Classes="SettingsRadioButton" Command="{CompiledBinding ToggleUseBlurCommand}" IsVisible="{OnPlatform Default=False, Windows=True}">
                                 <Grid ColumnDefinitions="*, Auto">
                                     <TextBlock Grid.Column="0" Text="{x:Static pages:SettingsPages.UseBlur}" VerticalAlignment="Center"/>
@@ -108,7 +139,7 @@
                                 </Grid>
                             </Button>
 
-                            <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="#20FFFFFF" Margin="4, 8"/>
+                            <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4, 8"/>
 
                             <Button Classes="SettingsButton" Command="{CompiledBinding SelectSettingsCommand}" CommandParameter="{x:Static pages:SettingsPages.Info}">
                                 <Grid ColumnDefinitions="*, *">
@@ -117,7 +148,7 @@
                                 </Grid>
                             </Button>
 
-                            <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="#20FFFFFF" Margin="4, 8"/>
+                            <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4, 8"/>
 
                             <!-- ВЫХОД -->
                             <Button Classes="SettingsButton" Content="{x:Static pages:SettingsPages.Logout}" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding LogoutCommand}"/>

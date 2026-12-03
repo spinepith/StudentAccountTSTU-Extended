@@ -1,0 +1,30 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Фон приложения -->
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#FF282C34"/>
+    <SolidColorBrush x:Key="DesktopOverlayBrush" Color="#40000000"/>
+
+    <!-- Интерактивные элементы (кнопки и т.п.) -->
+    <SolidColorBrush x:Key="InteractiveBrush" Color="#10FFFFFF"/>
+    <SolidColorBrush x:Key="InteractiveHoverBrush" Color="#18FFFFFF"/>
+    <SolidColorBrush x:Key="InteractivePressedBrush" Color="#08FFFFFF"/>
+    <SolidColorBrush x:Key="InteractiveTextBrush" Color="White"/>
+
+    <!-- Подложки и контейнеры под интерактивными элементами -->
+    <SolidColorBrush x:Key="CardSurfaceBrush" Color="#10FFFFFF"/>
+    <SolidColorBrush x:Key="InnerSurfaceBrush" Color="#20FFFFFF"/>
+    <SolidColorBrush x:Key="SubtleSurfaceBrush" Color="#15FFFFFF"/>
+    <SolidColorBrush x:Key="HoverSurfaceBrush" Color="#18FFFFFF"/>
+    <SolidColorBrush x:Key="PressedSurfaceBrush" Color="#08FFFFFF"/>
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#20FFFFFF"/>
+
+    <!-- Текст -->
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="White"/>
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#90FFFFFF"/>
+    <SolidColorBrush x:Key="DisabledTextBrush" Color="#80FFFFFF"/>
+
+    <!-- Меню выбора вкладки (NavigationBar) -->
+    <SolidColorBrush x:Key="NavBarBackgroundBrush" Color="#10FFFFFF"/>
+    <SolidColorBrush x:Key="NavSelectorBrush" Color="#20FFFFFF"/>
+    <SolidColorBrush x:Key="NavPillBrush" Color="White"/>
+</ResourceDictionary>

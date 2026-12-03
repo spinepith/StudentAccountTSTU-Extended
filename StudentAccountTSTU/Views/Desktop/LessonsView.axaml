@@ -12,7 +12,7 @@
     <Grid>
 
         <Border Classes.Blurred="{CompiledBinding IsLoading}"
-                Background="#10FFFFFF"
+                Background="{DynamicResource CardSurfaceBrush}"
                 CornerRadius="28"
                 Padding="4"
                 ClipToBounds="True"
@@ -24,7 +24,7 @@
                            TextAlignment="Center"
                            Text="{CompiledBinding LastUpdated}"
                            TextWrapping="Wrap"
-                           Foreground="#90FFFFFF"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
                            FontSize="10"
                            IsVisible="{CompiledBinding LastUpdated, Converter={x:Static ObjectConverters.IsNotNull}}"/>
 
@@ -34,7 +34,7 @@
                            TextAlignment="Center"
                            Text="ДИСЦИПЛИНЫ"
                            TextWrapping="Wrap"
-                           Foreground="#90FFFFFF"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
                            IsVisible="{CompiledBinding Lessons, Converter={x:Static ObjectConverters.IsNull}}"/>
 
                 <ScrollViewer Grid.Row="1" IsVisible="{CompiledBinding Lessons, Converter={x:Static ObjectConverters.IsNotNull}}">

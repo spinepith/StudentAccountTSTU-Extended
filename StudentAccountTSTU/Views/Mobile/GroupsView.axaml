@@ -12,20 +12,20 @@
         
         <Grid Classes.Blurred="{CompiledBinding IsLoading}" RowDefinitions="*, 15*, 1.4*" RowSpacing="8" IsVisible="{CompiledBinding CurrentPage, Converter={x:Static ObjectConverters.IsNull}}">
 
-            <Border Grid.Row="0" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-                <Border Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True">
+            <Border Grid.Row="0" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+                <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True">
                     <TextBlock VerticalAlignment="Center"
                                HorizontalAlignment="Center"
                                TextAlignment="Center"
                                Text="{CompiledBinding LastUpdated}"
                                TextWrapping="Wrap"
-                               Foreground="#90FFFFFF"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
                                IsVisible="{CompiledBinding LastUpdated, Converter={x:Static ObjectConverters.IsNotNull}}"/>
                 </Border>
             </Border>
 
             <Border Grid.Row="1"
-                    Background="#10FFFFFF"
+                    Background="{DynamicResource CardSurfaceBrush}"
                     CornerRadius="28"
                     Padding="4"
                     ClipToBounds="True">
@@ -37,7 +37,7 @@
                                    TextAlignment="Center"
                                    Text="ГРУППЫ"
                                    TextWrapping="Wrap"
-                                   Foreground="#90FFFFFF"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
                                    IsVisible="{CompiledBinding Groups, Converter={x:Static ObjectConverters.IsNull}}"/>
 
                         <ScrollViewer IsVisible="{CompiledBinding Groups, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -68,8 +68,8 @@
                 </Border>
             </Border>
 
-            <Border Grid.Row="2" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-                <Button VerticalAlignment="Stretch" Background="#20FFFFFF" CornerRadius="24" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+            <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
             </Border>
 
         </Grid>
