@@ -9,7 +9,7 @@
              x:DataType="vm:MainViewModel"
              ap:AccentColorProperty.AccentColorAttached="{Binding Settings.AccentColor}">
 
-    <Grid Background="#FF282C34" RowDefinitions="*">
+    <Grid Background="{DynamicResource AppBackgroundBrush}" RowDefinitions="*">
         <ContentControl Content="{CompiledBinding CurrentPage}" IsVisible="{CompiledBinding !IsAuthenticated}"/>
 
         <Grid RowDefinitions="*, 68" RowSpacing="20" Margin="{OnPlatform Default='20, 0', Browser='20, 0, 20, 24'}" IsVisible="{CompiledBinding IsAuthenticated}">

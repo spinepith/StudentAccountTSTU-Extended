@@ -48,12 +48,12 @@
     </UserControl.Styles>
 
 
-    <Border x:Name="RootBorder" CornerRadius="28" BorderThickness="1" Background="#10FFFFFF" Padding="4" ClipToBounds="False">
+    <Border x:Name="RootBorder" CornerRadius="28" BorderThickness="1" Background="{DynamicResource CardSurfaceBrush}" Padding="4" ClipToBounds="False">
         <Grid ClipToBounds="False">
 
             <Grid x:Name="SelectionGrid" HorizontalAlignment="Left" VerticalAlignment="Top" ClipToBounds="False">
-                <Border x:Name="Selector" Background="#20FFFFFF" CornerRadius="24"/>
-                <Border x:Name="Pill" Background="White" CornerRadius="4" Margin="2"/>
+                <Border x:Name="Selector" Background="{DynamicResource NavSelectorBrush}" CornerRadius="24"/>
+                <Border x:Name="Pill" Background="{DynamicResource NavPillBrush}" CornerRadius="4" Margin="2"/>
             </Grid>
 
             <UniformGrid x:Name="ButtonsGrid" Background="Transparent">
