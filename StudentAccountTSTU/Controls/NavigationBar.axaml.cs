@@ -19,6 +19,7 @@ public partial class NavigationBar : UserControl {
     public static readonly StyledProperty<Orientation> OrientationProperty = AvaloniaProperty.Register<NavigationBar, Orientation>(nameof(Orientation), Orientation.Horizontal);
     public static readonly StyledProperty<int> SelectedIndexProperty = AvaloniaProperty.Register<NavigationBar, int>(nameof(SelectedIndex), 0, defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
     public static readonly StyledProperty<System.Windows.Input.ICommand?> TabClickedCommandProperty = AvaloniaProperty.Register<NavigationBar, System.Windows.Input.ICommand?>(nameof(TabClickedCommand));
+    public static readonly StyledProperty<int> MarksBadgeCountProperty = AvaloniaProperty.Register<NavigationBar, int>(nameof(MarksBadgeCount), 0);
 
     private readonly TranslateTransform _selectionTransform = new(0, 0);
     private readonly ScaleTransform _scaleTransform = new(1, 1);
@@ -44,6 +45,11 @@ public partial class NavigationBar : UserControl {
     public System.Windows.Input.ICommand? TabClickedCommand {
         get => GetValue(TabClickedCommandProperty);
         set => SetValue(TabClickedCommandProperty, value);
+    }
+
+    public int MarksBadgeCount {
+        get => GetValue(MarksBadgeCountProperty);
+        set => SetValue(MarksBadgeCountProperty, value);
     }
 
     public NavigationBar() {
@@ -110,6 +116,13 @@ public partial class NavigationBar : UserControl {
         base.OnPropertyChanged(change);
         if (change.Property == SelectedIndexProperty) {
             OnSelectedIndexChanged(change);
+        }
+        else if (change.Property == MarksBadgeCountProperty) {
+            var count = change.GetNewValue<int>();
+            if (MarksBadge is not null && MarksBadgeText is not null) {
+                MarksBadge.IsVisible = count > 0;
+                MarksBadgeText.Text = count > 99 ? "99+" : count.ToString();
+            }
         }
     }
 

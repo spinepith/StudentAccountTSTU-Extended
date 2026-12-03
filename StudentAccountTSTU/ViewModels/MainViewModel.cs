@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -7,6 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Services;
+using StudentAccountTSTU.Services.Notifications;
 using StudentAccountTSTU.Services.Storage;
 using StudentAccountTSTU.Stores;
 using StudentAccountTSTU.ViewModels.SettingsViewModels;
@@ -22,6 +24,7 @@ internal partial class MainViewModel : ViewModelBase {
     private readonly Dictionary<string, Task?> _activeLoadingTasks = new();
     private readonly IHttpService _httpService;
     private readonly WebAccount.WebAccount _webAccount;
+    private readonly MarksChangeTracker? _marksChangeTracker;
 
 
     [ObservableProperty]
@@ -33,6 +36,8 @@ internal partial class MainViewModel : ViewModelBase {
     [ObservableProperty]
     private int _currentPageIndex;
 
+    public int UnseenMarksCount => _marksChangeTracker?.UnseenCount ?? 0;
+
     public Settings Settings => _settings;
 
     internal MainViewModel() {
@@ -41,6 +46,15 @@ internal partial class MainViewModel : ViewModelBase {
         _httpService = App.Services.GetRequiredService<IHttpService>();
         _webAccount = App.Services.GetRequiredService<WebAccount.WebAccount>();
         App.Services.GetRequiredService<StudentProfileStore>();
+
+        _marksChangeTracker = App.Services.GetService<MarksChangeTracker>();
+        if (_marksChangeTracker is not null) {
+            _marksChangeTracker.PropertyChanged += (_, e) => {
+                if (e.PropertyName is nameof(MarksChangeTracker.UnseenCount) or nameof(MarksChangeTracker.HasUnseenChanges))
+                    OnPropertyChanged(nameof(UnseenMarksCount));
+            };
+            _ = _marksChangeTracker.InitializeAsync();
+        }
 
         CurrentPage = new LoginViewModel(this, _settings, _webAccount);
     }
@@ -76,9 +90,14 @@ internal partial class MainViewModel : ViewModelBase {
         IsAuthenticated = true;
         CurrentPageIndex = 0;
         NavigateToPage(CurrentPageIndex);
+
+        if (OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() || OperatingSystem.IsLinux())
+            App.Services?.GetService<MarksRefreshService>()?.StartPeriodicRefresh(TimeSpan.FromMinutes(30));
     }
 
     internal async Task Logout() {
+        App.Services?.GetService<MarksRefreshService>()?.StopPeriodicRefresh();
+
         if (_httpService is HttpService httpService) {
             httpService.Cts.Cancel();
             httpService.Cts.Dispose();
@@ -89,6 +108,9 @@ internal partial class MainViewModel : ViewModelBase {
         CurrentPageIndex = 0;
         CurrentPage = new LoginViewModel(this, _settings, _webAccount);
         await FileStorage.RemoveDirectoryAsync("Data");
+        var tracker = App.Services?.GetService<MarksChangeTracker>();
+        if (tracker is not null)
+            await tracker.ClearAllAsync();
     }
 
     internal void NavigateToPage(int index) {

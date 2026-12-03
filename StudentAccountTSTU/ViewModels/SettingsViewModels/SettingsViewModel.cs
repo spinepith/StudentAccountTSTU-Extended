@@ -60,8 +60,13 @@ internal partial class SettingsViewModel : ViewModelBase {
         };
     }
 
+    public bool ShowNotificationsSetting => !System.OperatingSystem.IsBrowser();
+
     [RelayCommand]
     private void ToggleSaveData() => Settings.SaveData = !Settings.SaveData;
+
+    [RelayCommand]
+    private void ToggleNotifications() => Settings.NotificationsEnabled = !Settings.NotificationsEnabled;
 
     [RelayCommand]
     private void ToggleUseBlur() => Settings.UseBlur = !Settings.UseBlur;

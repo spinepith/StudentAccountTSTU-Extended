@@ -36,6 +36,9 @@ public partial class Settings : ObservableObject {
     [ObservableProperty]
     private bool _customSchedule = false;
 
+    [ObservableProperty]
+    private bool _notificationsEnabled = true;
+
     /* ИНТЕРФЕЙС */
     [ObservableProperty]
     private bool _useBlur = OperatingSystem.IsWindows();

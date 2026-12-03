@@ -9,9 +9,10 @@ internal static class SettingsPages {
     public const string Info             = "О ПРИЛОЖЕНИИ";
 
     /* НЕ ИМЕЮТ ОТДЕЛЬНОЙ СТРАНИЦЫ */
-    public const string SaveData   = "СОХРАНЕНИЕ ДАННЫХ";
-    public const string RemoveData = "УДАЛИТЬ СОХРАНЕННЫЕ ДАННЫЕ";
-    public const string Theme      = "ТЕМА ОФОРМЛЕНИЯ";
-    public const string UseBlur    = "ПРОЗРАЧНОЕ ОКНО";
-    public const string Logout     = "ВЫЙТИ";
+    public const string SaveData      = "СОХРАНЕНИЕ ДАННЫХ";
+    public const string RemoveData    = "УДАЛИТЬ СОХРАНЕННЫЕ ДАННЫЕ";
+    public const string Notifications = "УВЕДОМЛЕНИЯ О БАЛЛАХ";
+    public const string Theme         = "ТЕМА ОФОРМЛЕНИЯ";
+    public const string UseBlur       = "ПРОЗРАЧНОЕ ОКНО";
+    public const string Logout        = "ВЫЙТИ";
 }
