@@ -73,6 +73,10 @@ namespace StudentAccountTSTU {
 
             Services = services.BuildServiceProvider();
 
+            var settings = Services.GetRequiredService<Settings>();
+            var themeService = Services.GetRequiredService<ThemeService>();
+            themeService.ApplyTheme(settings.Theme);
+
             var mainViewModel = new MainViewModel();
             DataContext = mainViewModel;
 
