@@ -4,6 +4,8 @@ using System.Text.Json;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 
+using StudentAccountTSTU.Models;
+
 
 namespace StudentAccountTSTU.Services;
 
@@ -43,6 +45,9 @@ public partial class Settings : ObservableObject {
 
     [ObservableProperty]
     private bool _customAvatar = false;
+
+    [ObservableProperty]
+    private ThemeMode _theme = ThemeMode.Dark;
     #endregion
 
     public Settings() {
