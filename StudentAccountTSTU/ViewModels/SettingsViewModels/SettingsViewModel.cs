@@ -3,6 +3,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services;
 using StudentAccountTSTU.Services.Storage;
 
@@ -31,7 +32,21 @@ internal partial class SettingsViewModel : ViewModelBase {
         _webAccount = webAccount;
 
         Settings = settings;
+        Settings.PropertyChanged += (_, e) => {
+            if (e.PropertyName == nameof(Settings.Theme)) {
+                OnPropertyChanged(nameof(IsSystemTheme));
+                OnPropertyChanged(nameof(IsLightTheme));
+                OnPropertyChanged(nameof(IsDarkTheme));
+            }
+        };
     }
+
+    public bool IsSystemTheme => Settings.Theme == ThemeMode.System;
+    public bool IsLightTheme  => Settings.Theme == ThemeMode.Light;
+    public bool IsDarkTheme   => Settings.Theme == ThemeMode.Dark;
+
+    [RelayCommand]
+    private void SetTheme(ThemeMode mode) => Settings.Theme = mode;
 
     [RelayCommand]
     private void SelectSettings(string settingsPage) {

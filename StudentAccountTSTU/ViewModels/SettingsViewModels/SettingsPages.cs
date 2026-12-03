@@ -11,6 +11,7 @@ internal static class SettingsPages {
     /* НЕ ИМЕЮТ ОТДЕЛЬНОЙ СТРАНИЦЫ */
     public const string SaveData   = "СОХРАНЕНИЕ ДАННЫХ";
     public const string RemoveData = "УДАЛИТЬ СОХРАНЕННЫЕ ДАННЫЕ";
+    public const string Theme      = "ТЕМА ОФОРМЛЕНИЯ";
     public const string UseBlur    = "ПРОЗРАЧНОЕ ОКНО";
     public const string Logout     = "ВЫЙТИ";
 }
