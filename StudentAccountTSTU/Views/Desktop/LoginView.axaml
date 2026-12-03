@@ -15,8 +15,8 @@
             <ScrollViewer Grid.Row="0">
                 <TextBlock MaxWidth="400" HorizontalAlignment="Center" VerticalAlignment="Top" TextWrapping="Wrap" Text="{CompiledBinding AuthMessage}" Foreground="White" Margin="0, 0, 0, 20"/>
             </ScrollViewer>
-            <TextBox Grid.Row="1" Text="{CompiledBinding Username}" IsEnabled="{CompiledBinding !IsLoading}" HorizontalContentAlignment="Center" Background="#10FFFFFF" BorderBrush="Transparent" CornerRadius="26" PlaceholderText="ЛОГИН"/>
-            <TextBox Grid.Row="2" Text="{CompiledBinding Password}" IsEnabled="{CompiledBinding !IsLoading}" HorizontalContentAlignment="Center" Background="#10FFFFFF" BorderBrush="Transparent" CornerRadius="26" PlaceholderText="ПАРОЛЬ" PasswordChar="*"/>
+            <TextBox Grid.Row="1" Text="{CompiledBinding Username}" IsEnabled="{CompiledBinding !IsLoading}" HorizontalContentAlignment="Center" Background="{DynamicResource CardSurfaceBrush}" BorderBrush="Transparent" CornerRadius="26" PlaceholderText="ЛОГИН"/>
+            <TextBox Grid.Row="2" Text="{CompiledBinding Password}" IsEnabled="{CompiledBinding !IsLoading}" HorizontalContentAlignment="Center" Background="{DynamicResource CardSurfaceBrush}" BorderBrush="Transparent" CornerRadius="26" PlaceholderText="ПАРОЛЬ" PasswordChar="*"/>
             <Button Grid.Row="3" Content="ВОЙТИ" Command="{CompiledBinding LoginCommand}"/>
         </Grid>
 

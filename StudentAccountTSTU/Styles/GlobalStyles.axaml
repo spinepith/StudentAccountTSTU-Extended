@@ -110,21 +110,21 @@
       <Setter Property="HorizontalContentAlignment" Value="Center"/>
       <Setter Property="VerticalContentAlignment" Value="Center"/>
       <Setter Property="CornerRadius" Value="28"/>
-      <Setter Property="Background" Value="{DynamicResource CardSurfaceBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource InteractiveBrush}"/>
       <Setter Property="BorderBrush" Value="Transparent"/>
       <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource InteractiveTextBrush}"/>
       <Setter Property="RenderTransform" Value="scale(1)"/>
     </Style>
 
     <Style Selector="Button:pointerover /template/ ContentPresenter">
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
-      <Setter Property="Background" Value="{DynamicResource HoverSurfaceBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource InteractiveTextBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource InteractiveHoverBrush}"/>
     </Style>
 
     <Style Selector="Button:pressed /template/ ContentPresenter">
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
-      <Setter Property="Background" Value="{DynamicResource PressedSurfaceBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource InteractiveTextBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource InteractivePressedBrush}"/>
     </Style>
 
     <Style Selector="Button:pressed">
@@ -164,11 +164,11 @@
     </Style>
 
     <Style Selector="ToggleSwitch:unchecked /template/ Border#OuterBorder">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryTextBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveTextBrush}"/>
     </Style>
 
     <Style Selector="ToggleSwitch:unchecked /template/ Ellipse#SwitchKnobOff">
-        <Setter Property="Fill" Value="{DynamicResource PrimaryTextBrush}"/>
+        <Setter Property="Fill" Value="{DynamicResource InteractiveTextBrush}"/>
     </Style>
 
     <Style Selector="Border.TableLabel">

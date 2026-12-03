@@ -11,19 +11,19 @@
 
     <Grid>
 
-        <Border Classes.Blurred="{CompiledBinding IsLoading}" Background="#10FFFFFF" CornerRadius="28" Padding="4" ClipToBounds="True">
+        <Border Classes.Blurred="{CompiledBinding IsLoading}" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
             <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, *, 12*, *" ColumnSpacing="4" RowSpacing="4">
 
-                <Border Grid.ColumnSpan="2" Grid.Row="1" Grid.RowSpan="3" IsVisible="{CompiledBinding FirstTypeImage, Converter={x:Static ObjectConverters.IsNotNull}}" Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True">
+                <Border Grid.ColumnSpan="2" Grid.Row="1" Grid.RowSpan="3" IsVisible="{CompiledBinding FirstTypeImage, Converter={x:Static ObjectConverters.IsNotNull}}" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True">
                     <Image Source="{CompiledBinding FirstTypeImage}" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
 
                 <Grid Grid.ColumnSpan="2" Grid.Row="2" Grid.RowSpan="2" ColumnDefinitions="*, *" ColumnSpacing="4">
-                    <Border Grid.Column="0" IsVisible="{CompiledBinding SecondTypeFirstImage, Converter={x:Static ObjectConverters.IsNotNull}}" Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True">
+                    <Border Grid.Column="0" IsVisible="{CompiledBinding SecondTypeFirstImage, Converter={x:Static ObjectConverters.IsNotNull}}" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True">
                         <Image Source="{CompiledBinding SecondTypeFirstImage}" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
 
-                    <Border Grid.Column="1" IsVisible="{CompiledBinding SecondTypeSecondImage, Converter={x:Static ObjectConverters.IsNotNull}}" Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True">
+                    <Border Grid.Column="1" IsVisible="{CompiledBinding SecondTypeSecondImage, Converter={x:Static ObjectConverters.IsNotNull}}" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True">
                         <Image Source="{CompiledBinding SecondTypeSecondImage}" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                 </Grid>
@@ -34,11 +34,11 @@
                            TextAlignment="Center"
                            Text="{CompiledBinding LastUpdated}"
                            TextWrapping="Wrap"
-                           Foreground="#90FFFFFF"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
                            FontSize="10"
                            IsVisible="{CompiledBinding LastUpdated, Converter={x:Static ObjectConverters.IsNotNull}}"/>
 
-                <Border Grid.ColumnSpan="2" Grid.Row="1" Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True" Padding="4" IsVisible="{CompiledBinding ShowWeeksHeader}">
+                <Border Grid.ColumnSpan="2" Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True" Padding="4" IsVisible="{CompiledBinding ShowWeeksHeader}">
                     <Grid ColumnDefinitions="*, Auto, *">
 
                         <TextBlock Grid.Column="0"
@@ -47,7 +47,7 @@
                                    TextAlignment="Center" 
                                    Text="НЕЧЕТНАЯ НЕДЕЛЯ"
                                    TextWrapping="Wrap"
-                                   Foreground="#90FFFFFF"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
                                    Margin="8"/>
 
                         <Border Grid.Column="1" Width="2" VerticalAlignment="Stretch" CornerRadius="8" Background="#90FFFFFF"/>
@@ -58,12 +58,12 @@
                                    TextAlignment="Center" 
                                    Text="ЧЕТНАЯ НЕДЕЛЯ"
                                    TextWrapping="Wrap"
-                                   Foreground="#90FFFFFF"/>
+                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
 
                     </Grid>
                 </Border>
 
-                <Border Grid.Column="0" Grid.Row="2" Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True" IsVisible="{CompiledBinding !ShowCustomSchedule}">                      
+                <Border Grid.Column="0" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True" IsVisible="{CompiledBinding !ShowCustomSchedule}">                      
                     <ScrollViewer IsVisible="{CompiledBinding GroupedOddWeek, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <StackPanel Spacing="4" VerticalAlignment="Center">
 
@@ -118,7 +118,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <Border Grid.Column="1" Grid.Row="2" Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True" IsVisible="{CompiledBinding !ShowCustomSchedule}">                      
+                <Border Grid.Column="1" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True" IsVisible="{CompiledBinding !ShowCustomSchedule}">                      
                     <ScrollViewer Grid.Row="1" IsVisible="{CompiledBinding Schedule?.EvenWeek, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <StackPanel Spacing="4" VerticalAlignment="Center">
 

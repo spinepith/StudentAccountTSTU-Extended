@@ -48,7 +48,7 @@
     </UserControl.Styles>
 
 
-    <Border x:Name="RootBorder" CornerRadius="28" BorderThickness="1" Background="{DynamicResource CardSurfaceBrush}" Padding="4" ClipToBounds="False">
+    <Border x:Name="RootBorder" CornerRadius="28" BorderThickness="1" Background="{DynamicResource NavBarBackgroundBrush}" Padding="4" ClipToBounds="False">
         <Grid ClipToBounds="False">
 
             <Grid x:Name="SelectionGrid" HorizontalAlignment="Left" VerticalAlignment="Top" ClipToBounds="False">

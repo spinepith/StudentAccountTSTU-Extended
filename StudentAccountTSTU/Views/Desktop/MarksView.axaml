@@ -8,7 +8,7 @@
              x:Class="StudentAccountTSTU.Views.Desktop.MarksView"
              x:DataType="vm:MarksViewModel">
 
-    <Border Background="#10FFFFFF" CornerRadius="28" Padding="4" ClipToBounds="True">
+    <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
         <Grid RowDefinitions="*, Auto" RowSpacing="4">
             
             <Grid Grid.Row="0" Classes.Blurred="{CompiledBinding IsLoading}" RowDefinitions="Auto, *, Auto" RowSpacing="8">
@@ -18,11 +18,11 @@
                             TextAlignment="Center"
                             Text="{CompiledBinding LastUpdated}"
                             TextWrapping="Wrap"
-                            Foreground="#90FFFFFF"
+                            Foreground="{DynamicResource SecondaryTextBrush}"
                             FontSize="10"
                             IsVisible="{CompiledBinding LastUpdated, Converter={x:Static ObjectConverters.IsNotNull}}"/>
 
-                <Border Grid.Row="1" Background="#20FFFFFF" CornerRadius="24" Padding="4">
+                <Border Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4">
                     <Grid>
 
                         <TextBlock HorizontalAlignment="Center"
@@ -30,7 +30,7 @@
                                     TextAlignment="Center"
                                     Text="БАЛЛЫ"
                                     TextWrapping="Wrap"
-                                    Foreground="#90FFFFFF"
+                                    Foreground="{DynamicResource SecondaryTextBrush}"
                                     IsVisible="{CompiledBinding Marks, Converter={x:Static ObjectConverters.IsNull}}"/>
 
                         <ScrollViewer IsVisible="{CompiledBinding Marks, Converter={x:Static ObjectConverters.IsNotNull}}">

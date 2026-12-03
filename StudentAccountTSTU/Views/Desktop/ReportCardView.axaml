@@ -11,7 +11,7 @@
 
     <Grid>
 
-        <Border Classes.Blurred="{CompiledBinding IsLoading}" Background="#10FFFFFF" CornerRadius="28" Padding="4" ClipToBounds="True">
+        <Border Classes.Blurred="{CompiledBinding IsLoading}" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
             <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, *, 12*, *" ColumnSpacing="4" RowSpacing="4" Grid.IsSharedSizeScope="True">
 
                 <TextBlock Grid.ColumnSpan="2" Grid.Row="0"
@@ -19,11 +19,11 @@
                            TextAlignment="Center"
                            Text="{CompiledBinding LastUpdated}"
                            TextWrapping="Wrap"
-                           Foreground="#90FFFFFF"
+                           Foreground="{DynamicResource SecondaryTextBrush}"
                            FontSize="10"
                            IsVisible="{CompiledBinding LastUpdated, Converter={x:Static ObjectConverters.IsNotNull}}"/>
 
-                <Border Grid.ColumnSpan="2" Grid.Row="1" Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True" Padding="4">
+                <Border Grid.ColumnSpan="2" Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True" Padding="4">
                     <Grid ColumnDefinitions="*, Auto, *">
 
                         <TextBlock Grid.Column="0"
@@ -32,7 +32,7 @@
                                    TextAlignment="Center" 
                                    Text="ЭКЗАМЕНЫ"
                                    TextWrapping="Wrap"
-                                   Foreground="#90FFFFFF"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
                                    Margin="8"/>
 
                         <Border Grid.Column="1" Width="2" VerticalAlignment="Stretch" CornerRadius="8" Background="#90FFFFFF"/>
@@ -43,12 +43,12 @@
                                    TextAlignment="Center" 
                                    Text="ЗАЧЕТЫ"
                                    TextWrapping="Wrap"
-                                   Foreground="#90FFFFFF"/>
+                                   Foreground="{DynamicResource SecondaryTextBrush}"/>
 
                     </Grid>                
                 </Border>
 
-                <Border Grid.Column="0" Grid.Row="2" Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+                <Border Grid.Column="0" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                     <ScrollViewer HorizontalScrollBarVisibility="Auto" IsVisible="{CompiledBinding GrouppedExams, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <StackPanel Spacing="4" VerticalAlignment="Center">
                                 
@@ -125,7 +125,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <Border Grid.Column="1" Grid.Row="2" Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+                <Border Grid.Column="1" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                     <ScrollViewer HorizontalScrollBarVisibility="Auto" IsVisible="{CompiledBinding GrouppedTests, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <StackPanel Spacing="4" VerticalAlignment="Center">
                                 

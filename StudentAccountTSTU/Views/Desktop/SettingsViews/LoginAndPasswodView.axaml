@@ -8,10 +8,10 @@
              x:Class="StudentAccountTSTU.Views.Desktop.SettingsViews.LoginAndPasswordView"
              x:DataType="vm:LoginAndPasswordViewModel">
 
-    <Border Background="#10FFFFFF" CornerRadius="28" Padding="4" ClipToBounds="True">
+    <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
         <Grid RowDefinitions="*, 12*, Auto" RowSpacing="4">
                  
-            <Border Grid.Row="0" Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True" Padding="4">
+            <Border Grid.Row="0" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True" Padding="4">
                 <TextBlock Classes="Label"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
@@ -21,11 +21,11 @@
                         Margin="8"/>
             </Border>
 
-            <Border Grid.Row="1" Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+            <Border Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                 <ScrollViewer>
                     <StackPanel MinWidth="256" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="4">
-                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#10FFFFFF" Content="{CompiledBinding Login}" CornerRadius="26"/>
-                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#10FFFFFF" Content="{CompiledBinding Password}" CornerRadius="26"/>
+                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource CardSurfaceBrush}" Content="{CompiledBinding Login}" CornerRadius="26"/>
+                        <Label HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource CardSurfaceBrush}" Content="{CompiledBinding Password}" CornerRadius="26"/>
                         <Button Content="{CompiledBinding ShowHideText}" Command="{CompiledBinding ShowHideCommand}"/>
                     </StackPanel>
                 </ScrollViewer>

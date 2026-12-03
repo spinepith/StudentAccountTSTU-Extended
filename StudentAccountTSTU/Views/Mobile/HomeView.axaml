@@ -18,7 +18,7 @@
 
             <Grid Grid.Row="0" ColumnDefinitions="*, 4*, *" ColumnSpacing="4">
 
-                <Border Grid.Column="0" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
+                <Border Grid.Column="0" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
                     <Grid>
 
                         <Border CornerRadius="24" ClipToBounds="True" IsVisible="{CompiledBinding DisplayImage, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -32,14 +32,14 @@
                     </Grid>
                 </Border>
                 
-                <Border Grid.Column="1" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-                    <Border Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+                <Border Grid.Column="1" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+                    <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                         <TextBlock VerticalAlignment="Center" Text="{CompiledBinding UserDataViewModel.Greeting}" TextAlignment="Center" TextWrapping="Wrap"/>
                     </Border>
                 </Border>
 
-                <Border Grid.Column="2" Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True" Padding="4">
-                    <Button Padding="4" Background="#20FFFFFF" CornerRadius="20" Command="{CompiledBinding OpenSettingsCommand}" IsEnabled="{CompiledBinding !IsLoading}">
+                <Border Grid.Column="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True" Padding="4">
+                    <Button Padding="4" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="20" Command="{CompiledBinding OpenSettingsCommand}" IsEnabled="{CompiledBinding !IsLoading}">
                         <Svg Path="/Assets/UI/settings.svg"/>
                     </Button>
                 </Border>
@@ -48,8 +48,8 @@
         
             <Grid Grid.Row="1" RowDefinitions="2*, *" RowSpacing="4">
             
-                <Border Grid.Row="0" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-                     <Border Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+                <Border Grid.Row="0" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+                     <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                         <Grid>
 
                             <Panel IsVisible="{CompiledBinding !ShowHomeCustomImage}">
@@ -124,8 +124,8 @@
                     </Border>
                 </Border>
 
-                <Border Grid.Row="1" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-                   <Border Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True">
+                <Border Grid.Row="1" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+                   <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True">
                         <Panel VerticalAlignment="Stretch">
 
                             <TextBlock HorizontalAlignment="Center"
