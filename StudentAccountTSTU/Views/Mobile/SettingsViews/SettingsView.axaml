@@ -5,6 +5,7 @@
              xmlns:lotie="using:Avalonia.Labs.Lottie"
              xmlns:vm="using:StudentAccountTSTU.ViewModels.SettingsViewModels"
              xmlns:pages="using:StudentAccountTSTU.ViewModels.SettingsViewModels"
+             xmlns:models="using:StudentAccountTSTU.Models"
              mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="650"
              x:Class="StudentAccountTSTU.Views.Mobile.SettingsViews.SettingsView"
              x:DataType="vm:SettingsViewModel">
@@ -31,6 +32,17 @@
 
         <Style Selector="TextBlock">
             <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style Selector="Button.ThemeOption">
+            <Setter Property="MinHeight" Value="42"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+
+        <Style Selector="Button.ThemeOption.Selected">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
         </Style>
 
     </UserControl.Styles>
@@ -80,6 +92,23 @@
                             <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="#20FFFFFF" Margin="4, 8"/>
 
                             <!-- ИНТЕРФЕЙС -->
+                            <Border Background="{DynamicResource SubtleSurfaceBrush}" CornerRadius="20" Padding="16,12">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="{x:Static pages:SettingsPages.Theme}"/>
+                                    <UniformGrid Columns="3" ColumnSpacing="8">
+                                        <Button Classes="ThemeOption" Classes.Selected="{CompiledBinding IsSystemTheme}" Content="СИСТЕМНАЯ"
+                                                Command="{CompiledBinding SetThemeCommand}"
+                                                CommandParameter="{x:Static models:ThemeMode.System}"/>
+                                        <Button Classes="ThemeOption" Classes.Selected="{CompiledBinding IsLightTheme}" Content="СВЕТЛАЯ"
+                                                Command="{CompiledBinding SetThemeCommand}"
+                                                CommandParameter="{x:Static models:ThemeMode.Light}"/>
+                                        <Button Classes="ThemeOption" Classes.Selected="{CompiledBinding IsDarkTheme}" Content="ТЁМНАЯ"
+                                                Command="{CompiledBinding SetThemeCommand}"
+                                                CommandParameter="{x:Static models:ThemeMode.Dark}"/>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Border>
+
                             <Button Classes="SettingsButton" Command="{CompiledBinding SelectSettingsCommand}" CommandParameter="{x:Static pages:SettingsPages.AccentColor}">
                                 <Grid ColumnDefinitions="*, *">
                                     <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{x:Static pages:SettingsPages.AccentColor}" VerticalAlignment="Center"/>
