@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Style Selector=":is(TopLevel)">
-        <Setter Property="Background" Value="#FF282C34"/>
+        <Setter Property="Background" Value="{DynamicResource AppBackgroundBrush}"/>
     </Style>
   <Design.PreviewWith>
     <Border Padding="20">
@@ -71,38 +71,38 @@
   </Design.PreviewWith>
 
     <Style Selector="Label">
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="TextBox">
-      <Setter Property="PlaceholderForeground" Value="White"/>
-      <Setter Property="Foreground" Value="White"/>
-      <Setter Property="CaretBrush" Value="White"/>
+      <Setter Property="PlaceholderForeground" Value="{DynamicResource SecondaryTextBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+      <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}"/>
       <Setter Property="Background" Value="Transparent"/>
       <Setter Property="BorderBrush" Value="Transparent"/>
       <Setter Property="BorderThickness" Value="0"/>
     </Style>
 
     <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
-      <Setter Property="Background" Value="#18FFFFFF"/>
+      <Setter Property="Background" Value="{DynamicResource HoverSurfaceBrush}"/>
       <Setter Property="BorderBrush" Value="Transparent"/>
     </Style>
 
     <Style Selector="TextBox:pointerover">
-      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
-      <Setter Property="Background" Value="#08FFFFFF"/>
+      <Setter Property="Background" Value="{DynamicResource PressedSurfaceBrush}"/>
       <Setter Property="BorderBrush" Value="Transparent"/>
     </Style>
 
     <Style Selector="TextBox:focus">
-      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="SelectableTextBlock">
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="Button">
@@ -110,21 +110,21 @@
       <Setter Property="HorizontalContentAlignment" Value="Center"/>
       <Setter Property="VerticalContentAlignment" Value="Center"/>
       <Setter Property="CornerRadius" Value="28"/>
-      <Setter Property="Background" Value="#10FFFFFF"/>
+      <Setter Property="Background" Value="{DynamicResource CardSurfaceBrush}"/>
       <Setter Property="BorderBrush" Value="Transparent"/>
       <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
       <Setter Property="RenderTransform" Value="scale(1)"/>
     </Style>
 
     <Style Selector="Button:pointerover /template/ ContentPresenter">
-        <Setter Property="Foreground" Value="White"/>
-      <Setter Property="Background" Value="#18FFFFFF"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource HoverSurfaceBrush}"/>
     </Style>
 
     <Style Selector="Button:pressed /template/ ContentPresenter">
-        <Setter Property="Foreground" Value="White"/>
-      <Setter Property="Background" Value="#08FFFFFF"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource PressedSurfaceBrush}"/>
     </Style>
 
     <Style Selector="Button:pressed">
@@ -132,65 +132,65 @@
     </Style>
 
     <Style Selector="Button:disabled /template/ ContentPresenter">
-        <Setter Property="Foreground" Value="#80FFFFFF" />
+        <Setter Property="Foreground" Value="{DynamicResource DisabledTextBrush}" />
     </Style>
 
     <Style Selector="RadioButton">
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="RadioButton:pointerover /template/ ContentPresenter">
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="RadioButton:pressed /template/ ContentPresenter">
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="RadioButton:checked /template/ ContentPresenter">
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="RadioButton:checked:pointerover /template/ ContentPresenter">
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="RadioButton:disabled /template/ ContentPresenter">
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="RadioButton:unchecked /template/ Ellipse#OuterEllipse">
-        <Setter Property="Stroke" Value="White"/>
+        <Setter Property="Stroke" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="ToggleSwitch:unchecked /template/ Border#OuterBorder">
-        <Setter Property="BorderBrush" Value="White"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="ToggleSwitch:unchecked /template/ Ellipse#SwitchKnobOff">
-        <Setter Property="Fill" Value="White"/>
+        <Setter Property="Fill" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
     <Style Selector="Border.TableLabel">
-        <Setter Property="BorderBrush" Value="#20FFFFFF"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
         <Setter Property="BorderThickness" Value="0, 0, 0, 2"/>
         <Setter Property="Padding" Value="4, 0, 4, 4"/>
     </Style>
 
     <Style Selector="Border.TableValue">
-        <Setter Property="BorderBrush" Value="#20FFFFFF"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}"/>
         <Setter Property="BorderThickness" Value="0, 0, 0, 1"/>
         <Setter Property="Padding" Value="4, 0, 4, 4"/>
     </Style>
 
     <Style Selector="TextBlock.Label">
-        <Setter Property="Foreground" Value="#90FFFFFF"/>
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
 
     <Style Selector="TextBlock.Value">
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
