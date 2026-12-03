@@ -31,6 +31,7 @@ namespace StudentAccountTSTU {
 
             services.AddSingleton<WebAccount.Interfaces.IHttpService, HttpService>();
             services.AddSingleton<Settings>(provider => Settings.Load());
+            services.AddSingleton<ThemeService>();
 
             services.AddSingleton<WebAccount.WebAccount>(
                 provider => {
