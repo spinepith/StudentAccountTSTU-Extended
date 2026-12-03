@@ -11,7 +11,7 @@
     <Grid RowDefinitions="16*, 1.4*" RowSpacing="4">
 
         <Border Grid.Row="0"
-                Background="#10FFFFFF"
+                Background="{DynamicResource CardSurfaceBrush}"
                 CornerRadius="28"
                 Padding="4"
                 ClipToBounds="True"
@@ -39,8 +39,8 @@
             </Border>
         </Border>
 
-        <Border Grid.Row="1" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-            <Button VerticalAlignment="Stretch" Background="#20FFFFFF" CornerRadius="24" Content="НАЗАД" Command="{CompiledBinding BackToSettingsCommand}"/>
+        <Border Grid.Row="1" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+            <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="НАЗАД" Command="{CompiledBinding BackToSettingsCommand}"/>
         </Border>
 
     </Grid>

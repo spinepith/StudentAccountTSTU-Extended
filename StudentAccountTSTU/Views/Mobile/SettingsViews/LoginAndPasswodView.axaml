@@ -16,8 +16,8 @@
 
     <Grid RowDefinitions="*, 15*, 1.4*" RowSpacing="4">
         
-        <Border Grid.Row="0" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-            <Border Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True">
+        <Border Grid.Row="0" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+            <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True">
                 <TextBlock Classes="Label"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center"
@@ -27,20 +27,20 @@
             </Border>
         </Border>
 
-        <Border Grid.Row="1" Background="#10FFFFFF" CornerRadius="28" Padding="4" ClipToBounds="True">
-            <Border Grid.Row="1" Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+        <Border Grid.Row="1" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
+            <Border Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                 <ScrollViewer>
                     <StackPanel MinWidth="256" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="4">
-                        <Label Classes="DataLabel" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#10FFFFFF" Content="{CompiledBinding Login}" CornerRadius="26"/>
-                        <Label Classes="DataLabel" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="#10FFFFFF" Content="{CompiledBinding Password}" CornerRadius="26"/>
+                        <Label Classes="DataLabel" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource CardSurfaceBrush}" Content="{CompiledBinding Login}" CornerRadius="26"/>
+                        <Label Classes="DataLabel" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="{DynamicResource CardSurfaceBrush}" Content="{CompiledBinding Password}" CornerRadius="26"/>
                         <Button Classes="DataButton" HorizontalAlignment="Stretch" Content="{CompiledBinding ShowHideText}" Command="{CompiledBinding ShowHideCommand}"/>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
         </Border>
 
-        <Border Grid.Row="2" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-            <Button VerticalAlignment="Stretch" Background="#20FFFFFF" CornerRadius="24" Content="НАЗАД" Command="{CompiledBinding BackToAllSettingsCommand}"/>
+        <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+            <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="НАЗАД" Command="{CompiledBinding BackToAllSettingsCommand}"/>
         </Border>
 
     </Grid>

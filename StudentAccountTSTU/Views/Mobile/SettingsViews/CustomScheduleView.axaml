@@ -16,8 +16,8 @@
 
     <Grid RowDefinitions="*, 15*, 1.4*" RowSpacing="4">
         
-        <Border Grid.Row="0" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-            <Border Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True">
+        <Border Grid.Row="0" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+            <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True">
                 <TextBlock Classes="Label"
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center"
@@ -27,8 +27,8 @@
             </Border>
         </Border>
 
-        <Border Grid.Row="1" Background="#10FFFFFF" CornerRadius="28" Padding="4" ClipToBounds="True">
-            <Border Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+        <Border Grid.Row="1" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
+            <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel MinWidth="256" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="4">
                         
@@ -71,7 +71,7 @@
 
                         </Grid>
 
-                        <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="#20FFFFFF" Margin="4"/>
+                        <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4"/>
 
                         <StackPanel Spacing="8" IsVisible="{CompiledBinding IsFirstTypeSelected}">
                             <Button Classes="ScheduleButton" Content="НЕЧЕТНАЯ И ЧЕТНАЯ НЕДЕЛИ" Command="{CompiledBinding SelectFirstTypeImageCommand}"/>
@@ -82,7 +82,7 @@
                             <Button Grid.Column="1" Classes="ScheduleButton" Content="ЧЕТНАЯ НЕДЕЛЯ" Command="{CompiledBinding SelectSecondTypeSecondImageCommand}"/>
                         </Grid>
 
-                        <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="#20FFFFFF" Margin="4"/>
+                        <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4"/>
 
                         <StackPanel Spacing="8">
                             <Button Classes="ScheduleButton" Content="ПРИМЕНИТЬ" Command="{CompiledBinding ApplyCommand}" IsEnabled="{CompiledBinding CanApply}"/>
@@ -94,8 +94,8 @@
             </Border>
         </Border>
 
-        <Border Grid.Row="2" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-            <Button VerticalAlignment="Stretch" Background="#20FFFFFF" CornerRadius="24" Content="НАЗАД" Command="{CompiledBinding BackToAllSettingsCommand}"/>
+        <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+            <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="НАЗАД" Command="{CompiledBinding BackToAllSettingsCommand}"/>
         </Border>
 
     </Grid>

@@ -12,20 +12,20 @@
 
         <Grid Grid.Row="0" Classes.Blurred="{CompiledBinding IsLoading}" RowDefinitions="*, 14*, 1.4*" RowSpacing="4">
 
-            <Border Grid.Row="0" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-                <Border Background="#20FFFFFF" CornerRadius="24" ClipToBounds="True">
+            <Border Grid.Row="0" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+                <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True">
                     <TextBlock VerticalAlignment="Center"
                                HorizontalAlignment="Center"
                                TextAlignment="Center"
                                Text="{CompiledBinding LastUpdated}"
                                TextWrapping="Wrap"
-                               Foreground="#90FFFFFF"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
                                IsVisible="{CompiledBinding LastUpdated, Converter={x:Static ObjectConverters.IsNotNull}}"/>
                 </Border>
             </Border>
 
-            <Border Grid.Row="1" Background="#10FFFFFF" CornerRadius="28" Padding="4" ClipToBounds="True">
-                <Border Background="#20FFFFFF" CornerRadius="24" Padding="4" ClipToBounds="True">
+            <Border Grid.Row="1" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
+                <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                     <Grid>
 
                         <TextBlock HorizontalAlignment="Center"
@@ -33,7 +33,7 @@
                                    TextAlignment="Center"
                                    Text="БАЛЛЫ"
                                    TextWrapping="Wrap"
-                                   Foreground="#90FFFFFF"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
                                    IsVisible="{CompiledBinding Marks, Converter={x:Static ObjectConverters.IsNull}}"/>
 
                         <ScrollViewer IsVisible="{CompiledBinding Marks, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -132,8 +132,8 @@
                 </Border>
             </Border>
 
-            <Border Grid.Row="2" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-                <Button VerticalAlignment="Stretch" Background="#20FFFFFF" CornerRadius="24" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+            <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
             </Border>
 
         </Grid>
@@ -142,8 +142,8 @@
             <lotie:Lottie Path="/Assets/loading.json" Width="128" Height="128" RepeatCount="-1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Border>
 
-        <Border Grid.Row="1" Background="#10FFFFFF" CornerRadius="28" ClipToBounds="True" Padding="4">
-            <Button VerticalAlignment="Stretch" Background="#20FFFFFF" CornerRadius="24" Content="НАЗАД" Command="{CompiledBinding BackToLessonsCommand}"/>
+        <Border Grid.Row="1" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+            <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="НАЗАД" Command="{CompiledBinding BackToLessonsCommand}"/>
         </Border>
 
     </Grid>
