@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#FFF3F5F8"/>
+    <SolidColorBrush x:Key="DesktopOverlayBrush" Color="#10000000"/>
+    <SolidColorBrush x:Key="CardSurfaceBrush" Color="#CCFFFFFF"/>
+    <SolidColorBrush x:Key="InnerSurfaceBrush" Color="#E6FFFFFF"/>
+    <SolidColorBrush x:Key="SubtleSurfaceBrush" Color="#99FFFFFF"/>
+    <SolidColorBrush x:Key="HoverSurfaceBrush" Color="#18000000"/>
+    <SolidColorBrush x:Key="PressedSurfaceBrush" Color="#28000000"/>
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#22000000"/>
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#FF1C1E21"/>
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#FF5A6270"/>
+    <SolidColorBrush x:Key="DisabledTextBrush" Color="#801C1E21"/>
+    <SolidColorBrush x:Key="NavPillBrush" Color="#FF1C1E21"/>
+    <SolidColorBrush x:Key="NavSelectorBrush" Color="#18000000"/>
+</ResourceDictionary>
