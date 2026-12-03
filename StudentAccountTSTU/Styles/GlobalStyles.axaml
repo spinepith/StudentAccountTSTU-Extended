@@ -1,11 +1,12 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Style Selector=":is(TopLevel)">
-        <Setter Property="Background" Value="{DynamicResource AppBackgroundBrush}"/>
-    </Style>
+  <Style Selector=":is(TopLevel)">
+     <Setter Property="Background" Value="{DynamicResource AppBackgroundBrush}"/>
+  </Style>
+
   <Design.PreviewWith>
-    <Border Padding="20">
+     <Border Padding="20">
         <StackPanel Spacing="4">
 
             <Border BorderThickness="2" BorderBrush="CornflowerBlue">
@@ -67,7 +68,7 @@
             </Border>
 
         </StackPanel>
-    </Border>
+     </Border>
   </Design.PreviewWith>
 
     <Style Selector="Label">

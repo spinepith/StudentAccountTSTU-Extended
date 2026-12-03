@@ -36,17 +36,6 @@
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
 
-        <Style Selector="Button.ThemeOption">
-            <Setter Property="MinHeight" Value="42"/>
-            <Setter Property="CornerRadius" Value="14"/>
-            <Setter Property="BorderThickness" Value="2"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
-        </Style>
-
-        <Style Selector="Button.ThemeOption.Selected">
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
-        </Style>
-
     </UserControl.Styles>
 
     <Grid>
@@ -101,22 +90,13 @@
                             <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4, 8"/>
 
                             <!-- ИНТЕРФЕЙС -->
-                            <Border Background="{DynamicResource SubtleSurfaceBrush}" CornerRadius="20" Padding="16,12">
-                                <StackPanel Spacing="10">
-                                    <TextBlock Text="{x:Static pages:SettingsPages.Theme}"/>
-                                    <UniformGrid Columns="3" ColumnSpacing="8">
-                                        <Button Classes="ThemeOption" Classes.Selected="{CompiledBinding IsSystemTheme}" Content="СИСТЕМНАЯ"
-                                                Command="{CompiledBinding SetThemeCommand}"
-                                                CommandParameter="{x:Static models:ThemeMode.System}"/>
-                                        <Button Classes="ThemeOption" Classes.Selected="{CompiledBinding IsLightTheme}" Content="СВЕТЛАЯ"
-                                                Command="{CompiledBinding SetThemeCommand}"
-                                                CommandParameter="{x:Static models:ThemeMode.Light}"/>
-                                        <Button Classes="ThemeOption" Classes.Selected="{CompiledBinding IsDarkTheme}" Content="ТЁМНАЯ"
-                                                Command="{CompiledBinding SetThemeCommand}"
-                                                CommandParameter="{x:Static models:ThemeMode.Dark}"/>
-                                    </UniformGrid>
-                                </StackPanel>
-                            </Border>
+                            <StackPanel Spacing="10">
+                                <UniformGrid Columns="3" ColumnSpacing="8">
+                                    <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsSystemTheme}" HorizontalContentAlignment="Center" Content="СИСТЕМНАЯ" Command="{CompiledBinding SetThemeCommand}" CommandParameter="{x:Static models:ThemeMode.System}"/>
+                                    <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsLightTheme}" HorizontalContentAlignment="Center" Content="СВЕТЛАЯ" Command="{CompiledBinding SetThemeCommand}" CommandParameter="{x:Static models:ThemeMode.Light}"/>
+                                    <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsDarkTheme}" HorizontalContentAlignment="Center" Content="ТЁМНАЯ" Command="{CompiledBinding SetThemeCommand}" CommandParameter="{x:Static models:ThemeMode.Dark}"/>
+                                </UniformGrid>
+                            </StackPanel>
 
                             <Button Classes="SettingsRadioButton" Command="{CompiledBinding ToggleUseBlurCommand}" IsVisible="{OnPlatform Default=False, Windows=True}">
                                 <Grid ColumnDefinitions="*, Auto">
