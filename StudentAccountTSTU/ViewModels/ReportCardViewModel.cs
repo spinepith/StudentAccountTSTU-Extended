@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 using WebAccount.Models;
@@ -71,6 +74,9 @@ internal partial class ReportCardViewModel : ViewModelBase {
         if (reportCard is not null) {
             ReportCard = reportCard;
             await FileStorage.SaveAsync(ReportCard, Path.Combine("Data", "ReportCard.json"));
+            var offlineCache = App.Services?.GetService<IOfflineCache>();
+            if (offlineCache is not null)
+                await offlineCache.SetAsync(OfflineCacheSections.ReportCard, reportCard);
             await UpdateLastModifiedDate(Path.Combine("Data", "ReportCard.json"));
         }
     }

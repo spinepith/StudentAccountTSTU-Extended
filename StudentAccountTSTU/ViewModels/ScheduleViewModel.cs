@@ -8,7 +8,10 @@ using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
 using StudentAccountTSTU.Services;
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 using WebAccount.Models;
@@ -108,6 +111,9 @@ internal partial class ScheduleViewModel : ViewModelBase {
         if (schedule is not null) {
             Schedule = schedule;
             await FileStorage.SaveAsync(Schedule, Path.Combine("Data", "Schedule.json"));
+            var offlineCache = App.Services?.GetService<IOfflineCache>();
+            if (offlineCache is not null)
+                await offlineCache.SetAsync(OfflineCacheSections.Schedule, schedule);
             await UpdateLastModifiedDate(Path.Combine("Data", "Schedule.json"));
         }
     }
