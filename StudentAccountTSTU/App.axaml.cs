@@ -56,7 +56,8 @@ namespace StudentAccountTSTU {
                     provider.GetRequiredService<WebAccount.WebAccount>(),
                     provider.GetRequiredService<Settings>(),
                     provider.GetRequiredService<MarksChangeTracker>(),
-                    provider.GetRequiredService<INotificationService>()
+                    provider.GetRequiredService<INotificationService>(),
+                    provider.GetRequiredService<AppModeService>()
                 )
             );
 
