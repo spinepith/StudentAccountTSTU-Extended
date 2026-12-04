@@ -79,5 +79,10 @@ internal partial class LoginViewModel : ViewModelBase {
         }
     }
 
+    [RelayCommand]
+    private Task EnterOffline() {
+        return Task.CompletedTask;
+    }
+
     private bool CanLogin() => !IsLoading;
 }
