@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!-- Фон приложения -->
     <SolidColorBrush x:Key="AppBackgroundBrush" Color="#FFFFFFFF"/>
-    <SolidColorBrush x:Key="DesktopOverlayBrush" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="DesktopOverlayBrush" Color="#40FFFFFF"/>
 
     <!-- Интерактивные элементы (кнопки и т.п.) -->
     <SolidColorBrush x:Key="InteractiveBrush" Color="#462655FF"/>
@@ -27,4 +27,7 @@
     <SolidColorBrush x:Key="NavBarBackgroundBrush" Color="#FFE0E7FF"/>
     <SolidColorBrush x:Key="NavSelectorBrush" Color="#462655FF"/>
     <SolidColorBrush x:Key="NavPillBrush" Color="White"/>
+
+    <!-- Логотип -->
+    <x:String x:Key="AppLogoPath">/Assets/logo.svg</x:String>
 </ResourceDictionary>

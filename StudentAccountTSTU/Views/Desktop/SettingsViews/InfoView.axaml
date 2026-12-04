@@ -19,7 +19,7 @@
             <Border BorderBrush="White" BorderThickness="2" CornerRadius="24">
                 <Grid RowDefinitions="*, *, *" RowSpacing="8">
 
-                    <Svg Grid.Row="0" Path="/Assets/logo-white.svg" VerticalAlignment="Center"/>
+                    <Svg Grid.Row="0" Path="{DynamicResource AppLogoPath}" VerticalAlignment="Center"/>
 
                     <TextBlock Grid.Row="1"
                                HorizontalAlignment="Center"

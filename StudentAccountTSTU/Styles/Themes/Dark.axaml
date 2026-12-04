@@ -27,4 +27,7 @@
     <SolidColorBrush x:Key="NavBarBackgroundBrush" Color="#10FFFFFF"/>
     <SolidColorBrush x:Key="NavSelectorBrush" Color="#20FFFFFF"/>
     <SolidColorBrush x:Key="NavPillBrush" Color="White"/>
+
+    <!-- Логотип -->
+    <x:String x:Key="AppLogoPath">/Assets/logo-white.svg</x:String>
 </ResourceDictionary>
