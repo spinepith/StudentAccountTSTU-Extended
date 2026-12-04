@@ -41,6 +41,7 @@ namespace StudentAccountTSTU {
                     : new FileKeyValueStorage()
             );
             services.AddSingleton<IOfflineCache, KeyValueOfflineCache>();
+            services.AddSingleton<AppModeService>();
             services.AddSingleton<ISnapshotStore, KeyValueSnapshotStore>();
             services.AddSingleton<MarksDiffService>();
             services.AddSingleton<MarksChangeTracker>();
