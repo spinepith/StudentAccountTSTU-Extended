@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services.Notifications;
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 
@@ -83,6 +84,9 @@ internal partial class LessonsViewModel : ViewModelBase {
         if (lessons is not null) {
             Lessons = lessons;
             await FileStorage.SaveAsync(Lessons, lessonsPath);
+            var offlineCache = App.Services?.GetService<IOfflineCache>();
+            if (offlineCache is not null)
+                await offlineCache.SetAsync(OfflineCacheSections.Lessons, lessons);
             await UpdateLastModifiedDate(lessonsPath);
         }
     }
