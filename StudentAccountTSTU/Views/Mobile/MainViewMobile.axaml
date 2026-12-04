@@ -12,9 +12,12 @@
     <Grid Background="{DynamicResource AppBackgroundBrush}" RowDefinitions="*">
         <ContentControl Content="{CompiledBinding CurrentPage}" IsVisible="{CompiledBinding !IsAuthenticated}"/>
 
-        <Grid RowDefinitions="*, 68" RowSpacing="20" Margin="{OnPlatform Default='20, 0', Browser='20, 0, 20, 24'}" IsVisible="{CompiledBinding IsAuthenticated}">
-            <ContentControl Grid.Row="0" x:Name="MainContentArea" Content="{CompiledBinding CurrentPage}" Padding="4"/>
-            <local:NavigationBar Grid.Row="1" Orientation="Horizontal" SelectedIndex="{CompiledBinding CurrentPageIndex, Mode=OneWay}" TabClickedCommand="{CompiledBinding TabClickedCommand}" MarksBadgeCount="{CompiledBinding UnseenMarksCount, Mode=OneWay}" IsEnabled="{CompiledBinding IsAuthenticated}"/>
+        <Grid RowDefinitions="Auto, *, 68" RowSpacing="12" Margin="{OnPlatform Default='20, 8, 20, 0', Browser='20, 8, 20, 24'}" IsVisible="{CompiledBinding IsAuthenticated}">
+            <Border Grid.Row="0" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="20" Padding="12,8" IsVisible="{CompiledBinding IsOfflineMode}">
+                <TextBlock Text="{CompiledBinding OfflineBannerText}" Classes="Label" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"/>
+            </Border>
+            <ContentControl Grid.Row="1" x:Name="MainContentArea" Content="{CompiledBinding CurrentPage}" Padding="4"/>
+            <local:NavigationBar Grid.Row="2" Orientation="Horizontal" SelectedIndex="{CompiledBinding CurrentPageIndex, Mode=OneWay}" TabClickedCommand="{CompiledBinding TabClickedCommand}" MarksBadgeCount="{CompiledBinding UnseenMarksCount, Mode=OneWay}" IsEnabled="{CompiledBinding IsAuthenticated}"/>
         </Grid>
     </Grid>
 
