@@ -20,7 +20,7 @@
 
     <Grid RowDefinitions="*, 1.4*" HorizontalAlignment="Center" VerticalAlignment="Stretch" RowSpacing="4" MinWidth="200">
 
-        <Svg Grid.Row="0" Path="/Assets/logo-white.svg" VerticalAlignment="Top"/>
+        <Svg Grid.Row="0" Path="{DynamicResource AppLogoPath}" VerticalAlignment="Top"/>
 
         <Grid Grid.Row="1" RowDefinitions="Auto, Auto, Auto, Auto, Auto" RowSpacing="4" MaxWidth="300" VerticalAlignment="Top">
             
@@ -31,7 +31,7 @@
             <TextBox Grid.Row="1" Classes="DataTextBox" Text="{CompiledBinding Username}" IsEnabled="{CompiledBinding !IsLoading}" PlaceholderText="ЛОГИН"/>
             <TextBox Grid.Row="2" Classes="DataTextBox" Text="{CompiledBinding Password}" IsEnabled="{CompiledBinding !IsLoading}" PlaceholderText="ПАРОЛЬ" PasswordChar="*"/>
             <Button Grid.Row="3" MinHeight="48" Content="ВОЙТИ" Command="{CompiledBinding LoginCommand}"/>
-            <Button Grid.Row="4" MinHeight="48" Content="ОФЛАЙН" Command="{CompiledBinding EnterOfflineCommand}"/>
+            <Button Grid.Row="4" MinHeight="48" Content="ОФЛАЙН" Margin="0, 12, 0, 0" Command="{CompiledBinding EnterOfflineCommand}"/>
         
         </Grid>
 
