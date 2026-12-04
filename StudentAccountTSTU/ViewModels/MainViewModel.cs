@@ -141,6 +141,7 @@ internal partial class MainViewModel : ViewModelBase {
             httpService.Cts = new System.Threading.CancellationTokenSource();
         }
 
+        _appModeService?.EnterOnline();
         IsAuthenticated = false;
         CurrentPageIndex = 0;
         CurrentPage = new LoginViewModel(this, _settings, _webAccount);
@@ -148,6 +149,9 @@ internal partial class MainViewModel : ViewModelBase {
         var tracker = App.Services?.GetService<MarksChangeTracker>();
         if (tracker is not null)
             await tracker.ClearAllAsync();
+        var offlineCache = App.Services?.GetService<IOfflineCache>();
+        if (offlineCache is not null)
+            await offlineCache.ClearAllAsync();
     }
 
     internal void NavigateToPage(int index) {
