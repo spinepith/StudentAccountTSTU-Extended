@@ -5,8 +5,11 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
 using StudentAccountTSTU.Crypto;
 using StudentAccountTSTU.Services;
+using StudentAccountTSTU.Services.Offline;
 
 
 namespace StudentAccountTSTU.ViewModels;
@@ -27,7 +30,12 @@ internal partial class LoginViewModel : ViewModelBase {
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
+    [NotifyCanExecuteChangedFor(nameof(EnterOfflineCommand))]
     private bool _isLoading = false;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(EnterOfflineCommand))]
+    private bool _hasOfflineCache = false;
 
     internal LoginViewModel(MainViewModel mainViewModel, Settings settings, WebAccount.WebAccount webAccount) {
         _mainViewModel = mainViewModel;
@@ -50,6 +58,13 @@ internal partial class LoginViewModel : ViewModelBase {
             _settings.UserLogin    = null;
             _settings.UserPassword = null;
         }
+
+        _ = CheckOfflineCacheAsync();
+    }
+
+    private async Task CheckOfflineCacheAsync() {
+        var cache = App.Services?.GetService<IOfflineCache>();
+        HasOfflineCache = cache is not null && await cache.HasAnyAsync();
     }
 
     [RelayCommand(CanExecute = nameof(CanLogin))]
@@ -79,10 +94,12 @@ internal partial class LoginViewModel : ViewModelBase {
         }
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanEnterOffline))]
     private Task EnterOffline() {
         return Task.CompletedTask;
     }
+
+    private bool CanEnterOffline() => !IsLoading && HasOfflineCache;
 
     private bool CanLogin() => !IsLoading;
 }
