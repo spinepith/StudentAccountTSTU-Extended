@@ -124,6 +124,14 @@ internal partial class MainViewModel : ViewModelBase {
         NavigateToPage(CurrentPageIndex);
     }
 
+    [RelayCommand]
+    private void GoOnline() {
+        _appModeService?.EnterOnline();
+        IsAuthenticated = false;
+        CurrentPageIndex = 0;
+        CurrentPage = new LoginViewModel(this, _settings, _webAccount);
+    }
+
     internal async Task Logout() {
         App.Services?.GetService<MarksRefreshService>()?.StopPeriodicRefresh();
 
