@@ -5,6 +5,9 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 namespace StudentAccountTSTU.ViewModels;
@@ -30,6 +33,7 @@ internal partial class GroupsViewModel : ViewModelBase {
         _activeLoadingTasks = activeLoadingTasks;
         _webAccount = webAccount;
 
+        SubscribeAppModeChanges(GetDataCommand);
         _ = InitializeDataAsync();
     }
 
@@ -60,11 +64,14 @@ internal partial class GroupsViewModel : ViewModelBase {
         if (groups is not null) {
             Groups = groups;
             await FileStorage.SaveAsync(Groups, groupsPath);
+            var offlineCache = App.Services?.GetService<IOfflineCache>();
+            if (offlineCache is not null)
+                await offlineCache.SetAsync(OfflineCacheSections.Groups, groups);
             await UpdateLastModifiedDate(groupsPath);
         }
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;
@@ -73,6 +80,17 @@ internal partial class GroupsViewModel : ViewModelBase {
     }
 
     private async Task LoadGroupsAsync() {
+        if (App.Services?.GetService<AppModeService>()?.IsOffline == true) {
+            await LoadFromCacheAsync();
+            if (Groups is null && App.Services?.GetService<OfflinePortalClient>() is { } offlineClient) {
+                Groups = await offlineClient.GetGroupsAsync();
+                var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.Groups);
+                if (savedAt.HasValue)
+                    LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+            }
+            return;
+        }
+
         var path = Path.Combine("Data", "Groups.json");
 
         if (!await FileStorage.CheckExistsAsync(path))

@@ -13,6 +13,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Services;
 using StudentAccountTSTU.Services.Notifications;
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 using StudentAccountTSTU.Stores;
 using StudentAccountTSTU.ViewModels;
@@ -39,6 +40,9 @@ namespace StudentAccountTSTU {
                     ? new BrowserKeyValueStorage()
                     : new FileKeyValueStorage()
             );
+            services.AddSingleton<IOfflineCache, KeyValueOfflineCache>();
+            services.AddSingleton<AppModeService>();
+            services.AddSingleton<OfflinePortalClient>();
             services.AddSingleton<ISnapshotStore, KeyValueSnapshotStore>();
             services.AddSingleton<MarksDiffService>();
             services.AddSingleton<MarksChangeTracker>();
@@ -52,7 +56,8 @@ namespace StudentAccountTSTU {
                     provider.GetRequiredService<WebAccount.WebAccount>(),
                     provider.GetRequiredService<Settings>(),
                     provider.GetRequiredService<MarksChangeTracker>(),
-                    provider.GetRequiredService<INotificationService>()
+                    provider.GetRequiredService<INotificationService>(),
+                    provider.GetRequiredService<AppModeService>()
                 )
             );
 

@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services.Notifications;
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 
@@ -39,6 +40,7 @@ internal partial class LessonsViewModel : ViewModelBase {
     internal LessonsViewModel(Dictionary<string, Task?> activeLoadingTasks, WebAccount.WebAccount webAccount) {
         _activeLoadingTasks = activeLoadingTasks;
         _webAccount = webAccount;
+        SubscribeAppModeChanges(GetDataCommand);
         _changeTracker = App.Services?.GetService<MarksChangeTracker>();
         if (_changeTracker is not null) {
             _changeTracker.PropertyChanged += (_, e) => {
@@ -83,11 +85,14 @@ internal partial class LessonsViewModel : ViewModelBase {
         if (lessons is not null) {
             Lessons = lessons;
             await FileStorage.SaveAsync(Lessons, lessonsPath);
+            var offlineCache = App.Services?.GetService<IOfflineCache>();
+            if (offlineCache is not null)
+                await offlineCache.SetAsync(OfflineCacheSections.Lessons, lessons);
             await UpdateLastModifiedDate(lessonsPath);
         }
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;
@@ -96,6 +101,21 @@ internal partial class LessonsViewModel : ViewModelBase {
     }
 
     private async Task LoadLessonsAsync() {
+        if (App.Services?.GetService<AppModeService>()?.IsOffline == true) {
+            await LoadFromCacheAsync();
+            if (Lessons is null && App.Services?.GetService<OfflinePortalClient>() is { } offlineClient) {
+                var offlineLessons = await offlineClient.GetLessonsAsync();
+                if (offlineLessons is not null) {
+                    offlineLessons.Add("Все");
+                    Lessons = offlineLessons;
+                    var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.Lessons);
+                    if (savedAt.HasValue)
+                        LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+                }
+            }
+            return;
+        }
+
         var path = Path.Combine("Data", "Lessons.json");
 
         if (!await FileStorage.CheckExistsAsync(path))

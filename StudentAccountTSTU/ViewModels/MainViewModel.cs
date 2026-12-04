@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Services;
 using StudentAccountTSTU.Services.Notifications;
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 using StudentAccountTSTU.Stores;
 using StudentAccountTSTU.ViewModels.SettingsViewModels;
@@ -25,6 +26,7 @@ internal partial class MainViewModel : ViewModelBase {
     private readonly IHttpService _httpService;
     private readonly WebAccount.WebAccount _webAccount;
     private readonly MarksChangeTracker? _marksChangeTracker;
+    private readonly AppModeService? _appModeService;
 
 
     [ObservableProperty]
@@ -37,6 +39,10 @@ internal partial class MainViewModel : ViewModelBase {
     private int _currentPageIndex;
 
     public int UnseenMarksCount => _marksChangeTracker?.UnseenCount ?? 0;
+
+    public bool IsOfflineMode => _appModeService?.IsOffline ?? false;
+
+    public string OfflineBannerText => _appModeService?.OfflineBannerText ?? string.Empty;
 
     public Settings Settings => _settings;
 
@@ -54,6 +60,16 @@ internal partial class MainViewModel : ViewModelBase {
                     OnPropertyChanged(nameof(UnseenMarksCount));
             };
             _ = _marksChangeTracker.InitializeAsync();
+        }
+
+        _appModeService = App.Services.GetService<AppModeService>();
+        if (_appModeService is not null) {
+            _appModeService.PropertyChanged += (_, e) => {
+                if (e.PropertyName is nameof(AppModeService.Mode) or nameof(AppModeService.IsOffline))
+                    OnPropertyChanged(nameof(IsOfflineMode));
+                if (e.PropertyName is nameof(AppModeService.CacheDate) or nameof(AppModeService.OfflineBannerText))
+                    OnPropertyChanged(nameof(OfflineBannerText));
+            };
         }
 
         CurrentPage = new LoginViewModel(this, _settings, _webAccount);
@@ -87,12 +103,33 @@ internal partial class MainViewModel : ViewModelBase {
     }
 
     internal void Login() {
+        App.Services?.GetService<AppModeService>()?.EnterOnline();
         IsAuthenticated = true;
         CurrentPageIndex = 0;
         NavigateToPage(CurrentPageIndex);
 
         if (OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() || OperatingSystem.IsLinux())
             App.Services?.GetService<MarksRefreshService>()?.StartPeriodicRefresh(TimeSpan.FromMinutes(30));
+    }
+
+    internal async Task EnterOfflineModeAsync() {
+        App.Services?.GetService<MarksRefreshService>()?.StopPeriodicRefresh();
+
+        var offlineCache = App.Services?.GetService<IOfflineCache>();
+        var latest = offlineCache is not null ? await offlineCache.GetLatestSavedAtAsync() : null;
+        App.Services?.GetService<AppModeService>()?.EnterOffline(latest);
+
+        IsAuthenticated = true;
+        CurrentPageIndex = 0;
+        NavigateToPage(CurrentPageIndex);
+    }
+
+    [RelayCommand]
+    private void GoOnline() {
+        _appModeService?.EnterOnline();
+        IsAuthenticated = false;
+        CurrentPageIndex = 0;
+        CurrentPage = new LoginViewModel(this, _settings, _webAccount);
     }
 
     internal async Task Logout() {
@@ -104,6 +141,7 @@ internal partial class MainViewModel : ViewModelBase {
             httpService.Cts = new System.Threading.CancellationTokenSource();
         }
 
+        _appModeService?.EnterOnline();
         IsAuthenticated = false;
         CurrentPageIndex = 0;
         CurrentPage = new LoginViewModel(this, _settings, _webAccount);
@@ -111,6 +149,9 @@ internal partial class MainViewModel : ViewModelBase {
         var tracker = App.Services?.GetService<MarksChangeTracker>();
         if (tracker is not null)
             await tracker.ClearAllAsync();
+        var offlineCache = App.Services?.GetService<IOfflineCache>();
+        if (offlineCache is not null)
+            await offlineCache.ClearAllAsync();
     }
 
     internal void NavigateToPage(int index) {

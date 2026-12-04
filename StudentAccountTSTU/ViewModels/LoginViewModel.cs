@@ -5,8 +5,12 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
 using StudentAccountTSTU.Crypto;
 using StudentAccountTSTU.Services;
+using StudentAccountTSTU.Services.Offline;
+using StudentAccountTSTU.Services.Storage;
 
 
 namespace StudentAccountTSTU.ViewModels;
@@ -15,6 +19,7 @@ internal partial class LoginViewModel : ViewModelBase {
     private readonly MainViewModel _mainViewModel;
     private readonly Settings _settings;
     private readonly WebAccount.WebAccount _webAccount;
+    private bool _enteredOffline;
 
     [ObservableProperty]
     private string _username = string.Empty;
@@ -28,6 +33,10 @@ internal partial class LoginViewModel : ViewModelBase {
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
     private bool _isLoading = false;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(EnterOfflineCommand))]
+    private bool _hasOfflineCache = false;
 
     internal LoginViewModel(MainViewModel mainViewModel, Settings settings, WebAccount.WebAccount webAccount) {
         _mainViewModel = mainViewModel;
@@ -50,6 +59,23 @@ internal partial class LoginViewModel : ViewModelBase {
             _settings.UserLogin    = null;
             _settings.UserPassword = null;
         }
+
+        _ = CheckOfflineCacheAsync();
+    }
+
+    private async Task CheckOfflineCacheAsync() {
+        var cache = App.Services?.GetService<IOfflineCache>();
+        if (cache is not null && await cache.HasAnyAsync()) {
+            HasOfflineCache = true;
+            return;
+        }
+
+        HasOfflineCache =
+            await FileStorage.CheckExistsAsync(System.IO.Path.Combine("Data", "UserData.json")) ||
+            await FileStorage.CheckExistsAsync(System.IO.Path.Combine("Data", "Lessons.json")) ||
+            await FileStorage.CheckExistsAsync(System.IO.Path.Combine("Data", "Schedule.json")) ||
+            await FileStorage.CheckExistsAsync(System.IO.Path.Combine("Data", "ReportCard.json")) ||
+            await FileStorage.CheckExistsAsync(System.IO.Path.Combine("Data", "Groups.json"));
     }
 
     [RelayCommand(CanExecute = nameof(CanLogin))]
@@ -57,9 +83,15 @@ internal partial class LoginViewModel : ViewModelBase {
         if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
             return;
 
+        _enteredOffline = false;
         IsLoading = true;
 
         var result = await _webAccount.LoginAsync(Username, Password);
+        if (_enteredOffline || _mainViewModel.IsOfflineMode) {
+            IsLoading = false;
+            return;
+        }
+
         if (result.succes is true) {
             AuthMessage = "УСПЕШНО";
 
@@ -78,6 +110,22 @@ internal partial class LoginViewModel : ViewModelBase {
             IsLoading = false;
         }
     }
+
+    [RelayCommand(CanExecute = nameof(CanEnterOffline))]
+    private async Task EnterOffline() {
+        _enteredOffline = true;
+
+        if (App.Services?.GetService<WebAccount.Interfaces.IHttpService>() is HttpService httpService) {
+            httpService.Cts.Cancel();
+            httpService.Cts.Dispose();
+            httpService.Cts = new System.Threading.CancellationTokenSource();
+        }
+
+        IsLoading = false;
+        await _mainViewModel.EnterOfflineModeAsync();
+    }
+
+    private bool CanEnterOffline() => HasOfflineCache;
 
     private bool CanLogin() => !IsLoading;
 }

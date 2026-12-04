@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services.Notifications;
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 using WebAccount.Models;
@@ -73,6 +74,7 @@ internal partial class MarksViewModel : ViewModelBase {
 
         CurrentLesson = _lessonName;
 
+        SubscribeAppModeChanges(GetDataCommand);
         _ = InitializeDataAsync();
     }
 
@@ -110,6 +112,7 @@ internal partial class MarksViewModel : ViewModelBase {
         if (lessonsData is not null) {
             CurrentUserName ??= await _webAccount.GetUserNameAsync();
             await SaveMarksSnapshotAsync(lessonsData);
+            await SaveMarksToOfflineCacheAsync(lessonsData);
 
             Marks = ConvertToWrappedMarks(lessonsData);
             if (_lessonName is not "Все") {
@@ -148,6 +151,23 @@ internal partial class MarksViewModel : ViewModelBase {
         await snapshotStore.SaveSnapshotAsync(fetchedSnapshot);
     }
 
+    private async Task SaveMarksToOfflineCacheAsync(List<Marks.Lesson> lessonsData) {
+        var offlineCache = App.Services?.GetService<IOfflineCache>();
+        if (offlineCache is null)
+            return;
+
+        if (_lessonName is "Все") {
+            await offlineCache.SetAsync(OfflineCacheSections.MarksAll, lessonsData);
+            foreach (var lessonData in lessonsData) {
+                if (!string.IsNullOrWhiteSpace(lessonData.Name))
+                    await offlineCache.SetAsync(OfflineCacheSections.MarksForLesson(lessonData.Name), lessonData);
+            }
+        }
+        else if (lessonsData.Count > 0) {
+            await offlineCache.SetAsync(OfflineCacheSections.MarksForLesson(_lessonName), lessonsData[0]);
+        }
+    }
+
     private List<LessonMarkWrapper> ConvertToWrappedMarks(List<Marks.Lesson> lessons) {
         var result = new List<LessonMarkWrapper>();
 
@@ -170,16 +190,27 @@ internal partial class MarksViewModel : ViewModelBase {
         return result;
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;
-        CurrentUserName = await _webAccount.GetUserNameAsync();
+        if (App.Services?.GetService<AppModeService>()?.IsOffline != true)
+            CurrentUserName = await _webAccount.GetUserNameAsync();
         await InitializeWithCacheAsync(_activeLoadingTasks, $"Marks_{CurrentLesson}_Init", LoadMarksAsync, LoadFromCacheAsync, $"Marks_{CurrentLesson}_Refresh");
         IsLoading = false;
     }
 
     private async Task LoadMarksAsync() {
+        if (App.Services?.GetService<AppModeService>()?.IsOffline == true) {
+            await LoadFromCacheAsync();
+            if (Marks is null && App.Services?.GetService<OfflinePortalClient>() is { } offlineClient) {
+                var offlineMarks = await offlineClient.GetMarksAsync(_lessonName);
+                if (offlineMarks is not null)
+                    Marks = ConvertToWrappedMarks(offlineMarks);
+            }
+            return;
+        }
+
         if (_lessonName is "Все") {
             var marksDirectory = Path.Combine("Data", "Marks");
             var lessonsPath = Path.Combine("Data", "Lessons.json");

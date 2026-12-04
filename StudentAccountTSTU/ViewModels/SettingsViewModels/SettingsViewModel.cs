@@ -3,8 +3,11 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
 using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services;
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 
@@ -83,6 +86,9 @@ internal partial class SettingsViewModel : ViewModelBase {
     [RelayCommand]
     private async Task RemoveSavedData() {
         await FileStorage.RemoveDirectoryAsync("Data");
+        var offlineCache = App.Services?.GetService<IOfflineCache>();
+        if (offlineCache is not null)
+            await offlineCache.ClearAllAsync();
         RemoveDataButtonVisible = false;
         DataRemoved = true;
     }

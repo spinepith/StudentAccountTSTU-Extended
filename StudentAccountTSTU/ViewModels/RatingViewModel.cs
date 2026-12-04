@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 using WebAccount.Models;
@@ -75,6 +78,7 @@ internal partial class RatingViewModel : ViewModelBase {
 
         CurrentGroup = _groupName;
 
+        SubscribeAppModeChanges(GetDataCommand);
         _ = InitializeDataAsync();
     }
 
@@ -96,6 +100,9 @@ internal partial class RatingViewModel : ViewModelBase {
         var ratingData = await _webAccount.GetRatingAsync(_groupName);
         if (ratingData is not null) {
             await FileStorage.SaveAsync(ratingData, ratingPath);
+            var offlineCache = App.Services?.GetService<IOfflineCache>();
+            if (offlineCache is not null)
+                await offlineCache.SetAsync(OfflineCacheSections.RatingForGroup(_groupName), ratingData);
 
             InstituteRating = ConvertToWrappedRating("Рейтинг института", ratingData.Headers, ratingData.Institute);
             GroupRating = ConvertToWrappedRating("Рейтинг группы", ratingData.Headers, ratingData.Group);
@@ -123,16 +130,32 @@ internal partial class RatingViewModel : ViewModelBase {
         };
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;
-        CurrentUserName = await _webAccount.GetUserNameAsync();
+        if (App.Services?.GetService<AppModeService>()?.IsOffline != true)
+            CurrentUserName = await _webAccount.GetUserNameAsync();
         await InitializeWithCacheAsync(_activeLoadingTasks, $"Rating_{CurrentGroup}_Init", LoadRatingAsync, LoadFromCacheAsync, $"Rating_{CurrentGroup}_Refresh");
         IsLoading = false;
     }
 
     private async Task LoadRatingAsync() {
+        if (App.Services?.GetService<AppModeService>()?.IsOffline == true) {
+            await LoadFromCacheAsync();
+            if (InstituteRating is null && GroupRating is null && App.Services?.GetService<OfflinePortalClient>() is { } offlineClient) {
+                var ratingData = await offlineClient.GetRatingAsync(_groupName);
+                if (ratingData is not null) {
+                    InstituteRating = ConvertToWrappedRating("Рейтинг института", ratingData.Headers, ratingData.Institute);
+                    GroupRating = ConvertToWrappedRating("Рейтинг группы", ratingData.Headers, ratingData.Group);
+                    var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.RatingForGroup(_groupName));
+                    if (savedAt.HasValue)
+                        LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+                }
+            }
+            return;
+        }
+
         var path = Path.Combine("Data", "Ratings", $"{_groupName}.json");
 
         if (!await FileStorage.CheckExistsAsync(path))

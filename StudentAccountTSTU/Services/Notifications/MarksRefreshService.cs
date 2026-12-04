@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 using StudentAccountTSTU.Crypto;
 using StudentAccountTSTU.Models;
+using StudentAccountTSTU.Services.Offline;
 
 namespace StudentAccountTSTU.Services.Notifications;
 
@@ -14,6 +15,7 @@ public sealed class MarksRefreshService {
     private readonly Settings _settings;
     private readonly MarksChangeTracker _tracker;
     private readonly INotificationService _notificationService;
+    private readonly AppModeService? _appModeService;
     private readonly SemaphoreSlim _checkLock = new(1, 1);
 
     private CancellationTokenSource? _timerCts;
@@ -23,11 +25,13 @@ public sealed class MarksRefreshService {
         WebAccount.WebAccount webAccount,
         Settings settings,
         MarksChangeTracker tracker,
-        INotificationService notificationService) {
+        INotificationService notificationService,
+        AppModeService? appModeService = null) {
         _webAccount = webAccount;
         _settings = settings;
         _tracker = tracker;
         _notificationService = notificationService;
+        _appModeService = appModeService;
     }
 
     public static async Task RunBackgroundCheckAsync(
@@ -48,7 +52,7 @@ public sealed class MarksRefreshService {
     }
 
     public async Task CheckForUpdatesAsync(CancellationToken ct = default) {
-        if (OperatingSystem.IsBrowser() || !_settings.NotificationsEnabled)
+        if (OperatingSystem.IsBrowser() || !_settings.NotificationsEnabled || _appModeService?.IsOffline == true)
             return;
 
         if (!await _checkLock.WaitAsync(0, ct))

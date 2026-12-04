@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 using WebAccount.Models;
@@ -42,6 +45,7 @@ internal partial class ReportCardViewModel : ViewModelBase {
         _activeLoadingTasks = activeLoadingTasks;
         _webAccount = webAccount;
 
+        SubscribeAppModeChanges(GetDataCommand);
         _ = InitializeDataAsync();
     }
 
@@ -71,11 +75,14 @@ internal partial class ReportCardViewModel : ViewModelBase {
         if (reportCard is not null) {
             ReportCard = reportCard;
             await FileStorage.SaveAsync(ReportCard, Path.Combine("Data", "ReportCard.json"));
+            var offlineCache = App.Services?.GetService<IOfflineCache>();
+            if (offlineCache is not null)
+                await offlineCache.SetAsync(OfflineCacheSections.ReportCard, reportCard);
             await UpdateLastModifiedDate(Path.Combine("Data", "ReportCard.json"));
         }
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;
@@ -86,6 +93,17 @@ internal partial class ReportCardViewModel : ViewModelBase {
     }
 
     private async Task LoadReportCardAsync() {
+        if (App.Services?.GetService<AppModeService>()?.IsOffline == true) {
+            await LoadFromCacheAsync();
+            if (ReportCard is null && App.Services?.GetService<OfflinePortalClient>() is { } offlineClient) {
+                ReportCard = await offlineClient.GetReportCardAsync();
+                var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.ReportCard);
+                if (savedAt.HasValue)
+                    LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+            }
+            return;
+        }
+
         var path = Path.Combine("Data", "ReportCard.json");
 
         if (!await FileStorage.CheckExistsAsync(path))

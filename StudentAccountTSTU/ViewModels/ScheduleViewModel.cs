@@ -8,7 +8,10 @@ using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
 using StudentAccountTSTU.Services;
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 using WebAccount.Models;
@@ -72,6 +75,7 @@ internal partial class ScheduleViewModel : ViewModelBase {
 
         CustomSchedule = settings.CustomSchedule;
 
+        SubscribeAppModeChanges(GetDataCommand);
         _ = InitializeDataAsync();
     }
 
@@ -108,11 +112,14 @@ internal partial class ScheduleViewModel : ViewModelBase {
         if (schedule is not null) {
             Schedule = schedule;
             await FileStorage.SaveAsync(Schedule, Path.Combine("Data", "Schedule.json"));
+            var offlineCache = App.Services?.GetService<IOfflineCache>();
+            if (offlineCache is not null)
+                await offlineCache.SetAsync(OfflineCacheSections.Schedule, schedule);
             await UpdateLastModifiedDate(Path.Combine("Data", "Schedule.json"));
         }
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;
@@ -121,6 +128,17 @@ internal partial class ScheduleViewModel : ViewModelBase {
     }
 
     private async Task LoadScheduleAsync() {
+        if (App.Services?.GetService<AppModeService>()?.IsOffline == true) {
+            await LoadFromCacheAsync();
+            if (Schedule is null && App.Services?.GetService<OfflinePortalClient>() is { } offlineClient) {
+                Schedule = await offlineClient.GetScheduleAsync();
+                var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.Schedule);
+                if (savedAt.HasValue)
+                    LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+            }
+            return;
+        }
+
         var firstTypePath = Path.Combine("Data", "ScheduleFirstType.jpg");
         var secondType1Path = Path.Combine("Data", "ScheduleSecondType1.jpg");
         var secondType2Path = Path.Combine("Data", "ScheduleSecondType2.jpg");

@@ -2,6 +2,7 @@ using System;
 
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.Media;
 using Avalonia.Platform;
@@ -50,7 +51,7 @@ public class BlurProperty : AvaloniaObject {
         }
         else {
             window.TransparencyLevelHint = new[] { WindowTransparencyLevel.None };
-            window.Background = new SolidColorBrush(Color.Parse("#FF282C34"));
+            window.ClearValue(TemplatedControl.BackgroundProperty);
         }
     }
 }
