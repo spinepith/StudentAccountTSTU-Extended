@@ -75,6 +75,7 @@ internal partial class ScheduleViewModel : ViewModelBase {
 
         CustomSchedule = settings.CustomSchedule;
 
+        SubscribeAppModeChanges(GetDataCommand);
         _ = InitializeDataAsync();
     }
 
@@ -118,7 +119,7 @@ internal partial class ScheduleViewModel : ViewModelBase {
         }
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;
