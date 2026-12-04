@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services.Notifications;
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 using WebAccount.Models;
@@ -110,6 +111,7 @@ internal partial class MarksViewModel : ViewModelBase {
         if (lessonsData is not null) {
             CurrentUserName ??= await _webAccount.GetUserNameAsync();
             await SaveMarksSnapshotAsync(lessonsData);
+            await SaveMarksToOfflineCacheAsync(lessonsData);
 
             Marks = ConvertToWrappedMarks(lessonsData);
             if (_lessonName is not "Все") {
@@ -146,6 +148,23 @@ internal partial class MarksViewModel : ViewModelBase {
         }
 
         await snapshotStore.SaveSnapshotAsync(fetchedSnapshot);
+    }
+
+    private async Task SaveMarksToOfflineCacheAsync(List<Marks.Lesson> lessonsData) {
+        var offlineCache = App.Services?.GetService<IOfflineCache>();
+        if (offlineCache is null)
+            return;
+
+        if (_lessonName is "Все") {
+            await offlineCache.SetAsync(OfflineCacheSections.MarksAll, lessonsData);
+            foreach (var lessonData in lessonsData) {
+                if (!string.IsNullOrWhiteSpace(lessonData.Name))
+                    await offlineCache.SetAsync(OfflineCacheSections.MarksForLesson(lessonData.Name), lessonData);
+            }
+        }
+        else if (lessonsData.Count > 0) {
+            await offlineCache.SetAsync(OfflineCacheSections.MarksForLesson(_lessonName), lessonsData[0]);
+        }
     }
 
     private List<LessonMarkWrapper> ConvertToWrappedMarks(List<Marks.Lesson> lessons) {

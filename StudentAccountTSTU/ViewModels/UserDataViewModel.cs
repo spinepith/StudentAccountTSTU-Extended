@@ -7,6 +7,9 @@ using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 using WebAccount.Interfaces;
@@ -74,6 +77,9 @@ internal partial class UserDataViewModel : ViewModelBase {
             UserData = userData;
 
             await FileStorage.SaveAsync(UserData, Path.Combine("Data", "UserData.json"));
+            var offlineCache = App.Services?.GetService<IOfflineCache>();
+            if (offlineCache is not null)
+                await offlineCache.SetAsync(OfflineCacheSections.UserData, userData);
 
 
             if (!string.IsNullOrEmpty(UserData.Image))
