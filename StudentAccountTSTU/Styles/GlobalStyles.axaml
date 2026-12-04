@@ -131,6 +131,10 @@
       <Setter Property="RenderTransform" Value="scale(1)"/>
     </Style>
 
+    <Style Selector="Button:disabled">
+      <Setter Property="Opacity" Value="0.45" />
+    </Style>
+
     <Style Selector="Button:disabled /template/ ContentPresenter">
         <Setter Property="Foreground" Value="{DynamicResource DisabledTextBrush}" />
     </Style>
