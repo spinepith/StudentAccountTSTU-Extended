@@ -26,6 +26,7 @@ internal partial class MainViewModel : ViewModelBase {
     private readonly IHttpService _httpService;
     private readonly WebAccount.WebAccount _webAccount;
     private readonly MarksChangeTracker? _marksChangeTracker;
+    private readonly AppModeService? _appModeService;
 
 
     [ObservableProperty]
@@ -38,6 +39,10 @@ internal partial class MainViewModel : ViewModelBase {
     private int _currentPageIndex;
 
     public int UnseenMarksCount => _marksChangeTracker?.UnseenCount ?? 0;
+
+    public bool IsOfflineMode => _appModeService?.IsOffline ?? false;
+
+    public string OfflineBannerText => _appModeService?.OfflineBannerText ?? string.Empty;
 
     public Settings Settings => _settings;
 
@@ -55,6 +60,16 @@ internal partial class MainViewModel : ViewModelBase {
                     OnPropertyChanged(nameof(UnseenMarksCount));
             };
             _ = _marksChangeTracker.InitializeAsync();
+        }
+
+        _appModeService = App.Services.GetService<AppModeService>();
+        if (_appModeService is not null) {
+            _appModeService.PropertyChanged += (_, e) => {
+                if (e.PropertyName is nameof(AppModeService.Mode) or nameof(AppModeService.IsOffline))
+                    OnPropertyChanged(nameof(IsOfflineMode));
+                if (e.PropertyName is nameof(AppModeService.CacheDate) or nameof(AppModeService.OfflineBannerText))
+                    OnPropertyChanged(nameof(OfflineBannerText));
+            };
         }
 
         CurrentPage = new LoginViewModel(this, _settings, _webAccount);
