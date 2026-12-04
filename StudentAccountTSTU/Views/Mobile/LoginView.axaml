@@ -22,7 +22,7 @@
 
         <Svg Grid.Row="0" Path="/Assets/logo-white.svg" VerticalAlignment="Top"/>
 
-        <Grid Grid.Row="1" RowDefinitions="Auto, Auto, Auto, Auto" RowSpacing="4" MaxWidth="300" VerticalAlignment="Top">
+        <Grid Grid.Row="1" RowDefinitions="Auto, Auto, Auto, Auto, Auto" RowSpacing="4" MaxWidth="300" VerticalAlignment="Top">
             
             <ScrollViewer Grid.Row="0">
                 <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" TextWrapping="Wrap" Text="{CompiledBinding AuthMessage}" Foreground="White" Margin="0, 0, 0, 20"/>
@@ -31,6 +31,7 @@
             <TextBox Grid.Row="1" Classes="DataTextBox" Text="{CompiledBinding Username}" IsEnabled="{CompiledBinding !IsLoading}" PlaceholderText="ЛОГИН"/>
             <TextBox Grid.Row="2" Classes="DataTextBox" Text="{CompiledBinding Password}" IsEnabled="{CompiledBinding !IsLoading}" PlaceholderText="ПАРОЛЬ" PasswordChar="*"/>
             <Button Grid.Row="3" MinHeight="48" Content="ВОЙТИ" Command="{CompiledBinding LoginCommand}"/>
+            <Button Grid.Row="4" MinHeight="48" Content="ОФЛАЙН" Command="{CompiledBinding EnterOfflineCommand}"/>
         
         </Grid>
 
