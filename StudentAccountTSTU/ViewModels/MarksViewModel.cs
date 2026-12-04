@@ -74,6 +74,7 @@ internal partial class MarksViewModel : ViewModelBase {
 
         CurrentLesson = _lessonName;
 
+        SubscribeAppModeChanges(GetDataCommand);
         _ = InitializeDataAsync();
     }
 
@@ -189,7 +190,7 @@ internal partial class MarksViewModel : ViewModelBase {
         return result;
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;

@@ -33,6 +33,7 @@ internal partial class GroupsViewModel : ViewModelBase {
         _activeLoadingTasks = activeLoadingTasks;
         _webAccount = webAccount;
 
+        SubscribeAppModeChanges(GetDataCommand);
         _ = InitializeDataAsync();
     }
 
@@ -70,7 +71,7 @@ internal partial class GroupsViewModel : ViewModelBase {
         }
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;

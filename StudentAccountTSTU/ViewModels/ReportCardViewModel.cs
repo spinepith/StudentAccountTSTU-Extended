@@ -45,6 +45,7 @@ internal partial class ReportCardViewModel : ViewModelBase {
         _activeLoadingTasks = activeLoadingTasks;
         _webAccount = webAccount;
 
+        SubscribeAppModeChanges(GetDataCommand);
         _ = InitializeDataAsync();
     }
 
@@ -81,7 +82,7 @@ internal partial class ReportCardViewModel : ViewModelBase {
         }
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;

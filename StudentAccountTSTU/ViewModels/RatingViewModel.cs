@@ -78,6 +78,7 @@ internal partial class RatingViewModel : ViewModelBase {
 
         CurrentGroup = _groupName;
 
+        SubscribeAppModeChanges(GetDataCommand);
         _ = InitializeDataAsync();
     }
 
@@ -129,7 +130,7 @@ internal partial class RatingViewModel : ViewModelBase {
         };
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;

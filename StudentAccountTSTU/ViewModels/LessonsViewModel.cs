@@ -40,6 +40,7 @@ internal partial class LessonsViewModel : ViewModelBase {
     internal LessonsViewModel(Dictionary<string, Task?> activeLoadingTasks, WebAccount.WebAccount webAccount) {
         _activeLoadingTasks = activeLoadingTasks;
         _webAccount = webAccount;
+        SubscribeAppModeChanges(GetDataCommand);
         _changeTracker = App.Services?.GetService<MarksChangeTracker>();
         if (_changeTracker is not null) {
             _changeTracker.PropertyChanged += (_, e) => {
@@ -91,7 +92,7 @@ internal partial class LessonsViewModel : ViewModelBase {
         }
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;

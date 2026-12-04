@@ -53,6 +53,7 @@ internal partial class UserDataViewModel : ViewModelBase {
         _httpService = httpService;
         _webAccount = webAccount;
 
+        SubscribeAppModeChanges(GetDataCommand);
         _ = InitializeDataAsync();
     }
 
@@ -89,7 +90,7 @@ internal partial class UserDataViewModel : ViewModelBase {
         }
     }
 
-    private bool CanUpdate() => !IsLoading;
+    private bool CanUpdate() => !IsLoading && IsOnlineMode();
 
     private async Task InitializeDataAsync() {
         IsLoading = true;
