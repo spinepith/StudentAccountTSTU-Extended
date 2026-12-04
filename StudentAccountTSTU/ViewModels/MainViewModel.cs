@@ -113,6 +113,8 @@ internal partial class MainViewModel : ViewModelBase {
     }
 
     internal async Task EnterOfflineModeAsync() {
+        App.Services?.GetService<MarksRefreshService>()?.StopPeriodicRefresh();
+
         var offlineCache = App.Services?.GetService<IOfflineCache>();
         var latest = offlineCache is not null ? await offlineCache.GetLatestSavedAtAsync() : null;
         App.Services?.GetService<AppModeService>()?.EnterOffline(latest);
