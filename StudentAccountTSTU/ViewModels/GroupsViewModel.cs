@@ -5,6 +5,9 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Microsoft.Extensions.DependencyInjection;
+
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 namespace StudentAccountTSTU.ViewModels;
@@ -60,6 +63,9 @@ internal partial class GroupsViewModel : ViewModelBase {
         if (groups is not null) {
             Groups = groups;
             await FileStorage.SaveAsync(Groups, groupsPath);
+            var offlineCache = App.Services?.GetService<IOfflineCache>();
+            if (offlineCache is not null)
+                await offlineCache.SetAsync(OfflineCacheSections.Groups, groups);
             await UpdateLastModifiedDate(groupsPath);
         }
     }
