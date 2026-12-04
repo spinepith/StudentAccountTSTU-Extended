@@ -100,6 +100,21 @@ internal partial class LessonsViewModel : ViewModelBase {
     }
 
     private async Task LoadLessonsAsync() {
+        if (App.Services?.GetService<AppModeService>()?.IsOffline == true) {
+            await LoadFromCacheAsync();
+            if (Lessons is null && App.Services?.GetService<OfflinePortalClient>() is { } offlineClient) {
+                var offlineLessons = await offlineClient.GetLessonsAsync();
+                if (offlineLessons is not null) {
+                    offlineLessons.Add("Все");
+                    Lessons = offlineLessons;
+                    var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.Lessons);
+                    if (savedAt.HasValue)
+                        LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+                }
+            }
+            return;
+        }
+
         var path = Path.Combine("Data", "Lessons.json");
 
         if (!await FileStorage.CheckExistsAsync(path))

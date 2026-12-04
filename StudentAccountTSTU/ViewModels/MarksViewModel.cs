@@ -193,12 +193,23 @@ internal partial class MarksViewModel : ViewModelBase {
 
     private async Task InitializeDataAsync() {
         IsLoading = true;
-        CurrentUserName = await _webAccount.GetUserNameAsync();
+        if (App.Services?.GetService<AppModeService>()?.IsOffline != true)
+            CurrentUserName = await _webAccount.GetUserNameAsync();
         await InitializeWithCacheAsync(_activeLoadingTasks, $"Marks_{CurrentLesson}_Init", LoadMarksAsync, LoadFromCacheAsync, $"Marks_{CurrentLesson}_Refresh");
         IsLoading = false;
     }
 
     private async Task LoadMarksAsync() {
+        if (App.Services?.GetService<AppModeService>()?.IsOffline == true) {
+            await LoadFromCacheAsync();
+            if (Marks is null && App.Services?.GetService<OfflinePortalClient>() is { } offlineClient) {
+                var offlineMarks = await offlineClient.GetMarksAsync(_lessonName);
+                if (offlineMarks is not null)
+                    Marks = ConvertToWrappedMarks(offlineMarks);
+            }
+            return;
+        }
+
         if (_lessonName is "Все") {
             var marksDirectory = Path.Combine("Data", "Marks");
             var lessonsPath = Path.Combine("Data", "Lessons.json");

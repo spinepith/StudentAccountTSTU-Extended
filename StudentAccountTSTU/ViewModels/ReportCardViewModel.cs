@@ -92,6 +92,17 @@ internal partial class ReportCardViewModel : ViewModelBase {
     }
 
     private async Task LoadReportCardAsync() {
+        if (App.Services?.GetService<AppModeService>()?.IsOffline == true) {
+            await LoadFromCacheAsync();
+            if (ReportCard is null && App.Services?.GetService<OfflinePortalClient>() is { } offlineClient) {
+                ReportCard = await offlineClient.GetReportCardAsync();
+                var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.ReportCard);
+                if (savedAt.HasValue)
+                    LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+            }
+            return;
+        }
+
         var path = Path.Combine("Data", "ReportCard.json");
 
         if (!await FileStorage.CheckExistsAsync(path))

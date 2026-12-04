@@ -133,12 +133,28 @@ internal partial class RatingViewModel : ViewModelBase {
 
     private async Task InitializeDataAsync() {
         IsLoading = true;
-        CurrentUserName = await _webAccount.GetUserNameAsync();
+        if (App.Services?.GetService<AppModeService>()?.IsOffline != true)
+            CurrentUserName = await _webAccount.GetUserNameAsync();
         await InitializeWithCacheAsync(_activeLoadingTasks, $"Rating_{CurrentGroup}_Init", LoadRatingAsync, LoadFromCacheAsync, $"Rating_{CurrentGroup}_Refresh");
         IsLoading = false;
     }
 
     private async Task LoadRatingAsync() {
+        if (App.Services?.GetService<AppModeService>()?.IsOffline == true) {
+            await LoadFromCacheAsync();
+            if (InstituteRating is null && GroupRating is null && App.Services?.GetService<OfflinePortalClient>() is { } offlineClient) {
+                var ratingData = await offlineClient.GetRatingAsync(_groupName);
+                if (ratingData is not null) {
+                    InstituteRating = ConvertToWrappedRating("Рейтинг института", ratingData.Headers, ratingData.Institute);
+                    GroupRating = ConvertToWrappedRating("Рейтинг группы", ratingData.Headers, ratingData.Group);
+                    var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.RatingForGroup(_groupName));
+                    if (savedAt.HasValue)
+                        LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+                }
+            }
+            return;
+        }
+
         var path = Path.Combine("Data", "Ratings", $"{_groupName}.json");
 
         if (!await FileStorage.CheckExistsAsync(path))

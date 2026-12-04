@@ -79,6 +79,17 @@ internal partial class GroupsViewModel : ViewModelBase {
     }
 
     private async Task LoadGroupsAsync() {
+        if (App.Services?.GetService<AppModeService>()?.IsOffline == true) {
+            await LoadFromCacheAsync();
+            if (Groups is null && App.Services?.GetService<OfflinePortalClient>() is { } offlineClient) {
+                Groups = await offlineClient.GetGroupsAsync();
+                var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.Groups);
+                if (savedAt.HasValue)
+                    LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+            }
+            return;
+        }
+
         var path = Path.Combine("Data", "Groups.json");
 
         if (!await FileStorage.CheckExistsAsync(path))

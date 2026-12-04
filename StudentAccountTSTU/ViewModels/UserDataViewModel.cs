@@ -98,6 +98,12 @@ internal partial class UserDataViewModel : ViewModelBase {
     }
 
     private async Task LoadUserDataAsync() {
+        var appMode = App.Services?.GetService<AppModeService>();
+        if (appMode?.IsOffline == true) {
+            await LoadFromOfflineAsync();
+            return;
+        }
+
         var path = Path.Combine("Data", "UserData.json");
         var imagePath = Path.Combine("Data", "UserImage.jpg");
 
@@ -105,6 +111,21 @@ internal partial class UserDataViewModel : ViewModelBase {
             await GetUserDataAsync();
         else
             await LoadFromCacheAsync();
+    }
+
+    private async Task LoadFromOfflineAsync() {
+        await LoadFromCacheAsync();
+        if (UserData is not null)
+            return;
+
+        var offlineClient = App.Services?.GetService<OfflinePortalClient>();
+        if (offlineClient is null)
+            return;
+
+        UserData = await offlineClient.GetUserDataAsync();
+        var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.UserData);
+        if (savedAt.HasValue)
+            LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
     }
 
     private async Task LoadFromCacheAsync() {
