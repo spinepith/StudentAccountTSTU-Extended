@@ -9,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Services;
 using StudentAccountTSTU.Services.Notifications;
+using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 using StudentAccountTSTU.Stores;
 using StudentAccountTSTU.ViewModels.SettingsViewModels;
@@ -87,12 +88,23 @@ internal partial class MainViewModel : ViewModelBase {
     }
 
     internal void Login() {
+        App.Services?.GetService<AppModeService>()?.EnterOnline();
         IsAuthenticated = true;
         CurrentPageIndex = 0;
         NavigateToPage(CurrentPageIndex);
 
         if (OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() || OperatingSystem.IsLinux())
             App.Services?.GetService<MarksRefreshService>()?.StartPeriodicRefresh(TimeSpan.FromMinutes(30));
+    }
+
+    internal async Task EnterOfflineModeAsync() {
+        var offlineCache = App.Services?.GetService<IOfflineCache>();
+        var latest = offlineCache is not null ? await offlineCache.GetLatestSavedAtAsync() : null;
+        App.Services?.GetService<AppModeService>()?.EnterOffline(latest);
+
+        IsAuthenticated = true;
+        CurrentPageIndex = 0;
+        NavigateToPage(CurrentPageIndex);
     }
 
     internal async Task Logout() {

@@ -96,7 +96,7 @@ internal partial class LoginViewModel : ViewModelBase {
 
     [RelayCommand(CanExecute = nameof(CanEnterOffline))]
     private Task EnterOffline() {
-        return Task.CompletedTask;
+        return _mainViewModel.EnterOfflineModeAsync();
     }
 
     private bool CanEnterOffline() => !IsLoading && HasOfflineCache;
