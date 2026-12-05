@@ -71,6 +71,15 @@
 
                             <Button Classes="SettingsButton" Content="ПОДТВЕРДИТЬ" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding RemoveSavedDataCommand}" IsVisible="{CompiledBinding RemoveDataButtonVisible}"/>
 
+                            <Button Classes="SettingsButton" Command="{CompiledBinding ShowClearRatingHistoryButtonCommand}">
+                                <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{x:Static pages:SettingsPages.ClearRatingHistory}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" HorizontalAlignment="Right" Text="*" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+
+                            <Button Classes="SettingsButton" Content="ПОДТВЕРДИТЬ" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding ClearRatingHistoryCommand}" IsVisible="{CompiledBinding ClearRatingHistoryVisible}"/>
+
                             <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4, 8"/>
 
                             <Button Classes="SettingsButton" Command="{CompiledBinding SelectSettingsCommand}" CommandParameter="{x:Static pages:SettingsPages.CustomSchedule}">
