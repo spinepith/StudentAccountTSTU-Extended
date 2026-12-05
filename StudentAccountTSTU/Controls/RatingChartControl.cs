@@ -5,6 +5,7 @@ using System.Linq;
 
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media;
 
 using StudentAccountTSTU.Models;
@@ -14,6 +15,9 @@ namespace StudentAccountTSTU.Controls;
 internal sealed class RatingChartControl : Control {
     public static readonly StyledProperty<IReadOnlyList<RatingChartPoint>?> PointsProperty =
         AvaloniaProperty.Register<RatingChartControl, IReadOnlyList<RatingChartPoint>?>(nameof(Points));
+
+    private Point[] _renderedCoords = Array.Empty<Point>();
+    private int? _activeIndex;
 
     static RatingChartControl() {
         AffectsRender<RatingChartControl>(PointsProperty);
@@ -61,6 +65,7 @@ internal sealed class RatingChartControl : Control {
             double y = plotRect.Top + ratio * plotRect.Height;
             coords[i] = new Point(x, y);
         }
+        _renderedCoords = coords;
 
         for (int i = 0; i < coords.Length - 1; i++)
             context.DrawLine(linePen, coords[i], coords[i + 1]);
@@ -96,6 +101,65 @@ internal sealed class RatingChartControl : Control {
             var lastText = new FormattedText(points[^1].DateLabel, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, 10, labelBrush);
             var lx = Math.Max(plotRect.Left, plotRect.Right - lastText.Width);
             context.DrawText(lastText, new Point(lx, plotRect.Bottom + 6));
+        }
+
+        if (_activeIndex is int idx && idx >= 0 && idx < points.Count && idx < coords.Length) {
+            var target = coords[idx];
+            context.DrawEllipse(Brushes.White, new Pen(lineBrush, 2), target, 5.5, 5.5);
+
+            var tipText = new FormattedText(points[idx].TooltipText, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, 11, Brushes.White);
+            var padX = 8.0;
+            var padY = 4.0;
+            var boxW = tipText.Width + padX * 2;
+            var boxH = tipText.Height + padY * 2;
+            var boxX = Math.Clamp(target.X - boxW / 2.0, 4, Math.Max(4, Bounds.Width - boxW - 4));
+            var boxY = target.Y - boxH - 10;
+            if (boxY < 2)
+                boxY = Math.Min(Bounds.Height - boxH - 2, target.Y + 10);
+
+            var bgBrush = new SolidColorBrush(Color.FromArgb(220, 24, 28, 36));
+            context.DrawRectangle(bgBrush, new Pen(lineBrush, 1), new RoundedRect(new Rect(boxX, boxY, boxW, boxH), 8));
+            context.DrawText(tipText, new Point(boxX + padX, boxY + padY));
+        }
+    }
+
+    protected override void OnPointerMoved(PointerEventArgs e) {
+        base.OnPointerMoved(e);
+        UpdateActiveIndex(e.GetPosition(this));
+    }
+
+    protected override void OnPointerPressed(PointerPressedEventArgs e) {
+        base.OnPointerPressed(e);
+        UpdateActiveIndex(e.GetPosition(this));
+    }
+
+    protected override void OnPointerExited(PointerEventArgs e) {
+        base.OnPointerExited(e);
+        if (_activeIndex is not null) {
+            _activeIndex = null;
+            InvalidateVisual();
+        }
+    }
+
+    private void UpdateActiveIndex(Point pointerPos) {
+        if (_renderedCoords.Length == 0)
+            return;
+
+        int? nearest = null;
+        double bestDistSq = 28 * 28;
+        for (int i = 0; i < _renderedCoords.Length; i++) {
+            var dx = _renderedCoords[i].X - pointerPos.X;
+            var dy = _renderedCoords[i].Y - pointerPos.Y;
+            var distSq = dx * dx + dy * dy;
+            if (distSq <= bestDistSq) {
+                bestDistSq = distSq;
+                nearest = i;
+            }
+        }
+
+        if (_activeIndex != nearest) {
+            _activeIndex = nearest;
+            InvalidateVisual();
         }
     }
 }
