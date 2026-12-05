@@ -52,7 +52,12 @@ internal sealed class KeyValueRatingHistoryStore : IRatingHistoryStore {
         if (string.IsNullOrWhiteSpace(json))
             return new List<RatingSnapshot>();
 
-        return JsonSerializer.Deserialize<List<RatingSnapshot>>(json) ?? new List<RatingSnapshot>();
+        try {
+            return JsonSerializer.Deserialize<List<RatingSnapshot>>(json) ?? new List<RatingSnapshot>();
+        }
+        catch {
+            return new List<RatingSnapshot>();
+        }
     }
 
     private Task SaveAllAsync(List<RatingSnapshot> items) {
