@@ -28,6 +28,30 @@ internal sealed class RatingChartControl : Control {
         set => SetValue(PointsProperty, value);
     }
 
+    private SolidColorBrush ResolveAccentBrush() {
+        if (Application.Current?.TryFindResource("AccentColor", ActualThemeVariant, out var res) == true && res is Color c)
+            return new SolidColorBrush(c);
+        return new SolidColorBrush(Color.Parse("#4DA1FF"));
+    }
+
+    private IBrush ResolveBrush(string key, IBrush fallback) {
+        if (Application.Current?.TryFindResource(key, ActualThemeVariant, out var res) == true && res is IBrush b)
+            return b;
+        return fallback;
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e) {
+        base.OnAttachedToVisualTree(e);
+        ActualThemeVariantChanged += OnThemeChanged;
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e) {
+        ActualThemeVariantChanged -= OnThemeChanged;
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    private void OnThemeChanged(object? sender, EventArgs e) => InvalidateVisual();
+
     public override void Render(DrawingContext context) {
         base.Render(context);
 
@@ -36,13 +60,14 @@ internal sealed class RatingChartControl : Control {
             return;
 
         var plotRect = new Rect(36, 16, Math.Max(1, Bounds.Width - 52), Math.Max(1, Bounds.Height - 44));
-        var lineBrush = new SolidColorBrush(Color.Parse("#4DA1FF"));
-        var gridPen = new Pen(new SolidColorBrush(Color.FromArgb(40, 255, 255, 255)), 1);
+        var lineBrush = ResolveAccentBrush();
+        var gridBrush = ResolveBrush("BorderSubtleBrush", new SolidColorBrush(Color.FromArgb(40, 255, 255, 255)));
+        var gridPen = new Pen(gridBrush, 1);
         var linePen = new Pen(lineBrush, 2.5, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round);
 
         var minRank = points.Min(p => p.Rank);
         var maxRank = points.Max(p => p.Rank);
-        var labelBrush = new SolidColorBrush(Color.FromArgb(160, 255, 255, 255));
+        var labelBrush = ResolveBrush("SecondaryTextBrush", new SolidColorBrush(Color.FromArgb(160, 255, 255, 255)));
         var typeface = new Typeface(FontFamily.Default);
 
         // Inverted Y-axis: lowest rank number (e.g. #1) is at the top.
@@ -107,7 +132,8 @@ internal sealed class RatingChartControl : Control {
             var target = coords[idx];
             context.DrawEllipse(Brushes.White, new Pen(lineBrush, 2), target, 5.5, 5.5);
 
-            var tipText = new FormattedText(points[idx].TooltipText, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, 11, Brushes.White);
+            var tipTextBrush = ResolveBrush("PrimaryTextBrush", Brushes.White);
+            var tipText = new FormattedText(points[idx].TooltipText, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, 11, tipTextBrush);
             var padX = 8.0;
             var padY = 4.0;
             var boxW = tipText.Width + padX * 2;
@@ -117,7 +143,7 @@ internal sealed class RatingChartControl : Control {
             if (boxY < 2)
                 boxY = Math.Min(Bounds.Height - boxH - 2, target.Y + 10);
 
-            var bgBrush = new SolidColorBrush(Color.FromArgb(220, 24, 28, 36));
+            var bgBrush = ResolveBrush("AppBackgroundBrush", new SolidColorBrush(Color.FromArgb(220, 24, 28, 36)));
             context.DrawRectangle(bgBrush, new Pen(lineBrush, 1), new RoundedRect(new Rect(boxX, boxY, boxW, boxH), 8));
             context.DrawText(tipText, new Point(boxX + padX, boxY + padY));
         }
