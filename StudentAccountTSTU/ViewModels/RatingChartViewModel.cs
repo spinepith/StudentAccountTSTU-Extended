@@ -76,7 +76,13 @@ internal partial class RatingChartViewModel : ObservableObject {
     internal static IEnumerable<RatingSnapshot> FilterSnapshots(
         IReadOnlyList<RatingSnapshot> snapshots,
         RatingPeriod period,
-        DateTimeOffset now) => snapshots;
+        DateTimeOffset now) {
+        return period switch {
+            RatingPeriod.Week  => snapshots.Where(s => s.SavedAt >= now.AddDays(-7)),
+            RatingPeriod.Month => snapshots.Where(s => s.SavedAt >= now.AddDays(-30)),
+            _                  => snapshots
+        };
+    }
 
     internal static string? ComputeDeltaText(IReadOnlyList<RatingChartPoint> points) => null;
 }
