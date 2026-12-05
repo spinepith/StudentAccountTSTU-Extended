@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:controls="using:StudentAccountTSTU.Controls"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Mobile.RatingView"
@@ -44,6 +45,10 @@
                                         <Setter Property="MinHeight" Value="128"/>
                                     </Style>
                                 </StackPanel.Styles>
+
+                                <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="10,8" ClipToBounds="True">
+                                    <controls:RatingChartControl Height="150" Points="{CompiledBinding Chart.Points}"/>
+                                </Border>
 
                                 <Border Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True" IsVisible="{CompiledBinding GroupRating, Converter={x:Static ObjectConverters.IsNotNull}}">
                                     <StackPanel Spacing="4">
