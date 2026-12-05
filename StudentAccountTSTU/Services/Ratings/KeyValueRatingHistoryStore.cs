@@ -33,6 +33,14 @@ internal sealed class KeyValueRatingHistoryStore : IRatingHistoryStore {
             return;
 
         var all = await LoadAllAsync();
+        var targetDay = snapshot.SavedAt.ToLocalTime().Date;
+        var alreadyExistsForDay = all.Any(s =>
+            string.Equals(s.GroupName, snapshot.GroupName, StringComparison.OrdinalIgnoreCase) &&
+            s.SavedAt.ToLocalTime().Date == targetDay);
+
+        if (alreadyExistsForDay)
+            return;
+
         all.Add(snapshot);
         await SaveAllAsync(all);
     }
