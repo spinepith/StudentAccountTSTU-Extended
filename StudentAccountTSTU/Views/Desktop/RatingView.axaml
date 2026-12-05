@@ -3,15 +3,31 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:controls="using:StudentAccountTSTU.Controls"
+             xmlns:models="using:StudentAccountTSTU.Models"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Desktop.RatingView"
              x:DataType="vm:RatingViewModel">
 
+    <UserControl.Styles>
+        <Style Selector="Button.PeriodButton">
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="Button.PeriodButton.Selected">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+        </Style>
+    </UserControl.Styles>
+
     <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
         <Grid RowDefinitions="*, Auto" RowSpacing="4">
             
-            <Grid Grid.Row="0" Classes.Blurred="{CompiledBinding IsLoading}" ColumnDefinitions="*, *" RowDefinitions="Auto, Auto, *, Auto" ColumnSpacing="4" RowSpacing="8">
+            <Grid Grid.Row="0" Classes.Blurred="{CompiledBinding IsLoading}" ColumnDefinitions="*, *" RowDefinitions="Auto, Auto, Auto, *, Auto" ColumnSpacing="4" RowSpacing="8">
 
                 <TextBlock Grid.ColumnSpan="2"
                            Grid.Row="0"
@@ -50,7 +66,28 @@
                     </Grid>
                 </Border>
 
-                <Border Grid.Column="0" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
+                <Border Grid.ColumnSpan="2" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="12,8">
+                    <StackPanel Spacing="6">
+                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <TextBlock Classes="Label" Text="ДИНАМИКА РЕЙТИНГА"/>
+                                <TextBlock Classes="Value" FontWeight="Bold" Text="{CompiledBinding Chart.CurrentPlaceText}" IsVisible="{CompiledBinding Chart.CurrentPlaceText, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                                <TextBlock Classes="Label" Text="{CompiledBinding Chart.DeltaText}" IsVisible="{CompiledBinding Chart.DeltaText, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsWeekSelected}" Content="НЕДЕЛЯ"
+                                        Command="{CompiledBinding Chart.SelectPeriodCommand}" CommandParameter="{x:Static models:RatingPeriod.Week}"/>
+                                <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsMonthSelected}" Content="МЕСЯЦ"
+                                        Command="{CompiledBinding Chart.SelectPeriodCommand}" CommandParameter="{x:Static models:RatingPeriod.Month}"/>
+                                <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsAllTimeSelected}" Content="ВСЁ ВРЕМЯ"
+                                        Command="{CompiledBinding Chart.SelectPeriodCommand}" CommandParameter="{x:Static models:RatingPeriod.AllTime}"/>
+                            </StackPanel>
+                        </Grid>
+                        <controls:RatingChartControl Height="140" Points="{CompiledBinding Chart.Points}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="0" Grid.Row="3" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                     <ScrollViewer IsVisible="{CompiledBinding GroupRating, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <StackPanel Spacing="4">
 
@@ -82,7 +119,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <Border Grid.Column="1" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
+                <Border Grid.Column="1" Grid.Row="3" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                     <ScrollViewer IsVisible="{CompiledBinding InstituteRating, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <StackPanel Spacing="4">
 
@@ -114,7 +151,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <Button Grid.Row="3" Grid.ColumnSpan="2" MinHeight="48" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+                <Button Grid.Row="4" Grid.ColumnSpan="2" MinHeight="48" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
 
             </Grid>
 
