@@ -4,10 +4,25 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
              xmlns:controls="using:StudentAccountTSTU.Controls"
+             xmlns:models="using:StudentAccountTSTU.Models"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Mobile.RatingView"
              x:DataType="vm:RatingViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Button.PeriodButton">
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="Button.PeriodButton.Selected">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+        </Style>
+    </UserControl.Styles>
 
     <Grid RowDefinitions="16*, 1.4*" RowSpacing="4">
         
@@ -47,7 +62,22 @@
                                 </StackPanel.Styles>
 
                                 <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="10,8" ClipToBounds="True">
-                                    <controls:RatingChartControl Height="150" Points="{CompiledBinding Chart.Points}"/>
+                                    <StackPanel Spacing="6">
+                                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                            <TextBlock Classes="Label" Text="ДИНАМИКА"/>
+                                            <TextBlock Classes="Value" FontWeight="Bold" Text="{CompiledBinding Chart.CurrentPlaceText}" IsVisible="{CompiledBinding Chart.CurrentPlaceText, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                                            <TextBlock Classes="Label" Text="{CompiledBinding Chart.DeltaText}" IsVisible="{CompiledBinding Chart.DeltaText, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                                        </StackPanel>
+                                        <UniformGrid Columns="3" ColumnSpacing="4">
+                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsWeekSelected}" Content="НЕДЕЛЯ"
+                                                    Command="{CompiledBinding Chart.SelectPeriodCommand}" CommandParameter="{x:Static models:RatingPeriod.Week}"/>
+                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsMonthSelected}" Content="МЕСЯЦ"
+                                                    Command="{CompiledBinding Chart.SelectPeriodCommand}" CommandParameter="{x:Static models:RatingPeriod.Month}"/>
+                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsAllTimeSelected}" Content="ВСЁ"
+                                                    Command="{CompiledBinding Chart.SelectPeriodCommand}" CommandParameter="{x:Static models:RatingPeriod.AllTime}"/>
+                                        </UniformGrid>
+                                        <controls:RatingChartControl Height="140" Points="{CompiledBinding Chart.Points}"/>
+                                    </StackPanel>
                                 </Border>
 
                                 <Border Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True" IsVisible="{CompiledBinding GroupRating, Converter={x:Static ObjectConverters.IsNotNull}}">
