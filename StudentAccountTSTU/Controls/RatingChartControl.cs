@@ -56,8 +56,29 @@ internal sealed class RatingChartControl : Control {
         base.Render(context);
 
         var points = Points;
-        if (points is null || points.Count < 2 || Bounds.Width < 40 || Bounds.Height < 40)
+        if (Bounds.Width < 40 || Bounds.Height < 40)
             return;
+
+        var labelBrush = ResolveBrush("SecondaryTextBrush", new SolidColorBrush(Color.FromArgb(160, 255, 255, 255)));
+        var typeface = new Typeface(FontFamily.Default);
+
+        if (points is null || points.Count < 2) {
+            _renderedCoords = Array.Empty<Point>();
+            var emptyText = new FormattedText(
+                "Недостаточно данных для графика\n(нужно минимум 2 замера)",
+                CultureInfo.CurrentCulture,
+                FlowDirection.LeftToRight,
+                typeface,
+                12,
+                labelBrush) {
+                TextAlignment = TextAlignment.Center,
+                MaxTextWidth = Math.Max(40, Bounds.Width - 24)
+            };
+            var ex = Math.Max(0, (Bounds.Width - emptyText.Width) / 2.0);
+            var ey = Math.Max(0, (Bounds.Height - emptyText.Height) / 2.0);
+            context.DrawText(emptyText, new Point(ex, ey));
+            return;
+        }
 
         var isNarrow = Bounds.Width < 360;
         var leftPad = isNarrow ? 28.0 : 36.0;
@@ -74,8 +95,6 @@ internal sealed class RatingChartControl : Control {
 
         var minRank = points.Min(p => p.Rank);
         var maxRank = points.Max(p => p.Rank);
-        var labelBrush = ResolveBrush("SecondaryTextBrush", new SolidColorBrush(Color.FromArgb(160, 255, 255, 255)));
-        var typeface = new Typeface(FontFamily.Default);
 
         // Inverted Y-axis: lowest rank number (e.g. #1) is at the top.
         var yLabels = minRank == maxRank
