@@ -59,7 +59,14 @@ internal sealed class RatingChartControl : Control {
         if (points is null || points.Count < 2 || Bounds.Width < 40 || Bounds.Height < 40)
             return;
 
-        var plotRect = new Rect(36, 16, Math.Max(1, Bounds.Width - 52), Math.Max(1, Bounds.Height - 44));
+        var isNarrow = Bounds.Width < 360;
+        var leftPad = isNarrow ? 28.0 : 36.0;
+        var rightPad = isNarrow ? 10.0 : 16.0;
+        var axisFontSize = isNarrow ? 9.0 : 10.0;
+        var pointRadius = isNarrow ? 3.5 : 4.0;
+        var maxLabels = isNarrow ? 3 : 5;
+
+        var plotRect = new Rect(leftPad, 16, Math.Max(1, Bounds.Width - leftPad - rightPad), Math.Max(1, Bounds.Height - 44));
         var lineBrush = ResolveAccentBrush();
         var gridBrush = ResolveBrush("BorderSubtleBrush", new SolidColorBrush(Color.FromArgb(40, 255, 255, 255)));
         var gridPen = new Pen(gridBrush, 1);
@@ -79,8 +86,8 @@ internal sealed class RatingChartControl : Control {
             double y = plotRect.Top + plotRect.Height * i / 2.0;
             context.DrawLine(gridPen, new Point(plotRect.Left, y), new Point(plotRect.Right, y));
 
-            var text = new FormattedText($"#{yLabels[i]}", CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, 10, labelBrush);
-            context.DrawText(text, new Point(4, y - text.Height / 2.0));
+            var text = new FormattedText($"#{yLabels[i]}", CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, axisFontSize, labelBrush);
+            context.DrawText(text, new Point(2, y - text.Height / 2.0));
         }
 
         var coords = new Point[points.Count];
@@ -96,7 +103,7 @@ internal sealed class RatingChartControl : Control {
             context.DrawLine(linePen, coords[i], coords[i + 1]);
 
         foreach (var pt in coords)
-            context.DrawEllipse(lineBrush, null, pt, 4, 4);
+            context.DrawEllipse(lineBrush, null, pt, pointRadius, pointRadius);
 
         var lastCoord = coords[^1];
         var haloBrush = new SolidColorBrush(Color.FromArgb(64, lineBrush.Color.R, lineBrush.Color.G, lineBrush.Color.B));
@@ -114,16 +121,15 @@ internal sealed class RatingChartControl : Control {
         var rankY = Math.Max(2, lastCoord.Y - currentRankLabel.Height - 4);
         context.DrawText(currentRankLabel, new Point(rankX, rankY));
 
-        var maxLabels = 5;
         var step = Math.Max(1, (int)Math.Ceiling(points.Count / (double)maxLabels));
         for (int i = 0; i < points.Count; i += step) {
-            var labelText = new FormattedText(points[i].DateLabel, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, 10, labelBrush);
+            var labelText = new FormattedText(points[i].DateLabel, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, axisFontSize, labelBrush);
             var lx = Math.Clamp(coords[i].X - labelText.Width / 2.0, plotRect.Left, Math.Max(plotRect.Left, plotRect.Right - labelText.Width));
             context.DrawText(labelText, new Point(lx, plotRect.Bottom + 6));
         }
 
         if (points.Count > 1 && (points.Count - 1) % step != 0) {
-            var lastText = new FormattedText(points[^1].DateLabel, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, 10, labelBrush);
+            var lastText = new FormattedText(points[^1].DateLabel, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, axisFontSize, labelBrush);
             var lx = Math.Max(plotRect.Left, plotRect.Right - lastText.Width);
             context.DrawText(lastText, new Point(lx, plotRect.Bottom + 6));
         }
