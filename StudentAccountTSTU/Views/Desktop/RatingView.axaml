@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:controls="using:StudentAccountTSTU.Controls"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Desktop.RatingView"
@@ -11,7 +12,7 @@
     <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
         <Grid RowDefinitions="*, Auto" RowSpacing="4">
             
-            <Grid Grid.Row="0" Classes.Blurred="{CompiledBinding IsLoading}" ColumnDefinitions="*, *" RowDefinitions="Auto, Auto, *, Auto" ColumnSpacing="4" RowSpacing="8">
+            <Grid Grid.Row="0" Classes.Blurred="{CompiledBinding IsLoading}" ColumnDefinitions="*, *" RowDefinitions="Auto, Auto, Auto, *, Auto" ColumnSpacing="4" RowSpacing="8">
 
                 <TextBlock Grid.ColumnSpan="2"
                            Grid.Row="0"
@@ -50,7 +51,11 @@
                     </Grid>
                 </Border>
 
-                <Border Grid.Column="0" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
+                <Border Grid.ColumnSpan="2" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="12,8">
+                    <controls:RatingChartControl Height="150" Points="{CompiledBinding Chart.Points}"/>
+                </Border>
+
+                <Border Grid.Column="0" Grid.Row="3" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                     <ScrollViewer IsVisible="{CompiledBinding GroupRating, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <StackPanel Spacing="4">
 
@@ -82,7 +87,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <Border Grid.Column="1" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
+                <Border Grid.Column="1" Grid.Row="3" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True">
                     <ScrollViewer IsVisible="{CompiledBinding InstituteRating, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <StackPanel Spacing="4">
 
@@ -114,7 +119,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <Button Grid.Row="3" Grid.ColumnSpan="2" MinHeight="48" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+                <Button Grid.Row="4" Grid.ColumnSpan="2" MinHeight="48" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
 
             </Grid>
 
