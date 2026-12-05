@@ -67,5 +67,19 @@ internal sealed class RatingChartControl : Control {
 
         foreach (var pt in coords)
             context.DrawEllipse(lineBrush, null, pt, 4, 4);
+
+        var maxLabels = 5;
+        var step = Math.Max(1, (int)Math.Ceiling(points.Count / (double)maxLabels));
+        for (int i = 0; i < points.Count; i += step) {
+            var labelText = new FormattedText(points[i].DateLabel, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, 10, labelBrush);
+            var lx = Math.Clamp(coords[i].X - labelText.Width / 2.0, plotRect.Left, Math.Max(plotRect.Left, plotRect.Right - labelText.Width));
+            context.DrawText(labelText, new Point(lx, plotRect.Bottom + 6));
+        }
+
+        if (points.Count > 1 && (points.Count - 1) % step != 0) {
+            var lastText = new FormattedText(points[^1].DateLabel, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, typeface, 10, labelBrush);
+            var lx = Math.Max(plotRect.Left, plotRect.Right - lastText.Width);
+            context.DrawText(lastText, new Point(lx, plotRect.Bottom + 6));
+        }
     }
 }
