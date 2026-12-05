@@ -73,6 +73,8 @@ internal partial class RatingViewModel : ViewModelBase {
     [NotifyCanExecuteChangedFor(nameof(GetDataCommand))]
     private bool _isLoading;
 
+    public RatingChartViewModel Chart { get; } = new();
+
     internal RatingViewModel(Dictionary<string, Task?> activeLoadingTasks, WebAccount.WebAccount webAccount, string groupName, GroupsViewModel parentViewModel) {
         _activeLoadingTasks = activeLoadingTasks;
         _webAccount = webAccount;
@@ -141,6 +143,16 @@ internal partial class RatingViewModel : ViewModelBase {
             DateTimeOffset.UtcNow);
 
         await historyStore.AddSnapshotAsync(snapshot);
+        await LoadHistoryAsync();
+    }
+
+    private async Task LoadHistoryAsync() {
+        var historyStore = App.Services?.GetService<IRatingHistoryStore>();
+        if (historyStore is null)
+            return;
+
+        var history = await historyStore.GetHistoryAsync(_groupName);
+        Chart.UpdateSnapshots(history);
     }
 
     private RatingTableWrapper? ConvertToWrappedRating(string name, List<string>? headers, List<Rating.Student>? students) {
@@ -169,6 +181,7 @@ internal partial class RatingViewModel : ViewModelBase {
         if (App.Services?.GetService<AppModeService>()?.IsOffline != true)
             CurrentUserName = await _webAccount.GetUserNameAsync();
         await InitializeWithCacheAsync(_activeLoadingTasks, $"Rating_{CurrentGroup}_Init", LoadRatingAsync, LoadFromCacheAsync, $"Rating_{CurrentGroup}_Refresh");
+        await LoadHistoryAsync();
         IsLoading = false;
     }
 
