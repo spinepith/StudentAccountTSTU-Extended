@@ -84,5 +84,18 @@ internal partial class RatingChartViewModel : ObservableObject {
         };
     }
 
-    internal static string? ComputeDeltaText(IReadOnlyList<RatingChartPoint> points) => null;
+    internal static string? ComputeDeltaText(IReadOnlyList<RatingChartPoint> points) {
+        if (points.Count < 2)
+            return null;
+
+        var previous = points[^2].Rank;
+        var current = points[^1].Rank;
+        var delta = previous - current;
+
+        return delta switch {
+            > 0 => $"▲ +{delta}",
+            < 0 => $"▼ {delta}",
+            _   => "0"
+        };
+    }
 }
