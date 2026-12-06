@@ -7,6 +7,18 @@
              x:Class="StudentAccountTSTU.Views.Mobile.NoteEditorView"
              x:DataType="vm:NoteEditorViewModel">
 
+    <UserControl.Styles>
+
+        <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+
+    </UserControl.Styles>
+
     <Grid RowDefinitions="16*, 1.4*" RowSpacing="4">
 
         <Grid Grid.Row="0" RowDefinitions="*, 14*, Auto" RowSpacing="4">

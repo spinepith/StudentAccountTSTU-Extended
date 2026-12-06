@@ -7,6 +7,18 @@
              x:Class="StudentAccountTSTU.Views.Desktop.NoteEditorView"
              x:DataType="vm:NoteEditorViewModel">
 
+    <UserControl.Styles>
+
+        <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+
+    </UserControl.Styles>
+
     <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
         <Grid RowDefinitions="*, Auto" RowSpacing="4">
 
