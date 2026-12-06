@@ -56,16 +56,20 @@ internal partial class RatingChartViewModel : ObservableObject {
             .OrderBy(s => s.SavedAt)
             .ToList();
 
+        var sameDayOnly = filtered.Count > 1 &&
+            filtered.Select(s => s.SavedAt.ToLocalTime().Date).Distinct().Count() == 1;
+
         Points = filtered.Select(s => {
             var local = s.SavedAt.ToLocalTime();
             var rank = s.GroupRank!.Value;
             var scorePart = string.IsNullOrWhiteSpace(s.Score) ? string.Empty : $" · {s.Score} б.";
+            var dateLabel = sameDayOnly ? local.ToString("HH:mm") : local.ToString("dd.MM");
             return new RatingChartPoint(
                 s.SavedAt,
                 rank,
                 s.Score,
-                local.ToString("dd.MM"),
-                $"{local:dd.MM.yyyy}: {rank} место{scorePart}");
+                dateLabel,
+                $"{local:dd.MM.yyyy HH:mm}: {rank} место{scorePart}");
         }).ToList();
 
         HasEnoughData = Points.Count >= 2;
