@@ -48,7 +48,6 @@
                                 <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsInstituteScopeSelected}" Content="ИНСТИТУТ"
                                         Command="{CompiledBinding Chart.SelectScopeCommand}" CommandParameter="{x:Static vm:RatingChartScope.Institute}"/>
                                 <TextBlock Classes="Value" FontWeight="Bold" Margin="4,0,0,0" Text="{CompiledBinding Chart.CurrentPlaceText}" IsVisible="{CompiledBinding Chart.CurrentPlaceText, Converter={x:Static ObjectConverters.IsNotNull}}"/>
-                                <TextBlock Classes="Label" Text="{CompiledBinding Chart.DeltaText}" IsVisible="{CompiledBinding Chart.DeltaText, Converter={x:Static ObjectConverters.IsNotNull}}"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
                                 <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsWeekSelected}" Content="НЕДЕЛЯ"
