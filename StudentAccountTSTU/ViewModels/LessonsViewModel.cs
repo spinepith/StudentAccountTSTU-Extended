@@ -131,6 +131,7 @@ internal partial class LessonsViewModel : ViewModelBase {
 
     internal void BackToLessons() {
         CurrentPage = null;
+        _ = RefreshNoteIndicatorsAsync();
     }
 
     [RelayCommand]
@@ -143,6 +144,7 @@ internal partial class LessonsViewModel : ViewModelBase {
     private async Task GetData() {
         IsLoading = true;
         await InitializeWithCacheAsync(_activeLoadingTasks, "Lessons_Refresh", GetLessonsDataAsync, LoadFromCacheAsync);
+        await RefreshNoteIndicatorsAsync();
         IsLoading = false;
     }
 
@@ -169,6 +171,7 @@ internal partial class LessonsViewModel : ViewModelBase {
     private async Task InitializeDataAsync() {
         IsLoading = true;
         await InitializeWithCacheAsync(_activeLoadingTasks, "Lessons_Init", LoadLessonsAsync, LoadFromCacheAsync, "Lessons_Refresh");
+        await RefreshNoteIndicatorsAsync();
         IsLoading = false;
     }
 
