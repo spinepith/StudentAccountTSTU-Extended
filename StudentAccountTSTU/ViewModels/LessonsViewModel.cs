@@ -49,9 +49,6 @@ internal partial class LessonsViewModel : ViewModelBase {
     [ObservableProperty]
     private List<string>? _lessons;
 
-    [ObservableProperty]
-    private NoteEditorViewModel? _activeNoteEditor;
-
     public ObservableCollection<LessonListItem> LessonItems { get; } = new();
 
     [ObservableProperty]
@@ -119,12 +116,12 @@ internal partial class LessonsViewModel : ViewModelBase {
             return;
 
         var existing = await notesStore.GetNoteAsync(subjectName);
-        ActiveNoteEditor = new NoteEditorViewModel(
+        CurrentPage = new NoteEditorViewModel(
             subjectName,
             notesStore,
             existing,
             onNotesChanged: RefreshNoteIndicatorsAsync,
-            onClosed: () => ActiveNoteEditor = null);
+            onClosed: BackToLessons);
     }
 
     [RelayCommand]
