@@ -9,6 +9,16 @@
              x:Class="StudentAccountTSTU.Views.Mobile.LessonsView"
              x:DataType="vm:LessonsViewModel">
 
+    <UserControl.Styles>
+        <Style Selector="Button.NoteButton">
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="Button.NoteButton.HasNote">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+        </Style>
+    </UserControl.Styles>
+
     <Grid>
 
         <Grid Classes.Blurred="{CompiledBinding IsLoading}" RowDefinitions="*, 15*, 1.4*" RowSpacing="4" IsVisible="{CompiledBinding CurrentPage, Converter={x:Static ObjectConverters.IsNull}}">
@@ -76,14 +86,23 @@
                                                     CommandParameter="{CompiledBinding Name}"
                                                     Command="{CompiledBinding $parent[UserControl].((vm:LessonsViewModel)DataContext).SelectLessonCommand}"/>
                                             <Button Grid.Column="1"
+                                                    Classes="NoteButton"
+                                                    Classes.HasNote="{CompiledBinding HasNote}"
                                                     MinWidth="56"
                                                     MinHeight="64"
                                                     CornerRadius="24"
-                                                    Content="✎"
-                                                    FontSize="18"
                                                     IsVisible="{CompiledBinding CanHaveNote}"
                                                     CommandParameter="{CompiledBinding Name}"
-                                                    Command="{CompiledBinding $parent[UserControl].((vm:LessonsViewModel)DataContext).OpenNoteCommand}"/>
+                                                    Command="{CompiledBinding $parent[UserControl].((vm:LessonsViewModel)DataContext).OpenNoteCommand}">
+                                                <Grid Width="34" Height="34">
+                                                    <TextBlock Text="✎" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    <Border Width="8" Height="8" CornerRadius="4"
+                                                            Background="{DynamicResource AccentColor}"
+                                                            HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                            Margin="0,2,2,0"
+                                                            IsVisible="{CompiledBinding HasNote}"/>
+                                                </Grid>
+                                            </Button>
                                         </Grid>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
