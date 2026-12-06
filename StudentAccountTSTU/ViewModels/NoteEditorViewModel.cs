@@ -9,7 +9,7 @@ using StudentAccountTSTU.Services.Notes;
 
 namespace StudentAccountTSTU.ViewModels;
 
-internal partial class NoteEditorViewModel : ObservableObject {
+internal partial class NoteEditorViewModel : ViewModelBase {
     private readonly INotesStore _notesStore;
     private readonly Func<Task>? _onNotesChanged;
     private readonly Action? _onClosed;
