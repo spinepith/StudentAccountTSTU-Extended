@@ -16,6 +16,7 @@ internal partial class NoteEditorViewModel : ViewModelBase {
     private readonly Action? _onClosed;
     private readonly TimeSpan _autosaveDelay;
     private CancellationTokenSource? _autosaveCts;
+    private bool _suppressAutosave;
 
     public string SubjectKey { get; }
 
@@ -59,6 +60,9 @@ internal partial class NoteEditorViewModel : ViewModelBase {
     }
 
     partial void OnTextChanged(string value) {
+        if (_suppressAutosave)
+            return;
+
         _autosaveCts?.Cancel();
         _autosaveCts?.Dispose();
         _autosaveCts = new CancellationTokenSource();
@@ -93,6 +97,36 @@ internal partial class NoteEditorViewModel : ViewModelBase {
         StatusText = "Сохранено";
         if (_onNotesChanged is not null)
             await _onNotesChanged();
+    }
+
+    [RelayCommand]
+    private void RequestDelete() => IsDeleteConfirmVisible = true;
+
+    [RelayCommand]
+    private void CancelDelete() => IsDeleteConfirmVisible = false;
+
+    [RelayCommand]
+    private async Task ConfirmDeleteAsync() {
+        _autosaveCts?.Cancel();
+        _autosaveCts?.Dispose();
+        _autosaveCts = null;
+
+        _suppressAutosave = true;
+        try {
+            Text = string.Empty;
+        }
+        finally {
+            _suppressAutosave = false;
+        }
+
+        await _notesStore.DeleteNoteAsync(SubjectKey);
+        UpdatedAt = null;
+        IsDeleteConfirmVisible = false;
+
+        if (_onNotesChanged is not null)
+            await _onNotesChanged();
+
+        _onClosed?.Invoke();
     }
 
     [RelayCommand]
