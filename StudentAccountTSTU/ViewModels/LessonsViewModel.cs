@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -9,12 +10,30 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Models;
+using StudentAccountTSTU.Services.Notes;
 using StudentAccountTSTU.Services.Notifications;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
 
 
 namespace StudentAccountTSTU.ViewModels;
+
+internal partial class LessonListItem : ObservableObject {
+    public string Name { get; }
+    public bool CanHaveNote => Name is not "Все";
+
+    [ObservableProperty]
+    private bool _hasNote;
+
+    [ObservableProperty]
+    private string? _notePreview;
+
+    public LessonListItem(string name, bool hasNote = false, string? notePreview = null) {
+        Name = name;
+        _hasNote = hasNote;
+        _notePreview = notePreview;
+    }
+}
 
 internal partial class LessonsViewModel : ViewModelBase {
     private readonly WebAccount.WebAccount _webAccount;
@@ -29,6 +48,11 @@ internal partial class LessonsViewModel : ViewModelBase {
 
     [ObservableProperty]
     private List<string>? _lessons;
+
+    [ObservableProperty]
+    private NoteEditorViewModel? _activeNoteEditor;
+
+    public ObservableCollection<LessonListItem> LessonItems { get; } = new();
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(GetDataCommand))]
@@ -50,6 +74,57 @@ internal partial class LessonsViewModel : ViewModelBase {
         }
 
         _ = InitializeDataAsync();
+    }
+
+    partial void OnLessonsChanged(List<string>? value) {
+        LessonItems.Clear();
+        if (value is null)
+            return;
+
+        foreach (var name in value)
+            LessonItems.Add(new LessonListItem(name));
+
+        _ = RefreshNoteIndicatorsAsync();
+    }
+
+    internal async Task RefreshNoteIndicatorsAsync() {
+        var notesStore = App.Services?.GetService<INotesStore>();
+        if (notesStore is null)
+            return;
+
+        var allNotes = await notesStore.GetAllNotesAsync();
+        foreach (var item in LessonItems) {
+            if (!item.CanHaveNote)
+                continue;
+
+            if (allNotes.TryGetValue(item.Name.Trim(), out var note) && !string.IsNullOrWhiteSpace(note.Text)) {
+                item.HasNote = true;
+                var firstLine = note.Text.Split('\n')[0].Trim();
+                item.NotePreview = firstLine.Length > 40 ? firstLine[..40] + "…" : firstLine;
+            }
+            else {
+                item.HasNote = false;
+                item.NotePreview = null;
+            }
+        }
+    }
+
+    [RelayCommand]
+    private async Task OpenNote(string subjectName) {
+        if (string.IsNullOrWhiteSpace(subjectName) || subjectName is "Все")
+            return;
+
+        var notesStore = App.Services?.GetService<INotesStore>();
+        if (notesStore is null)
+            return;
+
+        var existing = await notesStore.GetNoteAsync(subjectName);
+        ActiveNoteEditor = new NoteEditorViewModel(
+            subjectName,
+            notesStore,
+            existing,
+            onNotesChanged: RefreshNoteIndicatorsAsync,
+            onClosed: () => ActiveNoteEditor = null);
     }
 
     [RelayCommand]

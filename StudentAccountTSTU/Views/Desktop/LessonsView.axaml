@@ -58,17 +58,29 @@
                             </StackPanel>
                         </Border>
 
-                        <ItemsControl ItemsSource="{CompiledBinding Lessons}">
+                        <ItemsControl ItemsSource="{CompiledBinding LessonItems}">
 
                         <ItemsControl.ItemTemplate>
-                            <DataTemplate DataType="x:String">
-                                <Button MinHeight="64"
-                                        HorizontalAlignment="Stretch"
-                                        VerticalAlignment="Stretch"
-                                        Content="{CompiledBinding .}"
-                                        CornerRadius="24"
-                                        CommandParameter="{CompiledBinding .}"
-                                        Command="{CompiledBinding $parent[UserControl].((vm:LessonsViewModel)DataContext).SelectLessonCommand}"/>
+                            <DataTemplate DataType="vm:LessonListItem">
+                                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="4">
+                                    <Button Grid.Column="0"
+                                            MinHeight="64"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            Content="{CompiledBinding Name}"
+                                            CornerRadius="24"
+                                            CommandParameter="{CompiledBinding Name}"
+                                            Command="{CompiledBinding $parent[UserControl].((vm:LessonsViewModel)DataContext).SelectLessonCommand}"/>
+                                    <Button Grid.Column="1"
+                                            MinWidth="60"
+                                            MinHeight="64"
+                                            CornerRadius="24"
+                                            Content="✎"
+                                            FontSize="18"
+                                            IsVisible="{CompiledBinding CanHaveNote}"
+                                            CommandParameter="{CompiledBinding Name}"
+                                            Command="{CompiledBinding $parent[UserControl].((vm:LessonsViewModel)DataContext).OpenNoteCommand}"/>
+                                </Grid>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
 
