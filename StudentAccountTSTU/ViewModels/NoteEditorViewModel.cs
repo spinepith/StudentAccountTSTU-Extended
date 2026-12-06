@@ -21,6 +21,7 @@ internal partial class NoteEditorViewModel : ObservableObject {
     private string _text = string.Empty;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(UpdatedAtText))]
     private DateTimeOffset? _updatedAt;
 
     [ObservableProperty]
@@ -30,6 +31,10 @@ internal partial class NoteEditorViewModel : ObservableObject {
     private string? _statusText;
 
     public bool HasNote => !string.IsNullOrWhiteSpace(Text);
+
+    public string UpdatedAtText => UpdatedAt.HasValue
+        ? $"Обновлено {UpdatedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}"
+        : "Новая заметка";
 
     public NoteEditorViewModel(
         string subjectKey,

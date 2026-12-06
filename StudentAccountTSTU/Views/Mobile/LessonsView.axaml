@@ -91,6 +91,7 @@
                                                     MinWidth="56"
                                                     MinHeight="64"
                                                     CornerRadius="24"
+                                                    ToolTip.Tip="{CompiledBinding NotePreview}"
                                                     IsVisible="{CompiledBinding CanHaveNote}"
                                                     CommandParameter="{CompiledBinding Name}"
                                                     Command="{CompiledBinding $parent[UserControl].((vm:LessonsViewModel)DataContext).OpenNoteCommand}">
