@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -13,6 +14,8 @@ internal partial class NoteEditorViewModel : ViewModelBase {
     private readonly INotesStore _notesStore;
     private readonly Func<Task>? _onNotesChanged;
     private readonly Action? _onClosed;
+    private readonly TimeSpan _autosaveDelay;
+    private CancellationTokenSource? _autosaveCts;
 
     public string SubjectKey { get; }
 
@@ -41,15 +44,37 @@ internal partial class NoteEditorViewModel : ViewModelBase {
         INotesStore notesStore,
         SubjectNote? existingNote = null,
         Func<Task>? onNotesChanged = null,
-        Action? onClosed = null) {
+        Action? onClosed = null,
+        TimeSpan? autosaveDelay = null) {
         SubjectKey = subjectKey;
         _notesStore = notesStore;
         _onNotesChanged = onNotesChanged;
         _onClosed = onClosed;
+        _autosaveDelay = autosaveDelay ?? TimeSpan.FromMilliseconds(400);
 
         if (existingNote is not null) {
             _text = existingNote.Text;
             _updatedAt = existingNote.UpdatedAt;
+        }
+    }
+
+    partial void OnTextChanged(string value) {
+        _autosaveCts?.Cancel();
+        _autosaveCts?.Dispose();
+        _autosaveCts = new CancellationTokenSource();
+        var ct = _autosaveCts.Token;
+
+        StatusText = "Сохранение...";
+        _ = AutosaveAfterDelayAsync(ct);
+    }
+
+    private async Task AutosaveAfterDelayAsync(CancellationToken ct) {
+        try {
+            await Task.Delay(_autosaveDelay, ct);
+            if (!ct.IsCancellationRequested)
+                await SaveAsync();
+        }
+        catch (OperationCanceledException) {
         }
     }
 
@@ -72,6 +97,10 @@ internal partial class NoteEditorViewModel : ViewModelBase {
 
     [RelayCommand]
     private async Task CloseAsync() {
+        _autosaveCts?.Cancel();
+        _autosaveCts?.Dispose();
+        _autosaveCts = null;
+
         await SaveAsync();
         _onClosed?.Invoke();
     }
