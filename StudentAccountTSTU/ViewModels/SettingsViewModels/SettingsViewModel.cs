@@ -7,6 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services;
+using StudentAccountTSTU.Services.Notes;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Ratings;
 using StudentAccountTSTU.Services.Storage;
@@ -29,6 +30,9 @@ internal partial class SettingsViewModel : ViewModelBase {
 
     [ObservableProperty]
     private bool _clearRatingHistoryVisible = false;
+
+    [ObservableProperty]
+    private bool _clearNotesVisible = false;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(LogoutCommand))]
@@ -108,6 +112,19 @@ internal partial class SettingsViewModel : ViewModelBase {
         if (historyStore is not null)
             await historyStore.ClearAsync();
         ClearRatingHistoryVisible = false;
+    }
+
+    [RelayCommand]
+    private void ShowClearNotesButton() {
+        ClearNotesVisible = !ClearNotesVisible;
+    }
+
+    [RelayCommand]
+    private async Task ClearNotes() {
+        var notesStore = App.Services?.GetService<INotesStore>();
+        if (notesStore is not null)
+            await notesStore.ClearAllAsync();
+        ClearNotesVisible = false;
     }
 
     [RelayCommand]
