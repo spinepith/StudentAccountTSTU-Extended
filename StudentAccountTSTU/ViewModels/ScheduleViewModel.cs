@@ -69,9 +69,19 @@ internal partial class ScheduleViewModel : ViewModelBase {
     [ObservableProperty]
     private bool _showWeeksHeader;
 
+    public ScheduleSearchViewModel Search { get; } = new();
+    public bool ShowScheduleTables => !ShowCustomSchedule && !Search.IsSearchMode;
+    public bool ShowScheduleWeeksHeader => ShowWeeksHeader && !Search.IsSearchMode;
+
     internal ScheduleViewModel(Dictionary<string, Task?> activeLoadingTasks, WebAccount.WebAccount webAccount, Settings settings) {
         _activeLoadingTasks = activeLoadingTasks;
         _webAccount = webAccount;
+        Search.PropertyChanged += (_, args) => {
+            if (args.PropertyName == nameof(Search.IsSearchMode)) {
+                OnPropertyChanged(nameof(ShowScheduleTables));
+                OnPropertyChanged(nameof(ShowScheduleWeeksHeader));
+            }
+        };
 
         CustomSchedule = settings.CustomSchedule;
 
@@ -80,6 +90,7 @@ internal partial class ScheduleViewModel : ViewModelBase {
     }
 
     partial void OnScheduleChanged(Schedule? value) {
+        Search.UpdateSchedule(value);
         if (value is not null) {
             var week = value.CurrentWeek!.Split()[^1].Trim();
             var isOddWeek = week is "НЕЧЕТНАЯ";
@@ -96,6 +107,13 @@ internal partial class ScheduleViewModel : ViewModelBase {
             CurrentWeekSchedule = null;
         }
     }
+
+    partial void OnShowCustomScheduleChanged(bool value) {
+        OnPropertyChanged(nameof(ShowScheduleTables));
+        if (value) Search.ClearCommand.Execute(null);
+    }
+
+    partial void OnShowWeeksHeaderChanged(bool value) => OnPropertyChanged(nameof(ShowScheduleWeeksHeader));
 
     [RelayCommand(CanExecute = nameof(CanUpdate))]
     private async Task GetData() {
