@@ -5,6 +5,8 @@
              xmlns:lotie="using:Avalonia.Labs.Lottie"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              xmlns:models="using:WebAccount.Models"
+             xmlns:appModels="using:StudentAccountTSTU.Models"
+             xmlns:controls="using:StudentAccountTSTU.Controls"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Desktop.ScheduleView"
              x:DataType="vm:ScheduleViewModel">
@@ -12,7 +14,7 @@
     <Grid>
 
         <Border Classes.Blurred="{CompiledBinding IsLoading}" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
-            <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, *, 12*, *" ColumnSpacing="4" RowSpacing="4">
+            <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto, Auto, 12*, Auto" ColumnSpacing="4" RowSpacing="4">
 
                 <Border Grid.ColumnSpan="2" Grid.Row="1" Grid.RowSpan="3" IsVisible="{CompiledBinding FirstTypeImage, Converter={x:Static ObjectConverters.IsNotNull}}" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True">
                     <Image Source="{CompiledBinding FirstTypeImage}" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -38,7 +40,7 @@
                            FontSize="10"
                            IsVisible="{CompiledBinding LastUpdated, Converter={x:Static ObjectConverters.IsNotNull}}"/>
 
-                <Border Grid.ColumnSpan="2" Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True" Padding="4" IsVisible="{CompiledBinding ShowWeeksHeader}">
+                <Border Grid.ColumnSpan="2" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True" Padding="4" IsVisible="{CompiledBinding ShowScheduleWeeksHeader}">
                     <Grid ColumnDefinitions="*, Auto, *">
 
                         <TextBlock Grid.Column="0"
@@ -63,7 +65,41 @@
                     </Grid>
                 </Border>
 
-                <Border Grid.Column="0" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True" IsVisible="{CompiledBinding !ShowCustomSchedule}">                      
+                <Border Grid.ColumnSpan="2" Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="20" Padding="6" IsVisible="{CompiledBinding !ShowCustomSchedule}">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                    <TextBox Classes="scheduleSearch" x:Name="SearchBox" Grid.Column="0" PlaceholderText="Поиск по расписанию" Text="{CompiledBinding Search.Query, Mode=TwoWay}" VerticalContentAlignment="Center" KeyDown="SearchBox_OnKeyDown"/>
+                    <Button Grid.Column="1" Content="Очистить" Command="{CompiledBinding Search.ClearCommand}" IsVisible="{CompiledBinding Search.IsSearchMode}"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.ColumnSpan="2" Grid.Row="3" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="8" ClipToBounds="True" IsVisible="{CompiledBinding Search.IsSearchMode}">
+                    <ScrollViewer>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{CompiledBinding Search.Results.Count, StringFormat='Найдено занятий: {0}'}" IsVisible="{CompiledBinding Search.HasSearchResults}" HorizontalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            <TextBlock Text="Совпадений не найдено" IsVisible="{CompiledBinding Search.HasNoResults}" HorizontalAlignment="Center"/>
+                            <ItemsControl ItemsSource="{CompiledBinding Search.Results}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="appModels:ScheduleSearchResult">
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="{CompiledBinding WeekNumber, StringFormat='Неделя {0}'}" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                            <Grid ColumnDefinitions="*, *, 4*, *, *, 2*, *" ColumnSpacing="4">
+                                                <controls:ScheduleSearchTextBlock Grid.Column="0" Classes="Value" SourceText="{CompiledBinding Lesson.Day}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                <controls:ScheduleSearchTextBlock Grid.Column="1" Classes="Value" SourceText="{CompiledBinding Lesson.Pair}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                <controls:ScheduleSearchTextBlock Grid.Column="2" Classes="Value" SourceText="{CompiledBinding Lesson.Subject}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                <controls:ScheduleSearchTextBlock Grid.Column="3" Classes="Value" SourceText="{CompiledBinding Lesson.SubGroup}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                <controls:ScheduleSearchTextBlock Grid.Column="4" Classes="Value" SourceText="{CompiledBinding Lesson.Type}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                <controls:ScheduleSearchTextBlock Grid.Column="5" Classes="Value" SourceText="{CompiledBinding Lesson.Teacher}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                <controls:ScheduleSearchTextBlock Grid.Column="6" Classes="Value" SourceText="{CompiledBinding Lesson.Room}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <Border Grid.Column="0" Grid.Row="3" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True" IsVisible="{CompiledBinding ShowScheduleTables}">
                     <ScrollViewer IsVisible="{CompiledBinding GroupedOddWeek, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <StackPanel Spacing="4" VerticalAlignment="Center">
 
@@ -118,7 +154,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <Border Grid.Column="1" Grid.Row="2" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True" IsVisible="{CompiledBinding !ShowCustomSchedule}">                      
+                <Border Grid.Column="1" Grid.Row="3" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="4" ClipToBounds="True" IsVisible="{CompiledBinding ShowScheduleTables}">
                     <ScrollViewer Grid.Row="1" IsVisible="{CompiledBinding Schedule?.EvenWeek, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <StackPanel Spacing="4" VerticalAlignment="Center">
 
@@ -173,7 +209,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <Button Grid.ColumnSpan="2" Grid.Row="3" VerticalAlignment="Stretch" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}" IsVisible="{CompiledBinding !ShowCustomSchedule}"/>
+                <Button Grid.ColumnSpan="2" Grid.Row="4" VerticalAlignment="Stretch" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}" IsVisible="{CompiledBinding !ShowCustomSchedule}"/>
 
             </Grid>
         </Border>

@@ -5,6 +5,8 @@
              xmlns:lotie="using:Avalonia.Labs.Lottie"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              xmlns:models="using:WebAccount.Models"
+             xmlns:appModels="using:StudentAccountTSTU.Models"
+             xmlns:controls="using:StudentAccountTSTU.Controls"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Mobile.ScheduleView"
              x:DataType="vm:ScheduleViewModel">
@@ -36,7 +38,11 @@
                     </Style>
                 </Border.Styles>
                 <Border CornerRadius="24" ClipToBounds="True">
-                    <Grid>
+                    <Grid RowDefinitions="Auto,*">
+
+                        <Border Grid.Row="0" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="20" Padding="6" Margin="4" IsVisible="{CompiledBinding !ShowCustomSchedule}">
+                            <TextBox Classes="scheduleSearch" PlaceholderText="Поиск по расписанию" Text="{CompiledBinding Search.Query, Mode=TwoWay}" VerticalContentAlignment="Center" KeyDown="SearchBox_OnKeyDown"/>
+                        </Border>
 
                         <ScrollViewer Grid.RowSpan="3" VerticalAlignment="Center" IsVisible="{CompiledBinding ShowCustomSchedule}">
                             <StackPanel Spacing="4">
@@ -82,7 +88,7 @@
                             </StackPanel>
                         </ScrollViewer>
 
-                        <ScrollViewer Grid.Row="1" VerticalAlignment="Center">
+                        <ScrollViewer Grid.Row="1" VerticalAlignment="Center" IsVisible="{CompiledBinding !Search.IsSearchMode}">
                             <StackPanel Spacing="4">
 
                                 <StackPanel.Styles>
@@ -225,6 +231,37 @@
 
                             </StackPanel>
                         </ScrollViewer>
+
+                        <Border Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="8" ClipToBounds="True" IsVisible="{CompiledBinding Search.IsSearchMode}">
+                            <StackPanel Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                                    <TextBlock Text="Результаты поиска" VerticalAlignment="Center"/>
+                                    <Button Grid.Column="1" Content="Очистить" Command="{CompiledBinding Search.ClearCommand}"/>
+                                </Grid>
+                                <TextBlock Text="{CompiledBinding Search.Results.Count, StringFormat='Найдено занятий: {0}'}" IsVisible="{CompiledBinding Search.HasSearchResults}" HorizontalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                <TextBlock Text="Совпадений не найдено" IsVisible="{CompiledBinding Search.HasNoResults}" HorizontalAlignment="Center"/>
+                                <ScrollViewer>
+                                    <ItemsControl ItemsSource="{CompiledBinding Search.Results}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="appModels:ScheduleSearchResult">
+                                                <StackPanel Spacing="4">
+                                                    <TextBlock Text="{CompiledBinding WeekNumber, StringFormat='Неделя {0}'}" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                                    <Grid ColumnDefinitions="*, *, 4*, *, *, 2*, *" ColumnSpacing="4">
+                                                        <controls:ScheduleSearchTextBlock Grid.Column="0" Classes="Value" SourceText="{CompiledBinding Lesson.Day}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                        <controls:ScheduleSearchTextBlock Grid.Column="1" Classes="Value" SourceText="{CompiledBinding Lesson.Pair}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                        <controls:ScheduleSearchTextBlock Grid.Column="2" Classes="Value" SourceText="{CompiledBinding Lesson.Subject}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                        <controls:ScheduleSearchTextBlock Grid.Column="3" Classes="Value" SourceText="{CompiledBinding Lesson.SubGroup}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                        <controls:ScheduleSearchTextBlock Grid.Column="4" Classes="Value" SourceText="{CompiledBinding Lesson.Type}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                        <controls:ScheduleSearchTextBlock Grid.Column="5" Classes="Value" SourceText="{CompiledBinding Lesson.Teacher}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                        <controls:ScheduleSearchTextBlock Grid.Column="6" Classes="Value" SourceText="{CompiledBinding Lesson.Room}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </StackPanel>
+                        </Border>
 
                     </Grid>
                 </Border>

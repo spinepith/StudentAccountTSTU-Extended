@@ -63,11 +63,13 @@
 
                                 <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="10,8" ClipToBounds="True">
                                     <StackPanel Spacing="6">
-                                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
-                                            <TextBlock Classes="Label" Text="ДИНАМИКА"/>
-                                            <TextBlock Classes="Value" FontWeight="Bold" Text="{CompiledBinding Chart.CurrentPlaceText}" IsVisible="{CompiledBinding Chart.CurrentPlaceText, Converter={x:Static ObjectConverters.IsNotNull}}"/>
-                                            <TextBlock Classes="Label" Text="{CompiledBinding Chart.DeltaText}" IsVisible="{CompiledBinding Chart.DeltaText, Converter={x:Static ObjectConverters.IsNotNull}}"/>
-                                        </StackPanel>
+                                        <UniformGrid Columns="2" ColumnSpacing="4">
+                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsGroupScopeSelected}" Content="ГРУППА"
+                                                    Command="{CompiledBinding Chart.SelectScopeCommand}" CommandParameter="{x:Static vm:RatingChartScope.Group}"/>
+                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsInstituteScopeSelected}" Content="ИНСТИТУТ"
+                                                    Command="{CompiledBinding Chart.SelectScopeCommand}" CommandParameter="{x:Static vm:RatingChartScope.Institute}"/>
+                                        </UniformGrid>
+                                        <TextBlock Classes="Value" FontWeight="Bold" HorizontalAlignment="Center" Text="{CompiledBinding Chart.CurrentPlaceText}" IsVisible="{CompiledBinding Chart.CurrentPlaceText, Converter={x:Static ObjectConverters.IsNotNull}}"/>
                                         <UniformGrid Columns="3" ColumnSpacing="4">
                                             <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsWeekSelected}" Content="НЕДЕЛЯ"
                                                     Command="{CompiledBinding Chart.SelectPeriodCommand}" CommandParameter="{x:Static models:RatingPeriod.Week}"/>
