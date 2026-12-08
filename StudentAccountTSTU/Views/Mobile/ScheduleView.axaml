@@ -40,7 +40,9 @@
                 <Border CornerRadius="24" ClipToBounds="True">
                     <Grid RowDefinitions="Auto,*">
 
-                        <TextBox Grid.Row="0" PlaceholderText="Поиск по расписанию" Text="{CompiledBinding Search.Query, Mode=TwoWay}" VerticalContentAlignment="Center" KeyDown="SearchBox_OnKeyDown" IsVisible="{CompiledBinding !ShowCustomSchedule}" Margin="4"/>
+                        <Border Grid.Row="0" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="20" Padding="6" Margin="4" IsVisible="{CompiledBinding !ShowCustomSchedule}">
+                            <TextBox PlaceholderText="Поиск по расписанию" Text="{CompiledBinding Search.Query, Mode=TwoWay}" VerticalContentAlignment="Center" KeyDown="SearchBox_OnKeyDown"/>
+                        </Border>
 
                         <ScrollViewer Grid.RowSpan="3" VerticalAlignment="Center" IsVisible="{CompiledBinding ShowCustomSchedule}">
                             <StackPanel Spacing="4">
