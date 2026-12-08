@@ -9,21 +9,6 @@ using WebAccount.Models;
 namespace StudentAccountTSTU.Services;
 
 internal static class ScheduleSearchService {
-    internal static string Normalize(string? value) {
-        if (string.IsNullOrWhiteSpace(value)) return string.Empty;
-        var normalized = value.Trim().Replace('ё', 'е').Replace('Ё', 'Е').ToLowerInvariant().Normalize(NormalizationForm.FormD);
-        var builder = new StringBuilder(normalized.Length);
-        var pendingSpace = false;
-        foreach (var character in normalized) {
-            if (CharUnicodeInfo.GetUnicodeCategory(character) == UnicodeCategory.NonSpacingMark) continue;
-            if (char.IsWhiteSpace(character)) { pendingSpace = builder.Length > 0; continue; }
-            if (pendingSpace) builder.Append(' ');
-            builder.Append(character);
-            pendingSpace = false;
-        }
-        return builder.ToString().Normalize(NormalizationForm.FormC);
-    }
-
     internal static IReadOnlyList<ScheduleSearchResult> Search(Schedule? schedule, string? query) {
         var normalizedQuery = ScheduleTextNormalizer.Normalize(query);
         if (schedule is null || normalizedQuery.Length == 0) return Array.Empty<ScheduleSearchResult>();
