@@ -67,7 +67,7 @@
 
                 <Border Grid.ColumnSpan="2" Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="20" Padding="6" IsVisible="{CompiledBinding !ShowCustomSchedule}">
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
-                    <TextBox x:Name="SearchBox" Grid.Column="0" PlaceholderText="Поиск по расписанию" Text="{CompiledBinding Search.Query, Mode=TwoWay}" VerticalContentAlignment="Center" KeyDown="SearchBox_OnKeyDown"/>
+                    <TextBox Classes="scheduleSearch" x:Name="SearchBox" Grid.Column="0" PlaceholderText="Поиск по расписанию" Text="{CompiledBinding Search.Query, Mode=TwoWay}" VerticalContentAlignment="Center" KeyDown="SearchBox_OnKeyDown"/>
                     <Button Grid.Column="1" Content="Очистить" Command="{CompiledBinding Search.ClearCommand}" IsVisible="{CompiledBinding Search.IsSearchMode}"/>
                     </Grid>
                 </Border>
