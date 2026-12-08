@@ -101,6 +101,26 @@
       <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
 
+    <Style Selector="TextBox.scheduleSearch:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+
+    <Style Selector="TextBox.scheduleSearch:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+
+    <Style Selector="TextBox.scheduleSearch:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+      <Setter Property="PlaceholderForeground" Value="{DynamicResource SecondaryTextBrush}"/>
+    </Style>
+
+    <Style Selector="TextBox.scheduleSearch:focus">
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+      <Setter Property="PlaceholderForeground" Value="{DynamicResource SecondaryTextBrush}"/>
+    </Style>
+
     <Style Selector="SelectableTextBlock">
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
     </Style>
