@@ -236,6 +236,7 @@
                                     <TextBlock Text="Результаты поиска" VerticalAlignment="Center"/>
                                     <Button Grid.Column="1" Content="Очистить" Command="{CompiledBinding Search.ClearCommand}"/>
                                 </Grid>
+                                <TextBlock Text="{CompiledBinding Search.Results.Count, StringFormat='Найдено занятий: {0}'}" IsVisible="{CompiledBinding Search.HasSearchResults}" HorizontalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}"/>
                                 <TextBlock Text="Совпадений не найдено" IsVisible="{CompiledBinding Search.HasNoResults}" HorizontalAlignment="Center"/>
                                 <ScrollViewer>
                                     <ItemsControl ItemsSource="{CompiledBinding Search.Results}">
