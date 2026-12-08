@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
@@ -27,15 +28,25 @@ internal sealed class ScheduleSearchTextBlock : TextBlock {
             return;
         }
 
+        var comparableText = text.Replace('ё', 'е').Replace('Ё', 'Е');
+        var terms = query.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Select(term => term.Replace('ё', 'е').Replace('Ё', 'Е'))
+            .ToArray();
         var offset = 0;
         while (offset < text.Length) {
-            var comparableText = text.Replace('ё', 'е').Replace('Ё', 'Е');
-            var comparableQuery = query.Replace('ё', 'е').Replace('Ё', 'Е');
-            var match = comparableText.IndexOf(comparableQuery, offset, StringComparison.CurrentCultureIgnoreCase);
+            var match = -1;
+            var matchedLength = 0;
+            foreach (var term in terms) {
+                var termMatch = comparableText.IndexOf(term, offset, StringComparison.CurrentCultureIgnoreCase);
+                if (termMatch >= 0 && (match < 0 || termMatch < match)) {
+                    match = termMatch;
+                    matchedLength = term.Length;
+                }
+            }
             if (match < 0) { Inlines?.Add(new Run(text[offset..])); break; }
             if (match > offset) Inlines?.Add(new Run(text[offset..match]));
-            Inlines?.Add(new Run(text.Substring(match, comparableQuery.Length)) { FontWeight = FontWeight.Bold, Foreground = Brushes.DarkOrange });
-            offset = match + query.Length;
+            Inlines?.Add(new Run(text.Substring(match, matchedLength)) { FontWeight = FontWeight.Bold, Foreground = Brushes.DarkOrange });
+            offset = match + matchedLength;
         }
     }
 }

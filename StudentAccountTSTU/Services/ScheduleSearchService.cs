@@ -25,9 +25,15 @@ internal static class ScheduleSearchService {
 
     private static void AddWeek(IReadOnlyList<Schedule.Lesson>? lessons, int week, string query, string displayQuery, List<ScheduleSearchResult> results) {
         if (lessons is null) return;
+        var terms = query.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var dayTerms = terms.All(term => DayOrder(term) <= 7);
         foreach (var lesson in lessons) {
-            var searchableFields = new[] { lesson.Subject, lesson.Teacher, lesson.Room, lesson.Type, lesson.Pair };
-            if (searchableFields.Any(field => ScheduleTextNormalizer.Normalize(field).Contains(query, StringComparison.Ordinal)))
+            var searchableFields = new[] { lesson.Subject, lesson.Teacher, lesson.Room, lesson.Type, lesson.Pair }
+                .Select(ScheduleTextNormalizer.Normalize)
+                .ToArray();
+            var matchesText = searchableFields.Any(field => field.Contains(query, StringComparison.Ordinal));
+            var matchesDay = dayTerms && terms.Any(term => DayOrder(lesson.Day) == DayOrder(term));
+            if (matchesText || matchesDay || ScheduleTextNormalizer.Normalize(lesson.Day).Contains(query, StringComparison.Ordinal))
                 results.Add(new(lesson, week, displayQuery.Trim()));
         }
     }
