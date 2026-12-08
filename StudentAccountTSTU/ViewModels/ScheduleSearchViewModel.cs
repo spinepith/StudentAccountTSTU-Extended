@@ -24,6 +24,9 @@ internal partial class ScheduleSearchViewModel : ObservableObject {
     [ObservableProperty]
     private bool _hasNoResults;
 
+    [ObservableProperty]
+    private bool _hasSearchResults;
+
     public ObservableCollection<ScheduleSearchResult> Results { get; } = new();
 
     partial void OnQueryChanged(string value) {
@@ -48,6 +51,7 @@ internal partial class ScheduleSearchViewModel : ObservableObject {
             Results.Clear();
             foreach (var result in matches) Results.Add(result);
             HasNoResults = !string.IsNullOrWhiteSpace(query) && Results.Count == 0;
+            HasSearchResults = Results.Count > 0;
         }
         catch (OperationCanceledException) { }
     }
