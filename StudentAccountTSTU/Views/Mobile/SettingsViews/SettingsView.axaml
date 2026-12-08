@@ -80,6 +80,15 @@
 
                             <Button Classes="SettingsButton" Content="ПОДТВЕРДИТЬ" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding ClearRatingHistoryCommand}" IsVisible="{CompiledBinding ClearRatingHistoryVisible}"/>
 
+                            <Button Classes="SettingsButton" Command="{CompiledBinding ShowClearNotesButtonCommand}">
+                                <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{x:Static pages:SettingsPages.ClearNotes}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" HorizontalAlignment="Right" Text="*" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+
+                            <Button Classes="SettingsButton" Content="ПОДТВЕРДИТЬ" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding ClearNotesCommand}" IsVisible="{CompiledBinding ClearNotesVisible}"/>
+
                             <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4, 8"/>
 
                             <Button Classes="SettingsButton" Command="{CompiledBinding SelectSettingsCommand}" CommandParameter="{x:Static pages:SettingsPages.CustomSchedule}">

@@ -1,0 +1,80 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:StudentAccountTSTU.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="StudentAccountTSTU.Views.Mobile.NoteEditorView"
+             x:DataType="vm:NoteEditorViewModel">
+
+    <Grid RowDefinitions="16*, 1.4*" RowSpacing="4">
+
+        <Grid Grid.Row="0" RowDefinitions="*, 14*, Auto" RowSpacing="4">
+
+            <Border Grid.Row="0" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+                <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" ClipToBounds="True">
+                    <TextBlock VerticalAlignment="Center"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Text="{CompiledBinding UpdatedAtText}"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource SecondaryTextBrush}"/>
+                </Border>
+            </Border>
+
+            <Border Grid.Row="1" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" Padding="4" ClipToBounds="True">
+                <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="12" ClipToBounds="True">
+                    <Grid RowDefinitions="Auto, *, Auto" RowSpacing="8">
+                        <TextBlock Grid.Row="0"
+                                   Classes="Label"
+                                   TextAlignment="Center"
+                                   Text="{CompiledBinding SubjectKey}"
+                                   TextWrapping="Wrap"/>
+
+                        <TextBox Grid.Row="1"
+                                 Text="{CompiledBinding Text}"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalAlignment="Stretch"
+                                 VerticalContentAlignment="Top"
+                                 PlaceholderText="Введите заметку к дисциплине..."/>
+
+                        <TextBlock Grid.Row="2"
+                                   Classes="Label"
+                                   FontSize="10"
+                                   HorizontalAlignment="Right"
+                                   Text="{CompiledBinding StatusText}"
+                                   IsVisible="{CompiledBinding StatusText, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                    </Grid>
+                </Border>
+            </Border>
+
+            <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4" IsVisible="{CompiledBinding HasNote}">
+                <StackPanel Spacing="4">
+                    <Button MinHeight="48"
+                            CornerRadius="24"
+                            Content="УДАЛИТЬ ЗАМЕТКУ"
+                            Background="#CCDC2626"
+                            Foreground="White"
+                            Command="{CompiledBinding RequestDeleteCommand}"
+                            IsVisible="{CompiledBinding !IsDeleteConfirmVisible}"/>
+
+                    <StackPanel Spacing="4" IsVisible="{CompiledBinding IsDeleteConfirmVisible}">
+                        <TextBlock Classes="Label" Text="Удалить заметку?" HorizontalAlignment="Center"/>
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="4">
+                            <Button Grid.Column="0" MinHeight="44" CornerRadius="24" Content="ОТМЕНА" Command="{CompiledBinding CancelDeleteCommand}"/>
+                            <Button Grid.Column="1" MinHeight="44" CornerRadius="24" Content="ПОДТВЕРДИТЬ" Background="#CCDC2626" Foreground="White" Command="{CompiledBinding ConfirmDeleteCommand}"/>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+
+        <Border Grid.Row="1" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
+            <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="НАЗАД" Command="{CompiledBinding CloseCommand}"/>
+        </Border>
+
+    </Grid>
+
+</UserControl>
