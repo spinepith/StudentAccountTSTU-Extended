@@ -16,5 +16,6 @@ internal static class SettingsPages {
     public const string Notifications = "УВЕДОМЛЕНИЯ О БАЛЛАХ";
     public const string Theme         = "ТЕМА ОФОРМЛЕНИЯ";
     public const string UseBlur       = "ПРОЗРАЧНОЕ ОКНО";
+    public const string Update        = "ПРОВЕРИТЬ ОБНОВЛЕНИЕ";
     public const string Logout        = "ВЫЙТИ";
 }
