@@ -20,8 +20,11 @@
                         <Button Grid.Column="1" Content="ВОЙТИ В ОНЛАЙН" Padding="10, 6" CornerRadius="14" Command="{CompiledBinding GoOnlineCommand}"/>
                     </Grid>
                 </Border>
-                <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="20" Padding="16, 8" IsVisible="{CompiledBinding Update.HasUpdate}">
-                    <TextBlock Text="{CompiledBinding Update.UpdateBannerText}" Classes="Label" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="20" Padding="12, 8" IsVisible="{CompiledBinding Update.HasUpdate}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="{CompiledBinding Update.UpdateBannerText}" Classes="Label" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        <Button Content="{CompiledBinding Update.UpdateActionText}" Padding="12, 6" CornerRadius="14" Command="{CompiledBinding Update.OpenUpdateCommand}"/>
+                    </StackPanel>
                 </Border>
             </StackPanel>
             <ContentControl Grid.Row="1" x:Name="MainContentArea" Content="{CompiledBinding CurrentPage}" Padding="4"/>

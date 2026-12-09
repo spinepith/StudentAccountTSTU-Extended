@@ -41,6 +41,14 @@ internal partial class UpdateViewModel : ObservableObject {
     }
 
     [RelayCommand]
+    private async Task OpenUpdate() {
+        if (IsBrowser || !Uri.TryCreate(UpdateUrl, UriKind.Absolute, out var uri)) return;
+        var topLevel = App.TopLevel;
+        if (topLevel is not null)
+            await topLevel.Launcher.LaunchUriAsync(uri);
+    }
+
+    [RelayCommand]
     internal async Task CheckForUpdates() => await CheckAsync(DateTimeOffset.UtcNow);
 
     internal async Task CheckOnStartupAsync(DateTimeOffset? now = null) {
