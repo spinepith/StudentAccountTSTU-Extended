@@ -25,6 +25,8 @@ internal sealed class LocalizationService {
 
     internal void Initialize() {
         Current = this;
+        if (_settings.Language is null)
+            _settings.Language = DetectSystemLanguage(CultureInfo.CurrentUICulture.Name);
         _settings.PropertyChanged += OnSettingsPropertyChanged;
         RaiseLanguageChanged();
     }
