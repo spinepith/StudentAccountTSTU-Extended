@@ -21,6 +21,7 @@ internal partial class UpdateViewModel : ObservableObject {
     private UpdateAvailability? _availableUpdate;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasStatusMessage))]
     private string? _statusMessage;
 
     internal UpdateViewModel(UpdateChecker checker, UpdateStateStore stateStore) {
