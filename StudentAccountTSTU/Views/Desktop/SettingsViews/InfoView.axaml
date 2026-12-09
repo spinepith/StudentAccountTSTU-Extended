@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Desktop.InfoView"
@@ -39,7 +40,7 @@
             </Border>
         </Border>
 
-        <Button Grid.Row="1" MinHeight="48" Content="НАЗАД" Command="{CompiledBinding BackToSettingsCommand}"/>
+        <Button Grid.Row="1" MinHeight="48" Content="{loc:Translate Key=common.back}" Command="{CompiledBinding BackToSettingsCommand}"/>
 
     </Grid>
 
