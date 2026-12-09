@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services;
+using StudentAccountTSTU.Services.Localization;
 using WebAccount.Models;
 
 namespace StudentAccountTSTU.ViewModels;
@@ -28,6 +29,16 @@ internal partial class ScheduleSearchViewModel : ObservableObject {
     private bool _hasSearchResults;
 
     public ObservableCollection<ScheduleSearchResult> Results { get; } = new();
+    public string ResultsCountText => LocalizationService.Current?.Format("schedule.resultCount", Results.Count)
+        ?? $"Lessons found: {Results.Count}";
+
+    internal ScheduleSearchViewModel() {
+        if (LocalizationService.Current is { } localization)
+            localization.PropertyChanged += (_, _) => {
+                OnPropertyChanged(nameof(ResultsCountText));
+                if (!string.IsNullOrWhiteSpace(Query)) _searchTask = SearchAfterDelayAsync(Query);
+            };
+    }
 
     partial void OnQueryChanged(string value) {
         IsSearchMode = !string.IsNullOrWhiteSpace(value);
@@ -50,6 +61,7 @@ internal partial class ScheduleSearchViewModel : ObservableObject {
             var matches = ScheduleSearchService.Search(_schedule, query);
             Results.Clear();
             foreach (var result in matches) Results.Add(result);
+            OnPropertyChanged(nameof(ResultsCountText));
             HasNoResults = !string.IsNullOrWhiteSpace(query) && Results.Count == 0;
             HasSearchResults = Results.Count > 0;
         }
