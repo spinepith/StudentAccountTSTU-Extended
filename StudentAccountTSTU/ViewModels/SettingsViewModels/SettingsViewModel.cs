@@ -10,6 +10,7 @@ using StudentAccountTSTU.Services;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Ratings;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.ViewModels;
 
 
 namespace StudentAccountTSTU.ViewModels.SettingsViewModels;
@@ -17,6 +18,7 @@ namespace StudentAccountTSTU.ViewModels.SettingsViewModels;
 internal partial class SettingsViewModel : ViewModelBase {
     private readonly HomeViewModel _parentViewModel;
     private readonly WebAccount.WebAccount _webAccount;
+    private readonly UpdateViewModel _updateViewModel;
 
     [ObservableProperty]
     private ViewModelBase? _currentPage;
@@ -37,6 +39,7 @@ internal partial class SettingsViewModel : ViewModelBase {
     internal SettingsViewModel(Settings settings, WebAccount.WebAccount webAccount, HomeViewModel parentViewModel) {
         _parentViewModel = parentViewModel;
         _webAccount = webAccount;
+        _updateViewModel = App.Services.GetRequiredService<UpdateViewModel>();
 
         Settings = settings;
         Settings.PropertyChanged += (_, e) => {
@@ -51,6 +54,8 @@ internal partial class SettingsViewModel : ViewModelBase {
     public bool IsSystemTheme => Settings.Theme == ThemeMode.System;
     public bool IsLightTheme  => Settings.Theme == ThemeMode.Light;
     public bool IsDarkTheme   => Settings.Theme == ThemeMode.Dark;
+
+    public UpdateViewModel Update => _updateViewModel;
 
     [RelayCommand]
     private void SetTheme(ThemeMode mode) => Settings.Theme = mode;
