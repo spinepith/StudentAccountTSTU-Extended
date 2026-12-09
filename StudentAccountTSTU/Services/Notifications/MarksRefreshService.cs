@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using StudentAccountTSTU.Crypto;
 using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services.Offline;
+using StudentAccountTSTU.Services.Localization;
 
 namespace StudentAccountTSTU.Services.Notifications;
 
@@ -99,9 +100,12 @@ public sealed class MarksRefreshService {
 
         var lines = changes.Take(3).Select(c => c.DisplayText).ToList();
         if (changes.Count > 3)
-            lines.Add($"И ещё {changes.Count - 3}...");
+            lines.Add(LocalizationService.Current?.Format("notification.more", changes.Count - 3)
+                ?? $"And {changes.Count - 3} more...");
 
-        var title = changes.Count == 1 ? "Изменение балла" : $"Изменились баллы ({changes.Count})";
+        var title = changes.Count == 1
+            ? LocalizationService.Current?["notification.oneMark"] ?? "Grade changed"
+            : LocalizationService.Current?.Format("notification.manyMarks", changes.Count) ?? $"Grades changed ({changes.Count})";
         await _notificationService.ShowNotificationAsync(title, string.Join("\n", lines));
     }
 
