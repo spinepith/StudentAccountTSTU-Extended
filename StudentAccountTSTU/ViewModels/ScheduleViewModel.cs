@@ -13,6 +13,7 @@ using Microsoft.Extensions.DependencyInjection;
 using StudentAccountTSTU.Services;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Localization;
 
 using WebAccount.Models;
 
@@ -76,6 +77,16 @@ internal partial class ScheduleViewModel : ViewModelBase {
     internal ScheduleViewModel(Dictionary<string, Task?> activeLoadingTasks, WebAccount.WebAccount webAccount, Settings settings) {
         _activeLoadingTasks = activeLoadingTasks;
         _webAccount = webAccount;
+        if (LocalizationService.Current is { } localization)
+            localization.PropertyChanged += (_, args) => {
+                if (args.PropertyName != nameof(LocalizationService.Language)) return;
+                OnPropertyChanged(nameof(CurrentWeek));
+                if (Schedule is null) return;
+                var isOddWeek = CurrentWeek == "НЕЧЕТНАЯ";
+                GroupedOddWeek = GroupLessonsByDay(Schedule.OddWeek, isOddWeek);
+                GroupedEvenWeek = GroupLessonsByDay(Schedule.EvenWeek, !isOddWeek);
+                CurrentWeekSchedule = isOddWeek ? GroupedOddWeek : GroupedEvenWeek;
+            };
         Search.PropertyChanged += (_, args) => {
             if (args.PropertyName == nameof(Search.IsSearchMode)) {
                 OnPropertyChanged(nameof(ShowScheduleTables));
@@ -152,7 +163,7 @@ internal partial class ScheduleViewModel : ViewModelBase {
                 Schedule = await offlineClient.GetScheduleAsync();
                 var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.Schedule);
                 if (savedAt.HasValue)
-                    LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+                    LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(savedAt.Value.ToLocalTime()) ?? $"UPDATED {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
             }
             return;
         }
@@ -215,7 +226,7 @@ internal partial class ScheduleViewModel : ViewModelBase {
     private async Task UpdateLastModifiedDate(string filePath) {
         var lastModified = await FileStorage.GetLastModifiedAsync(filePath);
         if (lastModified.HasValue && !ShowCustomSchedule)
-            LastUpdated = $"ОБНОВЛЕНО {lastModified.Value:dd.MM.yyyy HH:mm}";
+            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(lastModified.Value) ?? $"UPDATED {lastModified.Value:dd.MM.yyyy HH:mm}";
         else
             LastUpdated = null;
     }

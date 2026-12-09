@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              xmlns:models="using:WebAccount.Models"
              xmlns:appModels="using:StudentAccountTSTU.Models"
@@ -41,7 +42,7 @@
                     <Grid RowDefinitions="Auto,*">
 
                         <Border Grid.Row="0" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="20" Padding="6" Margin="4" IsVisible="{CompiledBinding !ShowCustomSchedule}">
-                            <TextBox Classes="scheduleSearch" PlaceholderText="Поиск по расписанию" Text="{CompiledBinding Search.Query, Mode=TwoWay}" VerticalContentAlignment="Center" KeyDown="SearchBox_OnKeyDown"/>
+                            <TextBox Classes="scheduleSearch" PlaceholderText="{loc:Translate Key=schedule.searchPlaceholder}" Text="{CompiledBinding Search.Query, Mode=TwoWay}" VerticalContentAlignment="Center" KeyDown="SearchBox_OnKeyDown"/>
                         </Border>
 
                         <ScrollViewer Grid.RowSpan="3" VerticalAlignment="Center" IsVisible="{CompiledBinding ShowCustomSchedule}">
@@ -57,7 +58,7 @@
                                     <StackPanel Spacing="4">
                                         
                                         <Grid Classes.loading="{CompiledBinding IsLoading}">
-                                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Text="НЕЧЕТНАЯ НЕДЕЛЯ" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Text="{loc:Translate Key=schedule.oddWeek}" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}"/>
                                         </Grid>
                                         
                                         <Border HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True">
@@ -73,7 +74,7 @@
                                     <StackPanel Spacing="4">
                                         
                                         <Grid Classes.loading="{CompiledBinding IsLoading}">
-                                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Text="ЧЕТНАЯ НЕДЕЛЯ" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Text="{loc:Translate Key=schedule.evenWeek}" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}"/>
                                         </Grid>
                                         
                                         <Border HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True">
@@ -104,7 +105,7 @@
                                             <TextBlock HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"
                                                        TextAlignment="Center" 
-                                                       Text="НЕЧЕТНАЯ НЕДЕЛЯ"
+                                                       Text="{loc:Translate Key=schedule.oddWeek}"
                                                        TextWrapping="Wrap"
                                                        Foreground="{DynamicResource SecondaryTextBrush}"/>
                                         </Grid>
@@ -134,7 +135,7 @@
                                                                     <DataTemplate x:DataType="models:Schedule+Lesson">
                                                                         <Border>
                                                                             <Grid ColumnDefinitions="*, *, 4*, *, *, 2*, *" ColumnSpacing="4">
-                                                                                <TextBlock Grid.Column="0" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Day}" TextWrapping="Wrap"/>
+                                                                                <TextBlock Grid.Column="0" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Day, Converter={x:Static loc:WeekdayConverter.Instance}}" TextWrapping="Wrap"/>
                                                                                 <TextBlock Grid.Column="1" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Pair}" TextWrapping="Wrap"/>
                                                                                 <TextBlock Grid.Column="2" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Subject}" TextWrapping="Wrap"/>
                                                                                 <TextBlock Grid.Column="3" Classes="Value" TextAlignment="Center" Text="{CompiledBinding SubGroup}" TextWrapping="Wrap"/>
@@ -170,7 +171,7 @@
                                             <TextBlock HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"
                                                        TextAlignment="Center" 
-                                                       Text="ЧЕТНАЯ НЕДЕЛЯ"
+                                                       Text="{loc:Translate Key=schedule.evenWeek}"
                                                        TextWrapping="Wrap"
                                                        Foreground="{DynamicResource SecondaryTextBrush}"/>
                                         </Grid>
@@ -200,7 +201,7 @@
                                                                     <DataTemplate x:DataType="models:Schedule+Lesson">
                                                                         <Border>
                                                                             <Grid ColumnDefinitions="*, *, 4*, *, *, 2*, *" ColumnSpacing="4">
-                                                                                <TextBlock Grid.Column="0" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Day}" TextWrapping="Wrap"/>
+                                                                                <TextBlock Grid.Column="0" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Day, Converter={x:Static loc:WeekdayConverter.Instance}}" TextWrapping="Wrap"/>
                                                                                 <TextBlock Grid.Column="1" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Pair}" TextWrapping="Wrap"/>
                                                                                 <TextBlock Grid.Column="2" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Subject}" TextWrapping="Wrap"/>
                                                                                 <TextBlock Grid.Column="3" Classes="Value" TextAlignment="Center" Text="{CompiledBinding SubGroup}" TextWrapping="Wrap"/>
@@ -235,17 +236,17 @@
                         <Border Grid.Row="1" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="8" ClipToBounds="True" IsVisible="{CompiledBinding Search.IsSearchMode}">
                             <StackPanel Spacing="8">
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
-                                    <TextBlock Text="Результаты поиска" VerticalAlignment="Center"/>
-                                    <Button Grid.Column="1" Content="Очистить" Command="{CompiledBinding Search.ClearCommand}"/>
+                                    <TextBlock Text="{loc:Translate Key=schedule.searchResults}" VerticalAlignment="Center"/>
+                                    <Button Grid.Column="1" Content="{loc:Translate Key=common.clear}" Command="{CompiledBinding Search.ClearCommand}"/>
                                 </Grid>
-                                <TextBlock Text="{CompiledBinding Search.Results.Count, StringFormat='Найдено занятий: {0}'}" IsVisible="{CompiledBinding Search.HasSearchResults}" HorizontalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}"/>
-                                <TextBlock Text="Совпадений не найдено" IsVisible="{CompiledBinding Search.HasNoResults}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{CompiledBinding Search.ResultsCountText}" IsVisible="{CompiledBinding Search.HasSearchResults}" HorizontalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                <TextBlock Text="{loc:Translate Key=schedule.noResults}" IsVisible="{CompiledBinding Search.HasNoResults}" HorizontalAlignment="Center"/>
                                 <ScrollViewer>
                                     <ItemsControl ItemsSource="{CompiledBinding Search.Results}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate x:DataType="appModels:ScheduleSearchResult">
                                                 <StackPanel Spacing="4">
-                                                    <TextBlock Text="{CompiledBinding WeekNumber, StringFormat='Неделя {0}'}" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                                    <TextBlock Text="{CompiledBinding WeekLabel}" Foreground="{DynamicResource SecondaryTextBrush}"/>
                                                     <Grid ColumnDefinitions="*, *, 4*, *, *, 2*, *" ColumnSpacing="4">
                                                         <controls:ScheduleSearchTextBlock Grid.Column="0" Classes="Value" SourceText="{CompiledBinding Lesson.Day}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
                                                         <controls:ScheduleSearchTextBlock Grid.Column="1" Classes="Value" SourceText="{CompiledBinding Lesson.Pair}" Query="{CompiledBinding Query}" TextWrapping="Wrap"/>
@@ -268,7 +269,7 @@
             </Border>
 
             <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4" IsVisible="{CompiledBinding !ShowCustomSchedule}">
-                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="{loc:Translate Key=common.refresh}" Command="{CompiledBinding GetDataCommand}"/>
             </Border>
 
         </Grid>

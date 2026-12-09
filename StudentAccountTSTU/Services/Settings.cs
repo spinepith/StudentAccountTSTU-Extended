@@ -51,6 +51,9 @@ public partial class Settings : ObservableObject {
 
     [ObservableProperty]
     private ThemeMode _theme = ThemeMode.Dark;
+
+    [ObservableProperty]
+    private AppLanguage? _language;
     #endregion
 
     public Settings() {

@@ -10,6 +10,10 @@
 
     <Application.Resources>
         <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="/Localization/Strings.ru.axaml"/>
+                <ResourceInclude Source="/Localization/Strings.en.axaml"/>
+            </ResourceDictionary.MergedDictionaries>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceInclude x:Key="Light" Source="/Styles/Themes/Light.axaml"/>
                 <ResourceInclude x:Key="Dark" Source="/Styles/Themes/Dark.axaml"/>

@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels.SettingsViewModels"
              xmlns:pages="using:StudentAccountTSTU.ViewModels.SettingsViewModels"
              mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="450"
@@ -33,7 +34,7 @@
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center"
                            TextAlignment="Center"
-                           Text="{x:Static pages:SettingsPages.AccentColor}"
+                           Text="{loc:Translate Key=settings.accent}"
                            TextWrapping="Wrap"/>
             </Border>
         </Border>
@@ -50,7 +51,7 @@
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         TextAlignment="Center"
-                                        Text="ПРИМЕРЫ"
+                                        Text="{loc:Translate Key=settings.examples}"
                                         TextWrapping="Wrap"/>
 
                             <Border Classes="ExampleColor">
@@ -82,7 +83,7 @@
                         <StackPanel Grid.Row="1" Spacing="4">
 
                             <Border MinHeight="48" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="26" Padding="4" ClipToBounds="True">
-                                <Label Background="{CompiledBinding Settings.AccentColor}" CornerRadius="30" Content="ТЕКУЩИЙ" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                                <Label Background="{CompiledBinding Settings.AccentColor}" CornerRadius="30" Content="{loc:Translate Key=settings.current}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
                             </Border>
 
                             <TextBox MinHeight="48"
@@ -91,10 +92,10 @@
                                      Background="{DynamicResource CardSurfaceBrush}"
                                      BorderBrush="Transparent"
                                      CornerRadius="26"
-                                     PlaceholderText="ЦВЕТ"
+                                     PlaceholderText="{loc:Translate Key=settings.color}"
                                      Text="{CompiledBinding ColorInput}"/>
                                 
-                            <Button MinHeight="48" Content="ПРИМЕНИТЬ" Command="{CompiledBinding ApplyCommand}"/>
+                            <Button MinHeight="48" Content="{loc:Translate Key=common.apply}" Command="{CompiledBinding ApplyCommand}"/>
                             
                         </StackPanel>
 
@@ -104,7 +105,7 @@
         </Border>
 
         <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
-            <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="НАЗАД" Command="{CompiledBinding BackToAllSettingsCommand}"/>
+            <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="{loc:Translate Key=common.back}" Command="{CompiledBinding BackToAllSettingsCommand}"/>
         </Border>
 
     </Grid>

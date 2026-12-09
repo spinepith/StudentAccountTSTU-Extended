@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:models="using:StudentAccountTSTU.Models"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
@@ -46,7 +47,7 @@
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    TextAlignment="Center"
-                                   Text="ДИСЦИПЛИНЫ"
+                                   Text="{loc:Translate Key=lessons.title}"
                                    TextWrapping="Wrap"
                                    Foreground="{DynamicResource SecondaryTextBrush}"
                                    IsVisible="{CompiledBinding Lessons, Converter={x:Static ObjectConverters.IsNull}}"/>
@@ -59,8 +60,8 @@
                                         IsVisible="{CompiledBinding HasUnseenChanges}">
                                     <StackPanel Spacing="8">
                                         <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
-                                            <TextBlock Grid.Column="0" Classes="Label" Text="ЧТО НОВОГО" FontSize="14" VerticalAlignment="Center"/>
-                                            <Button Grid.Column="1" Content="ПРОЧИТАНО" Padding="12,6" CornerRadius="14" Command="{CompiledBinding MarkChangesAsSeenCommand}"/>
+                                            <TextBlock Grid.Column="0" Classes="Label" Text="{loc:Translate Key=lessons.whatsNew}" FontSize="14" VerticalAlignment="Center"/>
+                                            <Button Grid.Column="1" Content="{loc:Translate Key=lessons.markRead}" Padding="12,6" CornerRadius="14" Command="{CompiledBinding MarkChangesAsSeenCommand}"/>
                                         </Grid>
                                         <ItemsControl ItemsSource="{CompiledBinding UnseenChanges}">
                                             <ItemsControl.ItemTemplate>
@@ -81,7 +82,7 @@
                                                     MinHeight="64"
                                                     HorizontalAlignment="Stretch"
                                                     VerticalAlignment="Stretch"
-                                                    Content="{CompiledBinding Name}"
+                                                    Content="{CompiledBinding DisplayName}"
                                                     CornerRadius="24"
                                                     CommandParameter="{CompiledBinding Name}"
                                                     Command="{CompiledBinding $parent[UserControl].((vm:LessonsViewModel)DataContext).SelectLessonCommand}"/>
@@ -125,7 +126,7 @@
             </Border>
 
             <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
-                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="{loc:Translate Key=common.refresh}" Command="{CompiledBinding GetDataCommand}"/>
             </Border>
 
         </Grid>

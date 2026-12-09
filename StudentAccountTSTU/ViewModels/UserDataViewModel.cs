@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 
@@ -11,6 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Localization;
 
 using WebAccount.Interfaces;
 using WebAccount.Models;
@@ -27,14 +28,17 @@ internal partial class UserDataViewModel : ViewModelBase {
     [ObservableProperty]
     private UserData? _userData;
 
-    [ObservableProperty]
-    private string _greeting = "Здравствуйте!";
+    private string? _personalGreeting;
+
+    public string Greeting => _personalGreeting ?? LocalizationService.Current?["home.greeting"] ?? "Hello!";
 
     partial void OnUserDataChanged(UserData? value) {
         if (value?.FioGroup is string fio) {
             var parts = fio.Split('/', System.StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length > 1)
-                Greeting = parts[0].Trim();
+            if (parts.Length > 1) {
+                _personalGreeting = parts[0].Trim();
+                OnPropertyChanged(nameof(Greeting));
+            }
         }
     }
 
@@ -52,6 +56,12 @@ internal partial class UserDataViewModel : ViewModelBase {
         _activeLoadingTasks = activeLoadingTasks;
         _httpService = httpService;
         _webAccount = webAccount;
+
+        if (LocalizationService.Current is { } localization)
+            localization.PropertyChanged += (_, e) => {
+                if (e.PropertyName == "Item[]" && _personalGreeting is null)
+                    OnPropertyChanged(nameof(Greeting));
+            };
 
         SubscribeAppModeChanges(GetDataCommand);
         _ = InitializeDataAsync();
@@ -126,7 +136,7 @@ internal partial class UserDataViewModel : ViewModelBase {
         UserData = await offlineClient.GetUserDataAsync();
         var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.UserData);
         if (savedAt.HasValue)
-            LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(savedAt.Value.ToLocalTime()) ?? $"UPDATED {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
     }
 
     private async Task LoadFromCacheAsync() {
@@ -144,7 +154,7 @@ internal partial class UserDataViewModel : ViewModelBase {
     private async Task UpdateLastModifiedDate(string filePath) {
         var lastModified = await FileStorage.GetLastModifiedAsync(filePath);
         if (lastModified.HasValue)
-            LastUpdated = $"ОБНОВЛЕНО {lastModified.Value:dd.MM.yyyy HH:mm}";
+            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(lastModified.Value) ?? $"UPDATED {lastModified.Value:dd.MM.yyyy HH:mm}";
         else
             LastUpdated = null;
     }

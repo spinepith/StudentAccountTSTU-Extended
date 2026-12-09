@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Desktop.UserDataView"
@@ -30,7 +31,7 @@
                             <TextBlock HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
                                        TextAlignment="Center"
-                                       Text="ФОТО"
+                                       Text="{loc:Translate Key=user.photo}"
                                        TextWrapping="Wrap"
                                        Foreground="{DynamicResource SecondaryTextBrush}"
                                        IsVisible="{CompiledBinding UserImage, Converter={x:Static ObjectConverters.IsNull}}"/>
@@ -50,7 +51,7 @@
                             <TextBlock HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
                                        TextAlignment="Center"
-                                       Text="ОСНОВНАЯ ИНФОРМАЦИЯ"
+                                       Text="{loc:Translate Key=user.generalInfo}"
                                        TextWrapping="Wrap"
                                        Foreground="{DynamicResource SecondaryTextBrush}"
                                        IsVisible="{CompiledBinding UserData, Converter={x:Static ObjectConverters.IsNull}}"/>
@@ -99,7 +100,7 @@
                         </Grid>
                     </Border>        
                 
-                    <Button Grid.Row="2" VerticalAlignment="Stretch" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+                    <Button Grid.Row="2" VerticalAlignment="Stretch" Content="{loc:Translate Key=common.refresh}" Command="{CompiledBinding GetDataCommand}"/>
 
                 </Grid>
                 
@@ -111,7 +112,7 @@
                             <TextBlock HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
                                        TextAlignment="Center" 
-                                       Text="ФИНАНСИРОВАНИЕ"
+                                       Text="{loc:Translate Key=user.funding}"
                                        TextWrapping="Wrap"
                                        Foreground="{DynamicResource SecondaryTextBrush}"
                                        IsVisible="{CompiledBinding UserData?.Funding, Converter={x:Static ObjectConverters.IsNull}}"/>
@@ -145,7 +146,7 @@
                             <TextBlock HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
                                        TextAlignment="Center" 
-                                       Text="ПРИКАЗЫ"
+                                       Text="{loc:Translate Key=user.orders}"
                                        TextWrapping="Wrap"
                                        Foreground="{DynamicResource SecondaryTextBrush}"
                                        IsVisible="{CompiledBinding UserData?.Orders, Converter={x:Static ObjectConverters.IsNull}}"/>

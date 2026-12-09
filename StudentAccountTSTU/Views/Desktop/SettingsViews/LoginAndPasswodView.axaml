@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels.SettingsViewModels"
              xmlns:pages="using:StudentAccountTSTU.ViewModels.SettingsViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
@@ -16,7 +17,7 @@
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         TextAlignment="Center"
-                        Text="{x:Static pages:SettingsPages.LoginAndPassword}"
+                        Text="{loc:Translate Key=settings.credentials}"
                         TextWrapping="Wrap"
                         Margin="8"/>
             </Border>
@@ -31,7 +32,7 @@
                 </ScrollViewer>
             </Border>
 
-            <Button Grid.Row="2" MinHeight="48" Content="НАЗАД" Command="{CompiledBinding BackToAllSettingsCommand}"/>
+            <Button Grid.Row="2" MinHeight="48" Content="{loc:Translate Key=common.back}" Command="{CompiledBinding BackToAllSettingsCommand}"/>
 
         </Grid>
     </Border>

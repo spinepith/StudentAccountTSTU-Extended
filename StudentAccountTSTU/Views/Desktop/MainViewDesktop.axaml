@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:local="using:StudentAccountTSTU"
              x:Class="StudentAccountTSTU.Views.Desktop.MainViewDesktop"
              x:DataType="vm:MainViewModel">
@@ -22,14 +23,14 @@
                     <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="20" Padding="16, 4, 4, 4" IsVisible="{CompiledBinding IsOfflineMode}">
                         <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
                             <TextBlock Grid.Column="0" Text="{CompiledBinding OfflineBannerText}" Classes="Label" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                            <Button Grid.Column="1" Content="ВОЙТИ В ОНЛАЙН" Padding="12, 6" CornerRadius="14" Command="{CompiledBinding GoOnlineCommand}"/>
+                            <Button Grid.Column="1" Content="{loc:Translate Key=common.online}" Padding="12, 6" CornerRadius="14" Command="{CompiledBinding GoOnlineCommand}"/>
                         </Grid>
                     </Border>
                     <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="20" Padding="16, 8" IsVisible="{CompiledBinding Update.HasUpdate}">
                         <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
                             <TextBlock Grid.Column="0" Text="{CompiledBinding Update.UpdateBannerText}" Classes="Label" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                             <Button Grid.Column="1" Content="{CompiledBinding Update.UpdateActionText}" Padding="12, 6" CornerRadius="14" Command="{CompiledBinding Update.OpenUpdateCommand}"/>
-                            <Button Grid.Column="2" Content="ПРОПУСТИТЬ" Padding="12, 6" CornerRadius="14" Command="{CompiledBinding Update.SkipUpdateCommand}"/>
+                            <Button Grid.Column="2" Content="{loc:Translate Key=update.skip}" Padding="12, 6" CornerRadius="14" Command="{CompiledBinding Update.SkipUpdateCommand}"/>
                         </Grid>
                     </Border>
                 </StackPanel>

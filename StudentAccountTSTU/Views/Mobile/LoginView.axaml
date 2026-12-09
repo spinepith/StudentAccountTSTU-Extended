@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Mobile.LoginView"
@@ -28,10 +29,10 @@
                 <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" TextWrapping="Wrap" Text="{CompiledBinding AuthMessage}" Foreground="White" Margin="0, 0, 0, 20"/>
             </ScrollViewer>
             
-            <TextBox Grid.Row="1" Classes="DataTextBox" Text="{CompiledBinding Username}" IsEnabled="{CompiledBinding !IsLoading}" PlaceholderText="ЛОГИН"/>
-            <TextBox Grid.Row="2" Classes="DataTextBox" Text="{CompiledBinding Password}" IsEnabled="{CompiledBinding !IsLoading}" PlaceholderText="ПАРОЛЬ" PasswordChar="*"/>
-            <Button Grid.Row="3" MinHeight="48" Content="ВОЙТИ" Command="{CompiledBinding LoginCommand}"/>
-            <Button Grid.Row="4" MinHeight="48" Content="ОФЛАЙН" Margin="0, 12, 0, 0" Command="{CompiledBinding EnterOfflineCommand}"/>
+            <TextBox Grid.Row="1" Classes="DataTextBox" Text="{CompiledBinding Username}" IsEnabled="{CompiledBinding !IsLoading}" PlaceholderText="{loc:Translate Key=login.username}"/>
+            <TextBox Grid.Row="2" Classes="DataTextBox" Text="{CompiledBinding Password}" IsEnabled="{CompiledBinding !IsLoading}" PlaceholderText="{loc:Translate Key=login.password}" PasswordChar="*"/>
+            <Button Grid.Row="3" MinHeight="48" Content="{loc:Translate Key=common.login}" Command="{CompiledBinding LoginCommand}"/>
+            <Button Grid.Row="4" MinHeight="48" Content="{loc:Translate Key=common.offline}" Margin="0, 12, 0, 0" Command="{CompiledBinding EnterOfflineCommand}"/>
         
         </Grid>
 

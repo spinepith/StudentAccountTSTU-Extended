@@ -11,6 +11,7 @@ using StudentAccountTSTU.Services.Notes;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Ratings;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Localization;
 using StudentAccountTSTU.ViewModels;
 
 
@@ -52,17 +53,26 @@ internal partial class SettingsViewModel : ViewModelBase {
                 OnPropertyChanged(nameof(IsLightTheme));
                 OnPropertyChanged(nameof(IsDarkTheme));
             }
+            if (e.PropertyName == nameof(Settings.Language)) {
+                OnPropertyChanged(nameof(IsRussianLanguage));
+                OnPropertyChanged(nameof(IsEnglishLanguage));
+            }
         };
     }
 
     public bool IsSystemTheme => Settings.Theme == ThemeMode.System;
     public bool IsLightTheme  => Settings.Theme == ThemeMode.Light;
     public bool IsDarkTheme   => Settings.Theme == ThemeMode.Dark;
+    public bool IsRussianLanguage => (Settings.Language ?? AppLanguage.Russian) == AppLanguage.Russian;
+    public bool IsEnglishLanguage => Settings.Language == AppLanguage.English;
 
     public UpdateViewModel Update => _updateViewModel;
 
     [RelayCommand]
     private void SetTheme(ThemeMode mode) => Settings.Theme = mode;
+
+    [RelayCommand]
+    private void SetLanguage(AppLanguage language) => Settings.Language = language;
 
     [RelayCommand]
     private void SelectSettings(string settingsPage) {

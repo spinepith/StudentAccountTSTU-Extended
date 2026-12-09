@@ -93,7 +93,7 @@ internal partial class LoginViewModel : ViewModelBase {
         }
 
         if (result.succes is true) {
-            AuthMessage = "УСПЕШНО";
+            AuthMessage = StudentAccountTSTU.Services.Localization.LocalizationService.Current?["login.success"] ?? "SUCCESS";
 
             if (_settings.DeviceId is null)
                 _settings.DeviceId = Guid.NewGuid().ToString();

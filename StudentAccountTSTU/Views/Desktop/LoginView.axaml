@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Desktop.LoginView"
@@ -15,10 +16,10 @@
             <ScrollViewer Grid.Row="0">
                 <TextBlock MaxWidth="400" HorizontalAlignment="Center" VerticalAlignment="Top" TextWrapping="Wrap" Text="{CompiledBinding AuthMessage}" Foreground="White" Margin="0, 0, 0, 20"/>
             </ScrollViewer>
-            <TextBox Grid.Row="1" Text="{CompiledBinding Username}" IsEnabled="{CompiledBinding !IsLoading}" HorizontalContentAlignment="Center" Background="{DynamicResource CardSurfaceBrush}" BorderBrush="Transparent" CornerRadius="26" PlaceholderText="ЛОГИН"/>
-            <TextBox Grid.Row="2" Text="{CompiledBinding Password}" IsEnabled="{CompiledBinding !IsLoading}" HorizontalContentAlignment="Center" Background="{DynamicResource CardSurfaceBrush}" BorderBrush="Transparent" CornerRadius="26" PlaceholderText="ПАРОЛЬ" PasswordChar="*"/>
-            <Button Grid.Row="3" Content="ВОЙТИ" Command="{CompiledBinding LoginCommand}"/>
-            <Button Grid.Row="4" Content="ОФЛАЙН" Margin="0, 12, 0, 0" Command="{CompiledBinding EnterOfflineCommand}"/>
+            <TextBox Grid.Row="1" Text="{CompiledBinding Username}" IsEnabled="{CompiledBinding !IsLoading}" HorizontalContentAlignment="Center" Background="{DynamicResource CardSurfaceBrush}" BorderBrush="Transparent" CornerRadius="26" PlaceholderText="{loc:Translate Key=login.username}"/>
+            <TextBox Grid.Row="2" Text="{CompiledBinding Password}" IsEnabled="{CompiledBinding !IsLoading}" HorizontalContentAlignment="Center" Background="{DynamicResource CardSurfaceBrush}" BorderBrush="Transparent" CornerRadius="26" PlaceholderText="{loc:Translate Key=login.password}" PasswordChar="*"/>
+            <Button Grid.Row="3" Content="{loc:Translate Key=common.login}" Command="{CompiledBinding LoginCommand}"/>
+            <Button Grid.Row="4" Content="{loc:Translate Key=common.offline}" Margin="0, 12, 0, 0" Command="{CompiledBinding EnterOfflineCommand}"/>
         </Grid>
 
     </Grid>  

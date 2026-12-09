@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Desktop.GroupsView"
@@ -32,7 +33,7 @@
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center"
                            TextAlignment="Center"
-                           Text="ГРУППЫ"
+                           Text="{loc:Translate Key=groups.title}"
                            TextWrapping="Wrap"
                            Foreground="{DynamicResource SecondaryTextBrush}"
                            IsVisible="{CompiledBinding Groups, Converter={x:Static ObjectConverters.IsNull}}"/>
@@ -61,7 +62,7 @@
                     </ItemsControl>
                  </ScrollViewer>
 
-                 <Button Grid.Row="2" VerticalAlignment="Stretch" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+                 <Button Grid.Row="2" VerticalAlignment="Stretch" Content="{loc:Translate Key=common.refresh}" Command="{CompiledBinding GetDataCommand}"/>
 
             </Grid>
         </Border>

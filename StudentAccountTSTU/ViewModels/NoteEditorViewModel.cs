@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 
 using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services.Notes;
+using StudentAccountTSTU.Services.Localization;
 
 namespace StudentAccountTSTU.ViewModels;
 
@@ -17,6 +18,7 @@ internal partial class NoteEditorViewModel : ViewModelBase {
     private readonly TimeSpan _autosaveDelay;
     private CancellationTokenSource? _autosaveCts;
     private bool _suppressAutosave;
+    private string? _statusKey;
 
     public string SubjectKey { get; }
 
@@ -37,8 +39,8 @@ internal partial class NoteEditorViewModel : ViewModelBase {
     public bool HasNote => !string.IsNullOrWhiteSpace(Text);
 
     public string UpdatedAtText => UpdatedAt.HasValue
-        ? $"Обновлено {UpdatedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}"
-        : "Новая заметка";
+        ? LocalizationService.Current?.Format("notes.updated", LocalizationService.Current.FormatDateTime(UpdatedAt.Value.ToLocalTime())) ?? "Updated"
+        : LocalizationService.Current?["notes.new"] ?? "New note";
 
     public NoteEditorViewModel(
         string subjectKey,
@@ -52,6 +54,12 @@ internal partial class NoteEditorViewModel : ViewModelBase {
         _onNotesChanged = onNotesChanged;
         _onClosed = onClosed;
         _autosaveDelay = autosaveDelay ?? TimeSpan.FromMilliseconds(400);
+        if (LocalizationService.Current is { } localization)
+            localization.PropertyChanged += (_, args) => {
+                if (args.PropertyName != nameof(LocalizationService.Language)) return;
+                OnPropertyChanged(nameof(UpdatedAtText));
+                if (_statusKey is not null) StatusText = localization[_statusKey];
+            };
 
         if (existingNote is not null) {
             _text = existingNote.Text;
@@ -68,7 +76,7 @@ internal partial class NoteEditorViewModel : ViewModelBase {
         _autosaveCts = new CancellationTokenSource();
         var ct = _autosaveCts.Token;
 
-        StatusText = "Сохранение...";
+        SetLocalizedStatus("notes.saving");
         _ = AutosaveAfterDelayAsync(ct);
     }
 
@@ -94,7 +102,7 @@ internal partial class NoteEditorViewModel : ViewModelBase {
             UpdatedAt = now;
         }
 
-        StatusText = "Сохранено";
+        SetLocalizedStatus("notes.saved");
         if (_onNotesChanged is not null)
             await _onNotesChanged();
     }
@@ -137,5 +145,10 @@ internal partial class NoteEditorViewModel : ViewModelBase {
 
         await SaveAsync();
         _onClosed?.Invoke();
+    }
+
+    private void SetLocalizedStatus(string key) {
+        _statusKey = key;
+        StatusText = LocalizationService.Current?[key] ?? key;
     }
 }

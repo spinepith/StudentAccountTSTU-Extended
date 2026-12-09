@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
@@ -28,7 +29,7 @@
 
                                 <TextBlock HorizontalAlignment="Center"
                                            VerticalAlignment="Center"
-                                           Text="ЛИЧНЫЕ ДАННЫЕ&#xA;загрузка"
+                                           Text="{loc:Translate Key=home.personalDataLoading}"
                                            TextAlignment="Center"
                                            TextWrapping="Wrap"
                                            IsVisible="{CompiledBinding UserDataViewModel.UserData, Converter={x:Static ObjectConverters.IsNull}}"/>
@@ -82,7 +83,7 @@
                             <Panel>
                                 <TextBlock HorizontalAlignment="Center"
                                            VerticalAlignment="Center"
-                                           Text="РЕЙТИНГ&#xA;загрузка"
+                                           Text="{loc:Translate Key=home.ratingLoading}"
                                            TextAlignment="Center"
                                            TextWrapping="Wrap"
                                            IsVisible="{CompiledBinding GroupsViewModel.Groups, Converter={x:Static ObjectConverters.IsNull}}"/>
@@ -142,14 +143,14 @@
                                 <Panel IsVisible="{CompiledBinding !ShowHomeCustomImage}">
                                     <TextBlock HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
-                                               Text="РАСПИСАНИЕ&#xA;загрузка"
+                                               Text="{loc:Translate Key=home.scheduleLoading}"
                                                TextAlignment="Center"
                                                TextWrapping="Wrap"
                                                IsVisible="{CompiledBinding ScheduleViewModel.Schedule, Converter={x:Static ObjectConverters.IsNull}}"/>
 
                                     <Grid RowDefinitions="Auto, *" IsVisible="{CompiledBinding ScheduleViewModel.Schedule, Converter={x:Static ObjectConverters.IsNotNull}}">
                                         
-                                        <TextBlock Grid.Row="0" Classes="Label" Text="{CompiledBinding ScheduleViewModel.CurrentWeek}" TextAlignment="Center" TextWrapping="Wrap"/>
+                                        <TextBlock Grid.Row="0" Classes="Label" Text="{CompiledBinding ScheduleViewModel.CurrentWeek, Converter={x:Static loc:WeekdayConverter.Instance}}" TextAlignment="Center" TextWrapping="Wrap"/>
 
                                         <ScrollViewer Grid.Row="1">
                                             <StackPanel Spacing="4" VerticalAlignment="Center">
@@ -175,7 +176,7 @@
                                                                         <DataTemplate>
                                                                             <Border>
                                                                                 <Grid ColumnDefinitions="*, *, 4*, *, *, 2*, *" ColumnSpacing="4">
-                                                                                    <TextBlock Grid.Column="0" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Day}" TextWrapping="Wrap"/>
+                                                                                    <TextBlock Grid.Column="0" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Day, Converter={x:Static loc:WeekdayConverter.Instance}}" TextWrapping="Wrap"/>
                                                                                     <TextBlock Grid.Column="1" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Pair}" TextWrapping="Wrap"/>
                                                                                     <TextBlock Grid.Column="2" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Subject}" TextWrapping="Wrap"/>
                                                                                     <TextBlock Grid.Column="3" Classes="Value" TextAlignment="Center" Text="{CompiledBinding SubGroup}" TextWrapping="Wrap"/>
@@ -206,7 +207,7 @@
 
                                 <ScrollViewer IsVisible="{CompiledBinding ShowHomeCustomImage}">
                                     <StackPanel Spacing="4">
-                                        <TextBlock Classes="Label" Text="{CompiledBinding CurrentWeek}" TextAlignment="Center" TextWrapping="Wrap" IsVisible="{CompiledBinding ShowHomeCustomImageWeek}"/>
+                                        <TextBlock Classes="Label" Text="{CompiledBinding CurrentWeek, Converter={x:Static loc:WeekdayConverter.Instance}}" TextAlignment="Center" TextWrapping="Wrap" IsVisible="{CompiledBinding ShowHomeCustomImageWeek}"/>
                                         <Image Source="{CompiledBinding HomeCustomImage}" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </ScrollViewer>
@@ -239,7 +240,7 @@
                         <Panel VerticalAlignment="Stretch">
                             <TextBlock HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
-                                       Text="БАЛЛЫ&#xA;загрузка"
+                                       Text="{loc:Translate Key=home.marksLoading}"
                                        TextAlignment="Center"
                                        TextWrapping="Wrap"
                                        IsVisible="{CompiledBinding MarksViewModel.Marks, Converter={x:Static ObjectConverters.IsNull}}"/>

@@ -18,6 +18,7 @@ using StudentAccountTSTU.Services.Notifications;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Ratings;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Localization;
 using StudentAccountTSTU.Services.Updates;
 using StudentAccountTSTU.Stores;
 using StudentAccountTSTU.ViewModels;
@@ -38,6 +39,8 @@ namespace StudentAccountTSTU {
 
             services.AddSingleton<WebAccount.Interfaces.IHttpService, HttpService>();
             services.AddSingleton<Settings>(provider => Settings.Load());
+            services.AddSingleton<LocalizationService>(
+                provider => new LocalizationService(provider.GetRequiredService<Settings>()));
             services.AddSingleton<ThemeService>();
             services.AddSingleton<IKeyValueStorage>(
                 _ => OperatingSystem.IsBrowser()
@@ -51,9 +54,14 @@ namespace StudentAccountTSTU {
             services.AddSingleton<INotesStore, KeyValueNotesStore>();
             services.AddSingleton<ISnapshotStore, KeyValueSnapshotStore>();
             services.AddSingleton<IReleaseClient>(_ => new GitHubReleaseClient(new HttpClient { Timeout = TimeSpan.FromSeconds(15) }));
-            services.AddSingleton<UpdateChecker>();
-            services.AddSingleton<UpdateStateStore>();
-            services.AddSingleton<UpdateViewModel>();
+            services.AddSingleton<UpdateChecker>(
+                provider => new UpdateChecker(provider.GetRequiredService<IReleaseClient>()));
+            services.AddSingleton<UpdateStateStore>(
+                provider => new UpdateStateStore(provider.GetRequiredService<IKeyValueStorage>()));
+            services.AddSingleton<UpdateViewModel>(
+                provider => new UpdateViewModel(
+                    provider.GetRequiredService<UpdateChecker>(),
+                    provider.GetRequiredService<UpdateStateStore>()));
             services.AddSingleton<MarksDiffService>();
             services.AddSingleton<MarksChangeTracker>();
             services.AddSingleton<INotificationService>(
@@ -89,6 +97,7 @@ namespace StudentAccountTSTU {
             Services = services.BuildServiceProvider();
 
             var settings = Services.GetRequiredService<Settings>();
+            Services.GetRequiredService<LocalizationService>().Initialize();
             var themeService = Services.GetRequiredService<ThemeService>();
             themeService.Initialize(settings);
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Threading.Tasks;
 using System.Collections.Generic;
@@ -14,12 +14,14 @@ using StudentAccountTSTU.Services.Notes;
 using StudentAccountTSTU.Services.Notifications;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Localization;
 
 
 namespace StudentAccountTSTU.ViewModels;
 
 internal partial class LessonListItem : ObservableObject {
     public string Name { get; }
+    public string DisplayName => Name is "Все" ? LocalizationService.Current?["lessons.all"] ?? Name : Name;
     public bool CanHaveNote => Name is not "Все";
 
     [ObservableProperty]
@@ -32,6 +34,11 @@ internal partial class LessonListItem : ObservableObject {
         Name = name;
         _hasNote = hasNote;
         _notePreview = notePreview;
+        if (LocalizationService.Current is { } localization)
+            localization.PropertyChanged += (_, e) => {
+                if (e.PropertyName == "Item[]")
+                    OnPropertyChanged(nameof(DisplayName));
+            };
     }
 }
 
@@ -185,7 +192,7 @@ internal partial class LessonsViewModel : ViewModelBase {
                     Lessons = offlineLessons;
                     var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.Lessons);
                     if (savedAt.HasValue)
-                        LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+                        LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(savedAt.Value.ToLocalTime()) ?? $"UPDATED {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
                 }
             }
             return;
@@ -213,7 +220,7 @@ internal partial class LessonsViewModel : ViewModelBase {
     private async Task UpdateLastModifiedDate(string filePath) {
         var lastModified = await FileStorage.GetLastModifiedAsync(filePath);
         if (lastModified.HasValue)
-            LastUpdated = $"ОБНОВЛЕНО {lastModified.Value:dd.MM.yyyy HH:mm}";
+            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(lastModified.Value) ?? $"UPDATED {lastModified.Value:dd.MM.yyyy HH:mm}";
         else
             LastUpdated = null;
     }
