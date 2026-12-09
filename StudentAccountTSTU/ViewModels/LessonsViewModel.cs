@@ -14,12 +14,14 @@ using StudentAccountTSTU.Services.Notes;
 using StudentAccountTSTU.Services.Notifications;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Localization;
 
 
 namespace StudentAccountTSTU.ViewModels;
 
 internal partial class LessonListItem : ObservableObject {
     public string Name { get; }
+    public string DisplayName => Name is "Все" ? LocalizationService.Current?["lessons.all"] ?? Name : Name;
     public bool CanHaveNote => Name is not "Все";
 
     [ObservableProperty]
@@ -32,6 +34,11 @@ internal partial class LessonListItem : ObservableObject {
         Name = name;
         _hasNote = hasNote;
         _notePreview = notePreview;
+        if (LocalizationService.Current is { } localization)
+            localization.PropertyChanged += (_, e) => {
+                if (e.PropertyName == "Item[]")
+                    OnPropertyChanged(nameof(DisplayName));
+            };
     }
 }
 
