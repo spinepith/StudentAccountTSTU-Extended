@@ -18,12 +18,17 @@
         <Grid ColumnDefinitions="64, *" ColumnSpacing="20" Margin="20" IsVisible="{CompiledBinding IsAuthenticated}">
             <local:NavigationBar Grid.Column="0" Orientation="Vertical" SelectedIndex="{CompiledBinding CurrentPageIndex, Mode=OneWay}" TabClickedCommand="{CompiledBinding TabClickedCommand}" MarksBadgeCount="{CompiledBinding UnseenMarksCount, Mode=OneWay}" IsEnabled="{CompiledBinding IsAuthenticated}"/>
             <Grid Grid.Column="1" RowDefinitions="Auto, *">
-                <Border Grid.Row="0" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="20" Padding="16, 4, 4, 4" Margin="0, 0, 0, 8" IsVisible="{CompiledBinding IsOfflineMode}">
-                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
-                        <TextBlock Grid.Column="0" Text="{CompiledBinding OfflineBannerText}" Classes="Label" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                        <Button Grid.Column="1" Content="ВОЙТИ В ОНЛАЙН" Padding="12, 6" CornerRadius="14" Command="{CompiledBinding GoOnlineCommand}"/>
-                    </Grid>
-                </Border>
+                <StackPanel Grid.Row="0" Spacing="8">
+                    <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="20" Padding="16, 4, 4, 4" IsVisible="{CompiledBinding IsOfflineMode}">
+                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
+                            <TextBlock Grid.Column="0" Text="{CompiledBinding OfflineBannerText}" Classes="Label" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                            <Button Grid.Column="1" Content="ВОЙТИ В ОНЛАЙН" Padding="12, 6" CornerRadius="14" Command="{CompiledBinding GoOnlineCommand}"/>
+                        </Grid>
+                    </Border>
+                    <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="20" Padding="16, 8" IsVisible="{CompiledBinding Update.HasUpdate}">
+                        <TextBlock Text="{CompiledBinding Update.UpdateBannerText}" Classes="Label" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    </Border>
+                </StackPanel>
                 <ContentControl Grid.Row="1" x:Name="MainContentArea" Content="{CompiledBinding CurrentPage}" Padding="4"/>
             </Grid>
         </Grid>
