@@ -34,6 +34,38 @@ internal sealed class LocalizationService {
     internal string Format(string key, params object?[] arguments) =>
         string.Format(GetCulture(Language), this[key], arguments);
 
+    internal string FormatUpdated(DateTime value) =>
+        Format("common.updated", FormatDateTime(value));
+
+    internal string FormatUpdated(DateTimeOffset value) =>
+        FormatUpdated(value.DateTime);
+
+    internal string FormatDateTime(DateTime value) =>
+        FormatDateTime(value, Language);
+
+    internal string FormatDateTime(DateTimeOffset value) =>
+        FormatDateTime(value.DateTime);
+
+    internal string TranslateWeekday(string value) {
+        var key = value.Trim().ToLowerInvariant() switch {
+            "нечетная" or "нечётная" => "schedule.oddWeek",
+            "четная" or "чётная" => "schedule.evenWeek",
+            "пн" or "понедельник" or "mon" or "monday" => "weekday.monday",
+            "вт" or "вторник" or "tue" or "tuesday" => "weekday.tuesday",
+            "ср" or "среда" or "wed" or "wednesday" => "weekday.wednesday",
+            "чт" or "четверг" or "thu" or "thursday" => "weekday.thursday",
+            "пт" or "пятница" or "fri" or "friday" => "weekday.friday",
+            "сб" or "суббота" or "sat" or "saturday" => "weekday.saturday",
+            "вс" or "воскресенье" or "sun" or "sunday" => "weekday.sunday",
+            _ => null
+        };
+
+        return key is null ? value : this[key];
+    }
+
+    internal static string FormatDateTime(DateTime value, AppLanguage language) =>
+        value.ToString(language == AppLanguage.Russian ? "dd.MM.yyyy HH:mm" : "MMM d, yyyy h:mm tt", GetCulture(language));
+
     internal static string ResolveString(
         AppLanguage language,
         string key,

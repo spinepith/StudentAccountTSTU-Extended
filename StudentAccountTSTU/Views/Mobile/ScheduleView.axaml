@@ -135,7 +135,7 @@
                                                                     <DataTemplate x:DataType="models:Schedule+Lesson">
                                                                         <Border>
                                                                             <Grid ColumnDefinitions="*, *, 4*, *, *, 2*, *" ColumnSpacing="4">
-                                                                                <TextBlock Grid.Column="0" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Day}" TextWrapping="Wrap"/>
+                                                                                <TextBlock Grid.Column="0" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Day, Converter={x:Static loc:WeekdayConverter.Instance}}" TextWrapping="Wrap"/>
                                                                                 <TextBlock Grid.Column="1" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Pair}" TextWrapping="Wrap"/>
                                                                                 <TextBlock Grid.Column="2" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Subject}" TextWrapping="Wrap"/>
                                                                                 <TextBlock Grid.Column="3" Classes="Value" TextAlignment="Center" Text="{CompiledBinding SubGroup}" TextWrapping="Wrap"/>
@@ -201,7 +201,7 @@
                                                                     <DataTemplate x:DataType="models:Schedule+Lesson">
                                                                         <Border>
                                                                             <Grid ColumnDefinitions="*, *, 4*, *, *, 2*, *" ColumnSpacing="4">
-                                                                                <TextBlock Grid.Column="0" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Day}" TextWrapping="Wrap"/>
+                                                                                <TextBlock Grid.Column="0" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Day, Converter={x:Static loc:WeekdayConverter.Instance}}" TextWrapping="Wrap"/>
                                                                                 <TextBlock Grid.Column="1" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Pair}" TextWrapping="Wrap"/>
                                                                                 <TextBlock Grid.Column="2" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Subject}" TextWrapping="Wrap"/>
                                                                                 <TextBlock Grid.Column="3" Classes="Value" TextAlignment="Center" Text="{CompiledBinding SubGroup}" TextWrapping="Wrap"/>
