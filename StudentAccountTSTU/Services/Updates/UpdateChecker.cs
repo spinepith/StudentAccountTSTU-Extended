@@ -19,6 +19,7 @@ internal sealed class UpdateChecker {
             .OrderByDescending(item => item.Version)
             .FirstOrDefault();
         if (latest.Version is null || latest.Version.CompareTo(currentVersion) <= 0) return null;
-        return new UpdateAvailability(currentVersion, latest.Version, latest.Release);
+        return new UpdateAvailability(currentVersion, latest.Version, latest.Release,
+            ReleaseAssetSelector.Select(latest.Release, ReleasePlatformDetector.Current));
     }
 }
