@@ -12,6 +12,7 @@ using CommunityToolkit.Mvvm.Input;
 
 using StudentAccountTSTU.Services;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Localization;
 
 namespace StudentAccountTSTU.ViewModels.SettingsViewModels;
 
@@ -163,7 +164,7 @@ internal partial class CustomScheduleViewModel : ViewModelBase {
                 Title = title,
                 AllowMultiple = false,
                 FileTypeFilter = new[] {
-                    new FilePickerFileType("Изображения") {
+                    new FilePickerFileType(LocalizationService.Current?["settings.chooseImage"] ?? "Images") {
                         Patterns = new[] { "*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif" },
                         MimeTypes = new[] { "image/*" }
                     }
@@ -185,7 +186,7 @@ internal partial class CustomScheduleViewModel : ViewModelBase {
 
     [RelayCommand(AllowConcurrentExecutions = true)]
     private async Task SelectFirstTypeImage() {
-        TempFirstTypeImageBytes = await SelectImage("Выберите расписание");
+        TempFirstTypeImageBytes = await SelectImage(LocalizationService.Current?["settings.chooseSchedule"] ?? "Choose a schedule");
         if (TempFirstTypeImageBytes is not null) {
             FirstTypeImage = LoadBitmap(TempFirstTypeImageBytes);
             CanApply = true;
@@ -194,7 +195,7 @@ internal partial class CustomScheduleViewModel : ViewModelBase {
 
     [RelayCommand(AllowConcurrentExecutions = true)]
     private async Task SelectSecondTypeFirstImage() {
-        TempSecondTypeFirstImageBytes = await SelectImage("Выберите расписание числителя");
+        TempSecondTypeFirstImageBytes = await SelectImage(LocalizationService.Current?["schedule.numerator"] ?? "Select the first-week schedule");
         if (TempSecondTypeFirstImageBytes is not null) {
             SecondTypeFirstImage = LoadBitmap(TempSecondTypeFirstImageBytes);
             ShowSecondTypeDefault = false;
@@ -204,7 +205,7 @@ internal partial class CustomScheduleViewModel : ViewModelBase {
 
     [RelayCommand(AllowConcurrentExecutions = true)]
     private async Task SelectSecondTypeSecondImage() {
-        TempSecondTypeSecondImageBytes = await SelectImage("Выберите расписание знаменателя");
+        TempSecondTypeSecondImageBytes = await SelectImage(LocalizationService.Current?["schedule.denominator"] ?? "Select the second-week schedule");
         if (TempSecondTypeSecondImageBytes is not null) {
             SecondTypeSecondImage = LoadBitmap(TempSecondTypeSecondImageBytes);
             ShowSecondTypeDefault = false;

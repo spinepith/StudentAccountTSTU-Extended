@@ -11,6 +11,7 @@ using StudentAccountTSTU.Crypto;
 using StudentAccountTSTU.Services;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Localization;
 
 
 namespace StudentAccountTSTU.ViewModels;
@@ -20,6 +21,7 @@ internal partial class LoginViewModel : ViewModelBase {
     private readonly Settings _settings;
     private readonly WebAccount.WebAccount _webAccount;
     private bool _enteredOffline;
+    private bool _authSucceeded;
 
     [ObservableProperty]
     private string _username = string.Empty;
@@ -42,6 +44,12 @@ internal partial class LoginViewModel : ViewModelBase {
         _mainViewModel = mainViewModel;
         _settings = settings;
         _webAccount = webAccount;
+
+        if (LocalizationService.Current is { } localization)
+            localization.PropertyChanged += (_, args) => {
+                if (args.PropertyName == nameof(LocalizationService.Language) && _authSucceeded)
+                    AuthMessage = localization["login.success"];
+            };
 
         if (_settings.DeviceId is not null && _settings.UserLogin is not null && _settings.UserPassword is not null) {
             try {
@@ -93,7 +101,8 @@ internal partial class LoginViewModel : ViewModelBase {
         }
 
         if (result.succes is true) {
-            AuthMessage = StudentAccountTSTU.Services.Localization.LocalizationService.Current?["login.success"] ?? "SUCCESS";
+            _authSucceeded = true;
+            AuthMessage = LocalizationService.Current?["login.success"] ?? "SUCCESS";
 
             if (_settings.DeviceId is null)
                 _settings.DeviceId = Guid.NewGuid().ToString();

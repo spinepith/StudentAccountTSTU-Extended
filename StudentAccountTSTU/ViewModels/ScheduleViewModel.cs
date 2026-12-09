@@ -52,8 +52,6 @@ internal partial class ScheduleViewModel : ViewModelBase {
     [NotifyCanExecuteChangedFor(nameof(GetDataCommand))]
     private bool _isLoading;
 
-    [ObservableProperty]
-    private string? _lastUpdated;
 
     [ObservableProperty]
     private Bitmap? _firstTypeImage;
@@ -163,7 +161,7 @@ internal partial class ScheduleViewModel : ViewModelBase {
                 Schedule = await offlineClient.GetScheduleAsync();
                 var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.Schedule);
                 if (savedAt.HasValue)
-                    LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(savedAt.Value.ToLocalTime()) ?? $"UPDATED {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+                    SetLastUpdated(savedAt.Value.ToLocalTime());
             }
             return;
         }
@@ -226,9 +224,9 @@ internal partial class ScheduleViewModel : ViewModelBase {
     private async Task UpdateLastModifiedDate(string filePath) {
         var lastModified = await FileStorage.GetLastModifiedAsync(filePath);
         if (lastModified.HasValue && !ShowCustomSchedule)
-            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(lastModified.Value) ?? $"UPDATED {lastModified.Value:dd.MM.yyyy HH:mm}";
+            SetLastUpdated(lastModified.Value);
         else
-            LastUpdated = null;
+            ClearLastUpdated();
     }
 
     private IEnumerable<DayGroup>? GroupLessonsByDay(IReadOnlyList<Schedule.Lesson>? lessons, bool isCurrentWeek) {

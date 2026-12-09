@@ -38,8 +38,6 @@ internal partial class ReportCardViewModel : ViewModelBase {
     [NotifyCanExecuteChangedFor(nameof(GetDataCommand))]
     private bool _isLoading;
 
-    [ObservableProperty]
-    private string? _lastUpdated;
 
     internal ReportCardViewModel(Dictionary<string, Task?> activeLoadingTasks, WebAccount.WebAccount webAccount) {
         _activeLoadingTasks = activeLoadingTasks;
@@ -99,7 +97,7 @@ internal partial class ReportCardViewModel : ViewModelBase {
                 ReportCard = await offlineClient.GetReportCardAsync();
                 var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.ReportCard);
                 if (savedAt.HasValue)
-                    LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(savedAt.Value.ToLocalTime()) ?? $"UPDATED {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+                    SetLastUpdated(savedAt.Value.ToLocalTime());
             }
             return;
         }
@@ -124,9 +122,9 @@ internal partial class ReportCardViewModel : ViewModelBase {
     private async Task UpdateLastModifiedDate(string filePath) {
         var lastModified = await FileStorage.GetLastModifiedAsync(filePath);
         if (lastModified.HasValue)
-            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(lastModified.Value) ?? $"UPDATED {lastModified.Value:dd.MM.yyyy HH:mm}";
+            SetLastUpdated(lastModified.Value);
         else
-            LastUpdated = null;
+            ClearLastUpdated();
     }
 
     private IEnumerable<SemesterGroup>? GroupExamsBySemester(IReadOnlyList<ReportCard.Exam>? semester) {

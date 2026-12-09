@@ -109,11 +109,11 @@
                             <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4, 8"/>
 
                             <!-- ИНТЕРФЕЙС -->
-                            <TextBlock Text="{loc:Translate Key=settings.language}" VerticalAlignment="Center"/>
                             <UniformGrid Columns="2" ColumnSpacing="8">
-                                <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsRussianLanguage}" Content="{loc:Translate Key=settings.russian}" Command="{CompiledBinding SetLanguageCommand}" CommandParameter="{x:Static models:AppLanguage.Russian}"/>
-                                <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsEnglishLanguage}" Content="{loc:Translate Key=settings.english}" Command="{CompiledBinding SetLanguageCommand}" CommandParameter="{x:Static models:AppLanguage.English}"/>
+                                <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsRussianLanguage}" HorizontalContentAlignment="Center" Content="{loc:Translate Key=settings.russian}" Command="{CompiledBinding SetLanguageCommand}" CommandParameter="{x:Static models:AppLanguage.Russian}"/>
+                                <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsEnglishLanguage}" HorizontalContentAlignment="Center" Content="{loc:Translate Key=settings.english}" Command="{CompiledBinding SetLanguageCommand}" CommandParameter="{x:Static models:AppLanguage.English}"/>
                             </UniformGrid>
+
                             <UniformGrid Columns="3" ColumnSpacing="8">
                                 <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsSystemTheme}" HorizontalContentAlignment="Center" Content="{loc:Translate Key=settings.system}" Command="{CompiledBinding SetThemeCommand}" CommandParameter="{x:Static models:ThemeMode.System}"/>
                                 <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsLightTheme}" HorizontalContentAlignment="Center" Content="{loc:Translate Key=settings.light}" Command="{CompiledBinding SetThemeCommand}" CommandParameter="{x:Static models:ThemeMode.Light}"/>

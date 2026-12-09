@@ -42,13 +42,6 @@
     <x:String x:Key="loc.ru.schedule.resultCount">Найдено занятий: {0}</x:String>
     <x:String x:Key="loc.ru.schedule.noResults">Совпадений не найдено</x:String>
     <x:String x:Key="loc.ru.schedule.week">Неделя {0}</x:String>
-    <x:String x:Key="loc.ru.weekday.monday">пн</x:String>
-    <x:String x:Key="loc.ru.weekday.tuesday">вт</x:String>
-    <x:String x:Key="loc.ru.weekday.wednesday">ср</x:String>
-    <x:String x:Key="loc.ru.weekday.thursday">чт</x:String>
-    <x:String x:Key="loc.ru.weekday.friday">пт</x:String>
-    <x:String x:Key="loc.ru.weekday.saturday">сб</x:String>
-    <x:String x:Key="loc.ru.weekday.sunday">вс</x:String>
     <x:String x:Key="loc.ru.schedule.oddAndEven">НЕЧЕТНАЯ И ЧЕТНАЯ НЕДЕЛИ</x:String>
     <x:String x:Key="loc.ru.schedule.oneImage">ОДНО ИЗОБРАЖЕНИЕ</x:String>
     <x:String x:Key="loc.ru.schedule.twoImages">ДВА ИЗОБРАЖЕНИЯ</x:String>
@@ -89,6 +82,8 @@
     <x:String x:Key="loc.ru.settings.language">ЯЗЫК</x:String>
     <x:String x:Key="loc.ru.settings.russian">РУССКИЙ</x:String>
     <x:String x:Key="loc.ru.settings.english">АНГЛИЙСКИЙ</x:String>
+    <x:String x:Key="loc.ru.info.description">Программа помогает автоматически получать учебные данные из личного кабинета студента: баллы, расписание, рейтинг и другие сведения.&#xA;&#xA;Она работает так, как если бы вы сами открывали страницы и получали информацию, только делает это за вас.&#xA;&#xA;Программа не взаимодействует напрямую с внутренними системами учебного заведения, поэтому процесс может занимать чуть больше времени.&#xA;&#xA;Всё, что программа собирает, остаётся только на вашем устройстве. Ваши данные никуда не отправляются.</x:String>
+    <x:String x:Key="loc.ru.info.author">Версия {0}&#xA;Разработано студентом группы БВТ231&#xA;Дубенский Василий</x:String>
     <x:String x:Key="loc.ru.settings.blur">ПРОЗРАЧНОЕ ОКНО</x:String>
     <x:String x:Key="loc.ru.settings.update">ПРОВЕРИТЬ ОБНОВЛЕНИЕ</x:String>
     <x:String x:Key="loc.ru.settings.customSchedule">СВОЕ РАСПИСАНИЕ</x:String>

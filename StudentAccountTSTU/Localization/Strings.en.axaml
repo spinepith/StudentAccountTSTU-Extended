@@ -42,13 +42,6 @@
     <x:String x:Key="loc.en.schedule.resultCount">Lessons found: {0}</x:String>
     <x:String x:Key="loc.en.schedule.noResults">No matches found</x:String>
     <x:String x:Key="loc.en.schedule.week">Week {0}</x:String>
-    <x:String x:Key="loc.en.weekday.monday">Mon</x:String>
-    <x:String x:Key="loc.en.weekday.tuesday">Tue</x:String>
-    <x:String x:Key="loc.en.weekday.wednesday">Wed</x:String>
-    <x:String x:Key="loc.en.weekday.thursday">Thu</x:String>
-    <x:String x:Key="loc.en.weekday.friday">Fri</x:String>
-    <x:String x:Key="loc.en.weekday.saturday">Sat</x:String>
-    <x:String x:Key="loc.en.weekday.sunday">Sun</x:String>
     <x:String x:Key="loc.en.schedule.oddAndEven">ODD AND EVEN WEEKS</x:String>
     <x:String x:Key="loc.en.schedule.oneImage">ONE IMAGE</x:String>
     <x:String x:Key="loc.en.schedule.twoImages">TWO IMAGES</x:String>
@@ -89,6 +82,8 @@
     <x:String x:Key="loc.en.settings.language">LANGUAGE</x:String>
     <x:String x:Key="loc.en.settings.russian">RUSSIAN</x:String>
     <x:String x:Key="loc.en.settings.english">ENGLISH</x:String>
+    <x:String x:Key="loc.en.info.description">This app helps you get study information from the student portal, including grades, schedule, and ranking.&#xA;&#xA;It works as if you opened the pages yourself and collected the information, but does it for you.&#xA;&#xA;The app does not interact directly with the university's internal systems, so the process may take a little longer.&#xA;&#xA;All information collected by the app stays on your device. Your data is not sent anywhere.</x:String>
+    <x:String x:Key="loc.en.info.author">Version {0}&#xA;Developed by a student in group BVT231&#xA;Vasilii Dubenskii</x:String>
     <x:String x:Key="loc.en.settings.blur">TRANSPARENT WINDOW</x:String>
     <x:String x:Key="loc.en.settings.update">CHECK FOR UPDATES</x:String>
     <x:String x:Key="loc.en.settings.customSchedule">CUSTOM SCHEDULE</x:String>

@@ -9,7 +9,7 @@ using StudentAccountTSTU.Models;
 
 namespace StudentAccountTSTU.Services.Localization;
 
-internal sealed class LocalizationService {
+public sealed class LocalizationService : INotifyPropertyChanged {
     private const string IndexerPropertyName = "Item[]";
     private readonly Settings _settings;
 
@@ -19,9 +19,9 @@ internal sealed class LocalizationService {
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    internal AppLanguage Language => _settings.Language ?? AppLanguage.Russian;
+    public AppLanguage Language => _settings.Language ?? AppLanguage.Russian;
 
-    internal string this[string key] => ResolveString(Language, key, FindResource);
+    public string this[string key] => ResolveString(Language, key, FindResource);
 
     internal void Initialize() {
         Current = this;
