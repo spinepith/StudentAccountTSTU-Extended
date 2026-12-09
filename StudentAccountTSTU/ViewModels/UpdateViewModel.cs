@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services;
 using StudentAccountTSTU.Services.Updates;
+using StudentAccountTSTU.Services.Localization;
 
 namespace StudentAccountTSTU.ViewModels;
 
@@ -23,18 +24,30 @@ internal partial class UpdateViewModel : ObservableObject {
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasStatusMessage))]
     private string? _statusMessage;
+    private string? _statusKey;
+    private object?[] _statusArguments = Array.Empty<object?>();
 
     internal UpdateViewModel(UpdateChecker checker, UpdateStateStore stateStore) {
         _checker = checker;
         _stateStore = stateStore;
+        if (LocalizationService.Current is { } localization)
+            localization.PropertyChanged += (_, args) => {
+                if (args.PropertyName != nameof(LocalizationService.Language)) return;
+                OnPropertyChanged(nameof(UpdateBannerText));
+                OnPropertyChanged(nameof(UpdateActionText));
+                if (_statusKey is not null)
+                    StatusMessage = localization.Format(_statusKey, _statusArguments);
+            };
     }
 
     public bool HasUpdate => AvailableUpdate is not null;
     public bool CanSkipUpdate => AvailableUpdate is not null;
     public bool HasStatusMessage => !string.IsNullOrWhiteSpace(StatusMessage);
     public bool IsBrowser => OperatingSystem.IsBrowser();
-    public string UpdateBannerText => AvailableUpdate is null ? string.Empty : $"Доступна версия {AvailableUpdate.AvailableVersion}";
-    public string UpdateActionText => IsBrowser ? "ОБНОВИТЬ СТРАНИЦУ" : "СКАЧАТЬ ОБНОВЛЕНИЕ";
+    public string UpdateBannerText => AvailableUpdate is null ? string.Empty : LocalizationService.Current?.Format("update.available", AvailableUpdate.AvailableVersion)
+        ?? $"Version {AvailableUpdate.AvailableVersion} is available";
+    public string UpdateActionText => LocalizationService.Current?[IsBrowser ? "update.reload" : "update.download"]
+        ?? (IsBrowser ? "RELOAD PAGE" : "DOWNLOAD UPDATE");
     public string? UpdateUrl => AvailableUpdate?.Asset?.DownloadUrl ?? AvailableUpdate?.Release.HtmlUrl;
 
     partial void OnAvailableUpdateChanged(UpdateAvailability? value) {
@@ -76,20 +89,23 @@ internal partial class UpdateViewModel : ObservableObject {
             var state = await _stateStore.GetAsync();
             var skipped = candidate is not null && state.SkippedVersion == candidate.AvailableVersion.ToString();
             AvailableUpdate = skipped ? null : candidate;
-            StatusMessage = skipped
-                ? $"Версия {candidate!.AvailableVersion} пропущена"
-                : AvailableUpdate is null ? "Установлена последняя версия" : UpdateBannerText;
+            if (skipped)
+                SetLocalizedStatus("update.skipped", candidate!.AvailableVersion);
+            else if (AvailableUpdate is null)
+                SetLocalizedStatus("update.latest");
+            else
+                SetLocalizedStatus("update.available", AvailableUpdate.AvailableVersion);
         }
         catch (ReleaseClientException exception) {
-            StatusMessage = exception.Error switch {
-                ReleaseClientError.RateLimited => "GitHub временно ограничил число запросов. Попробуйте позже.",
-                ReleaseClientError.Timeout => "Не удалось проверить обновления: превышено время ожидания.",
-                ReleaseClientError.Network => "Не удалось подключиться к GitHub.",
-                _ => "Не удалось получить список выпусков."
-            };
+            SetLocalizedStatus(exception.Error switch {
+                ReleaseClientError.RateLimited => "update.rateLimited",
+                ReleaseClientError.Timeout => "update.timeout",
+                ReleaseClientError.Network => "update.network",
+                _ => "update.releasesError"
+            });
         }
         catch (Exception) {
-            StatusMessage = "Не удалось проверить обновления.";
+            SetLocalizedStatus("update.error");
         }
         finally {
             IsBusy = false;
@@ -103,7 +119,13 @@ internal partial class UpdateViewModel : ObservableObject {
         var skippedVersion = AvailableUpdate.AvailableVersion.ToString();
         await _stateStore.SetSkippedVersionAsync(skippedVersion);
         AvailableUpdate = null;
-        StatusMessage = $"Версия {skippedVersion} пропущена";
+        SetLocalizedStatus("update.skipped", skippedVersion);
         OnPropertyChanged(nameof(HasStatusMessage));
+    }
+
+    private void SetLocalizedStatus(string key, params object?[] arguments) {
+        _statusKey = key;
+        _statusArguments = arguments;
+        StatusMessage = LocalizationService.Current?.Format(key, arguments) ?? key;
     }
 }
