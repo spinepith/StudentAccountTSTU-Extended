@@ -17,6 +17,7 @@ internal partial class UpdateViewModel : ObservableObject {
     private bool _isBusy;
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SkipUpdateCommand))]
     private UpdateAvailability? _availableUpdate;
 
     [ObservableProperty]
@@ -28,6 +29,7 @@ internal partial class UpdateViewModel : ObservableObject {
     }
 
     public bool HasUpdate => AvailableUpdate is not null;
+    public bool CanSkipUpdate => AvailableUpdate is not null;
     public bool HasStatusMessage => !string.IsNullOrWhiteSpace(StatusMessage);
     public bool IsBrowser => OperatingSystem.IsBrowser();
     public string UpdateBannerText => AvailableUpdate is null ? string.Empty : $"Доступна версия {AvailableUpdate.AvailableVersion}";
@@ -36,6 +38,7 @@ internal partial class UpdateViewModel : ObservableObject {
 
     partial void OnAvailableUpdateChanged(UpdateAvailability? value) {
         OnPropertyChanged(nameof(HasUpdate));
+        OnPropertyChanged(nameof(CanSkipUpdate));
         OnPropertyChanged(nameof(UpdateBannerText));
         OnPropertyChanged(nameof(UpdateUrl));
     }
@@ -68,10 +71,13 @@ internal partial class UpdateViewModel : ObservableObject {
         try {
             await _stateStore.SetLastCheckedAtAsync(now);
             var current = AppVersionProvider.ReadCurrent();
-            AvailableUpdate = await _checker.CheckAsync(current);
-            StatusMessage = AvailableUpdate is null
-                ? "Установлена последняя версия"
-                : UpdateBannerText;
+            var candidate = await _checker.CheckAsync(current);
+            var state = await _stateStore.GetAsync();
+            var skipped = candidate is not null && state.SkippedVersion == candidate.AvailableVersion.ToString();
+            AvailableUpdate = skipped ? null : candidate;
+            StatusMessage = skipped
+                ? $"Версия {candidate!.AvailableVersion} пропущена"
+                : AvailableUpdate is null ? "Установлена последняя версия" : UpdateBannerText;
         }
         catch (ReleaseClientException exception) {
             StatusMessage = exception.Error switch {
@@ -88,5 +94,15 @@ internal partial class UpdateViewModel : ObservableObject {
             IsBusy = false;
             OnPropertyChanged(nameof(HasStatusMessage));
         }
+    }
+
+    [RelayCommand(CanExecute = nameof(CanSkipUpdate))]
+    private async Task SkipUpdate() {
+        if (AvailableUpdate is null) return;
+        var skippedVersion = AvailableUpdate.AvailableVersion.ToString();
+        await _stateStore.SetSkippedVersionAsync(skippedVersion);
+        AvailableUpdate = null;
+        StatusMessage = $"Версия {skippedVersion} пропущена";
+        OnPropertyChanged(nameof(HasStatusMessage));
     }
 }
