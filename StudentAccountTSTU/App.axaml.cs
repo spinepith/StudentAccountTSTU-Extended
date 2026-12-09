@@ -51,9 +51,14 @@ namespace StudentAccountTSTU {
             services.AddSingleton<INotesStore, KeyValueNotesStore>();
             services.AddSingleton<ISnapshotStore, KeyValueSnapshotStore>();
             services.AddSingleton<IReleaseClient>(_ => new GitHubReleaseClient(new HttpClient { Timeout = TimeSpan.FromSeconds(15) }));
-            services.AddSingleton<UpdateChecker>();
-            services.AddSingleton<UpdateStateStore>();
-            services.AddSingleton<UpdateViewModel>();
+            services.AddSingleton<UpdateChecker>(
+                provider => new UpdateChecker(provider.GetRequiredService<IReleaseClient>()));
+            services.AddSingleton<UpdateStateStore>(
+                provider => new UpdateStateStore(provider.GetRequiredService<IKeyValueStorage>()));
+            services.AddSingleton<UpdateViewModel>(
+                provider => new UpdateViewModel(
+                    provider.GetRequiredService<UpdateChecker>(),
+                    provider.GetRequiredService<UpdateStateStore>()));
             services.AddSingleton<MarksDiffService>();
             services.AddSingleton<MarksChangeTracker>();
             services.AddSingleton<INotificationService>(
