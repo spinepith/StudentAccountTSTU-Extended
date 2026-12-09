@@ -26,9 +26,10 @@
                         </Grid>
                     </Border>
                     <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="20" Padding="16, 8" IsVisible="{CompiledBinding Update.HasUpdate}">
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
                             <TextBlock Grid.Column="0" Text="{CompiledBinding Update.UpdateBannerText}" Classes="Label" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                             <Button Grid.Column="1" Content="{CompiledBinding Update.UpdateActionText}" Padding="12, 6" CornerRadius="14" Command="{CompiledBinding Update.OpenUpdateCommand}"/>
+                            <Button Grid.Column="2" Content="ПРОПУСТИТЬ" Padding="12, 6" CornerRadius="14" Command="{CompiledBinding Update.SkipUpdateCommand}"/>
                         </Grid>
                     </Border>
                 </StackPanel>
