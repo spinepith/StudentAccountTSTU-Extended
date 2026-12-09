@@ -6,5 +6,10 @@ namespace StudentAccountTSTU.Views.Desktop {
         public MainViewDesktop() {
             InitializeComponent();
         }
+
+        protected override void OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs e) {
+            base.OnAttachedToVisualTree(e);
+            App.TopLevel = TopLevel.GetTopLevel(this);
+        }
     }
 }

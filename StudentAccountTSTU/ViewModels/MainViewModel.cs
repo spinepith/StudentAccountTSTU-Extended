@@ -27,6 +27,7 @@ internal partial class MainViewModel : ViewModelBase {
     private readonly WebAccount.WebAccount _webAccount;
     private readonly MarksChangeTracker? _marksChangeTracker;
     private readonly AppModeService? _appModeService;
+    private readonly UpdateViewModel _updateViewModel;
 
 
     [ObservableProperty]
@@ -46,8 +47,12 @@ internal partial class MainViewModel : ViewModelBase {
 
     public Settings Settings => _settings;
 
+    public UpdateViewModel Update => _updateViewModel;
+
     internal MainViewModel() {
         _settings = App.Services.GetRequiredService<Settings>();
+        _updateViewModel = App.Services.GetRequiredService<UpdateViewModel>();
+        _ = _updateViewModel.CheckOnStartupAsync();
 
         _httpService = App.Services.GetRequiredService<IHttpService>();
         _webAccount = App.Services.GetRequiredService<WebAccount.WebAccount>();
