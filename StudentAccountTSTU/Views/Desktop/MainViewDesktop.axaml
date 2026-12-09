@@ -26,7 +26,10 @@
                         </Grid>
                     </Border>
                     <Border Background="{DynamicResource CardSurfaceBrush}" CornerRadius="20" Padding="16, 8" IsVisible="{CompiledBinding Update.HasUpdate}">
-                        <TextBlock Text="{CompiledBinding Update.UpdateBannerText}" Classes="Label" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <TextBlock Grid.Column="0" Text="{CompiledBinding Update.UpdateBannerText}" Classes="Label" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                            <Button Grid.Column="1" Content="{CompiledBinding Update.UpdateActionText}" Padding="12, 6" CornerRadius="14" Command="{CompiledBinding Update.OpenUpdateCommand}"/>
+                        </Grid>
                     </Border>
                 </StackPanel>
                 <ContentControl Grid.Row="1" x:Name="MainContentArea" Content="{CompiledBinding CurrentPage}" Padding="4"/>
