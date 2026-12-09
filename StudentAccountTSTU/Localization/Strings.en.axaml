@@ -86,6 +86,9 @@
     <x:String x:Key="loc.en.settings.clearNotes">DELETE ALL NOTES</x:String>
     <x:String x:Key="loc.en.settings.notifications">GRADE NOTIFICATIONS</x:String>
     <x:String x:Key="loc.en.settings.theme">THEME</x:String>
+    <x:String x:Key="loc.en.settings.language">LANGUAGE</x:String>
+    <x:String x:Key="loc.en.settings.russian">RUSSIAN</x:String>
+    <x:String x:Key="loc.en.settings.english">ENGLISH</x:String>
     <x:String x:Key="loc.en.settings.blur">TRANSPARENT WINDOW</x:String>
     <x:String x:Key="loc.en.settings.update">CHECK FOR UPDATES</x:String>
     <x:String x:Key="loc.en.settings.customSchedule">CUSTOM SCHEDULE</x:String>

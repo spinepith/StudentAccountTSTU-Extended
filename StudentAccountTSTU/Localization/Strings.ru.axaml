@@ -86,6 +86,9 @@
     <x:String x:Key="loc.ru.settings.clearNotes">УДАЛИТЬ ВСЕ ЗАМЕТКИ</x:String>
     <x:String x:Key="loc.ru.settings.notifications">УВЕДОМЛЕНИЯ О БАЛЛАХ</x:String>
     <x:String x:Key="loc.ru.settings.theme">ТЕМА ОФОРМЛЕНИЯ</x:String>
+    <x:String x:Key="loc.ru.settings.language">ЯЗЫК</x:String>
+    <x:String x:Key="loc.ru.settings.russian">РУССКИЙ</x:String>
+    <x:String x:Key="loc.ru.settings.english">АНГЛИЙСКИЙ</x:String>
     <x:String x:Key="loc.ru.settings.blur">ПРОЗРАЧНОЕ ОКНО</x:String>
     <x:String x:Key="loc.ru.settings.update">ПРОВЕРИТЬ ОБНОВЛЕНИЕ</x:String>
     <x:String x:Key="loc.ru.settings.customSchedule">СВОЕ РАСПИСАНИЕ</x:String>
