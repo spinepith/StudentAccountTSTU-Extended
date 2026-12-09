@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:models="using:WebAccount.Models"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Mobile.ReportCardView"
@@ -45,7 +46,7 @@
                                             <TextBlock HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"
                                                        TextAlignment="Center" 
-                                                       Text="ЭКЗАМЕНЫ"
+                                                       Text="{loc:Translate Key=report.exams}"
                                                        TextWrapping="Wrap"
                                                        Foreground="{DynamicResource SecondaryTextBrush}"/>
                                         </Grid>
@@ -67,7 +68,7 @@
                                                                 <ColumnDefinition Width="Auto" SharedSizeGroup="Col6"/>
                                                             </Grid.ColumnDefinitions>
 
-                                                            <TextBlock Grid.Column="0" MaxWidth="64" Classes="Label" TextAlignment="Center" Text="Семестр" TextWrapping="Wrap"/>
+                                                            <TextBlock Grid.Column="0" MaxWidth="64" Classes="Label" TextAlignment="Center" Text="{loc:Translate Key=report.semester}" TextWrapping="Wrap"/>
                                                             <TextBlock Grid.Column="1" MaxWidth="256" Classes="Label" TextAlignment="Center" Text="{CompiledBinding ReportCard.Headers[1]}" TextWrapping="Wrap"/>
                                                             <TextBlock Grid.Column="2" MaxWidth="64" Classes="Label" TextAlignment="Center" Text="{CompiledBinding ReportCard.Headers[2]}" TextWrapping="Wrap"/>
                                                             <TextBlock Grid.Column="3" MaxWidth="64" Classes="Label" TextAlignment="Center" Text="{CompiledBinding ReportCard.Headers[3]}" TextWrapping="Wrap"/>
@@ -139,7 +140,7 @@
                                             <TextBlock HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"
                                                        TextAlignment="Center" 
-                                                       Text="ЗАЧЕТЫ"
+                                                       Text="{loc:Translate Key=report.tests}"
                                                        TextWrapping="Wrap"
                                                        Foreground="{DynamicResource SecondaryTextBrush}"/>
                                         </Grid>
@@ -161,7 +162,7 @@
                                                                 <ColumnDefinition Width="Auto" SharedSizeGroup="Col6"/>
                                                             </Grid.ColumnDefinitions>
 
-                                                            <TextBlock Grid.Column="0" MaxWidth="64" Classes="Label" TextAlignment="Center" Text="Семестр" TextWrapping="Wrap"/>
+                                                            <TextBlock Grid.Column="0" MaxWidth="64" Classes="Label" TextAlignment="Center" Text="{loc:Translate Key=report.semester}" TextWrapping="Wrap"/>
                                                             <TextBlock Grid.Column="1" MaxWidth="256" Classes="Label" TextAlignment="Center" Text="{CompiledBinding ReportCard.Headers[1]}" TextWrapping="Wrap"/>
                                                             <TextBlock Grid.Column="2" MaxWidth="64" Classes="Label" TextAlignment="Center" Text="{CompiledBinding ReportCard.Headers[2]}" TextWrapping="Wrap"/>
                                                             <TextBlock Grid.Column="3" MaxWidth="64" Classes="Label" TextAlignment="Center" Text="{CompiledBinding ReportCard.Headers[3]}" TextWrapping="Wrap"/>
@@ -234,7 +235,7 @@
             </Border>
 
             <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
-                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="{loc:Translate Key=common.refresh}" Command="{CompiledBinding GetDataCommand}"/>
             </Border>
 
         </Grid>
