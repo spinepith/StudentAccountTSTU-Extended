@@ -18,6 +18,7 @@ using StudentAccountTSTU.Services.Notifications;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Ratings;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Localization;
 using StudentAccountTSTU.Services.Updates;
 using StudentAccountTSTU.Stores;
 using StudentAccountTSTU.ViewModels;
@@ -38,6 +39,8 @@ namespace StudentAccountTSTU {
 
             services.AddSingleton<WebAccount.Interfaces.IHttpService, HttpService>();
             services.AddSingleton<Settings>(provider => Settings.Load());
+            services.AddSingleton<LocalizationService>(
+                provider => new LocalizationService(provider.GetRequiredService<Settings>()));
             services.AddSingleton<ThemeService>();
             services.AddSingleton<IKeyValueStorage>(
                 _ => OperatingSystem.IsBrowser()
@@ -89,6 +92,7 @@ namespace StudentAccountTSTU {
             Services = services.BuildServiceProvider();
 
             var settings = Services.GetRequiredService<Settings>();
+            Services.GetRequiredService<LocalizationService>().Initialize();
             var themeService = Services.GetRequiredService<ThemeService>();
             themeService.Initialize(settings);
 

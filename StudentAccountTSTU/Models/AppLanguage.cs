@@ -1,6 +1,6 @@
 namespace StudentAccountTSTU.Models;
 
-internal enum AppLanguage {
+public enum AppLanguage {
     Russian,
     English
 }
