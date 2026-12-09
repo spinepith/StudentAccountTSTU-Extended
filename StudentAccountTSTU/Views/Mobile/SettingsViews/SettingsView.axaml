@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels.SettingsViewModels"
              xmlns:pages="using:StudentAccountTSTU.ViewModels.SettingsViewModels"
              xmlns:models="using:StudentAccountTSTU.Models"
@@ -50,57 +51,57 @@
                             <!-- ОСНОВНЫЕ -->
                             <Button Classes="SettingsRadioButton" Command="{CompiledBinding ToggleSaveDataCommand}">
                                 <Grid ColumnDefinitions="*, Auto">
-                                    <TextBlock Grid.Column="0" Text="{x:Static pages:SettingsPages.SaveData}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="0" Text="{loc:Translate Key=settings.saveData}" VerticalAlignment="Center"/>
                                     <ToggleSwitch Grid.Column="1" IsChecked="{CompiledBinding Settings.SaveData}" OffContent="" OnContent="" IsHitTestVisible="False"/>
                                 </Grid>
                             </Button>
 
                             <Button Classes="SettingsRadioButton" Command="{CompiledBinding ToggleNotificationsCommand}" IsVisible="{CompiledBinding ShowNotificationsSetting}">
                                 <Grid ColumnDefinitions="*, Auto">
-                                    <TextBlock Grid.Column="0" Text="{x:Static pages:SettingsPages.Notifications}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="0" Text="{loc:Translate Key=settings.notifications}" VerticalAlignment="Center"/>
                                     <ToggleSwitch Grid.Column="1" IsChecked="{CompiledBinding Settings.NotificationsEnabled}" OffContent="" OnContent="" IsHitTestVisible="False"/>
                                 </Grid>
                             </Button>
 
                             <Button Classes="SettingsButton" Command="{CompiledBinding ShowRemoveSavedDataButtonCommand}" CommandParameter="{x:Static pages:SettingsPages.CustomSchedule}">
                                 <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
-                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{x:Static pages:SettingsPages.RemoveData}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{loc:Translate Key=settings.removeData}" VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="1" HorizontalAlignment="Right" Text="*" VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
 
-                            <Button Classes="SettingsButton" Content="ПОДТВЕРДИТЬ" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding RemoveSavedDataCommand}" IsVisible="{CompiledBinding RemoveDataButtonVisible}"/>
+                            <Button Classes="SettingsButton" Content="{loc:Translate Key=common.confirm}" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding RemoveSavedDataCommand}" IsVisible="{CompiledBinding RemoveDataButtonVisible}"/>
 
                             <Button Classes="SettingsButton" Command="{CompiledBinding ShowClearRatingHistoryButtonCommand}">
                                 <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
-                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{x:Static pages:SettingsPages.ClearRatingHistory}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{loc:Translate Key=settings.clearRating}" VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="1" HorizontalAlignment="Right" Text="*" VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
 
-                            <Button Classes="SettingsButton" Content="ПОДТВЕРДИТЬ" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding ClearRatingHistoryCommand}" IsVisible="{CompiledBinding ClearRatingHistoryVisible}"/>
+                            <Button Classes="SettingsButton" Content="{loc:Translate Key=common.confirm}" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding ClearRatingHistoryCommand}" IsVisible="{CompiledBinding ClearRatingHistoryVisible}"/>
 
                             <Button Classes="SettingsButton" Command="{CompiledBinding ShowClearNotesButtonCommand}">
                                 <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
-                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{x:Static pages:SettingsPages.ClearNotes}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{loc:Translate Key=settings.clearNotes}" VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="1" HorizontalAlignment="Right" Text="*" VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
 
-                            <Button Classes="SettingsButton" Content="ПОДТВЕРДИТЬ" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding ClearNotesCommand}" IsVisible="{CompiledBinding ClearNotesVisible}"/>
+                            <Button Classes="SettingsButton" Content="{loc:Translate Key=common.confirm}" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding ClearNotesCommand}" IsVisible="{CompiledBinding ClearNotesVisible}"/>
 
                             <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4, 8"/>
 
                             <Button Classes="SettingsButton" Command="{CompiledBinding SelectSettingsCommand}" CommandParameter="{x:Static pages:SettingsPages.CustomSchedule}">
                                 <Grid ColumnDefinitions="*, *">
-                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{x:Static pages:SettingsPages.CustomSchedule}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{loc:Translate Key=settings.customSchedule}" VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="1" HorizontalAlignment="Right" Text=">" VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
 
                             <Button Classes="SettingsButton" Command="{CompiledBinding SelectSettingsCommand}" CommandParameter="{x:Static pages:SettingsPages.LoginAndPassword}">
                                 <Grid ColumnDefinitions="*, *">
-                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{x:Static pages:SettingsPages.LoginAndPassword}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{loc:Translate Key=settings.credentials}" VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="1" HorizontalAlignment="Right" Text=">" VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
@@ -109,21 +110,21 @@
 
                             <!-- ИНТЕРФЕЙС -->
                             <UniformGrid Columns="3" ColumnSpacing="8">
-                                <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsSystemTheme}" HorizontalContentAlignment="Center" Content="СИСТЕМНАЯ" Command="{CompiledBinding SetThemeCommand}" CommandParameter="{x:Static models:ThemeMode.System}"/>
-                                <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsLightTheme}" HorizontalContentAlignment="Center" Content="СВЕТЛАЯ" Command="{CompiledBinding SetThemeCommand}" CommandParameter="{x:Static models:ThemeMode.Light}"/>
-                                <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsDarkTheme}" HorizontalContentAlignment="Center" Content="ТЁМНАЯ" Command="{CompiledBinding SetThemeCommand}" CommandParameter="{x:Static models:ThemeMode.Dark}"/>
+                                <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsSystemTheme}" HorizontalContentAlignment="Center" Content="{loc:Translate Key=settings.system}" Command="{CompiledBinding SetThemeCommand}" CommandParameter="{x:Static models:ThemeMode.System}"/>
+                                <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsLightTheme}" HorizontalContentAlignment="Center" Content="{loc:Translate Key=settings.light}" Command="{CompiledBinding SetThemeCommand}" CommandParameter="{x:Static models:ThemeMode.Light}"/>
+                                <Button Classes="SettingsButton" Classes.Selected="{CompiledBinding IsDarkTheme}" HorizontalContentAlignment="Center" Content="{loc:Translate Key=settings.dark}" Command="{CompiledBinding SetThemeCommand}" CommandParameter="{x:Static models:ThemeMode.Dark}"/>
                             </UniformGrid>
 
                             <Button Classes="SettingsButton" Command="{CompiledBinding SelectSettingsCommand}" CommandParameter="{x:Static pages:SettingsPages.AccentColor}">
                                 <Grid ColumnDefinitions="*, *">
-                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{x:Static pages:SettingsPages.AccentColor}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{loc:Translate Key=settings.accent}" VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="1" HorizontalAlignment="Right" Text=">" VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
 
                             <Button Classes="SettingsButton" Command="{CompiledBinding SelectSettingsCommand}" CommandParameter="{x:Static pages:SettingsPages.CustomAvatar}">
                                 <Grid ColumnDefinitions="*, *">
-                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{x:Static pages:SettingsPages.CustomAvatar}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{loc:Translate Key=settings.avatar}" VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="1" HorizontalAlignment="Right" Text=">" VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
@@ -132,18 +133,23 @@
 
                             <Button Classes="SettingsButton" Command="{CompiledBinding SelectSettingsCommand}" CommandParameter="{x:Static pages:SettingsPages.Info}">
                                 <Grid ColumnDefinitions="*, *">
-                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{x:Static pages:SettingsPages.Info}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{loc:Translate Key=settings.info}" VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="1" HorizontalAlignment="Right" Text=">" VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
 
-                            <Button Classes="SettingsButton" Content="ПРОВЕРИТЬ ОБНОВЛЕНИЯ" Command="{CompiledBinding Update.CheckForUpdatesCommand}" IsEnabled="{CompiledBinding !Update.IsBusy}"/>
+                            <Button Classes="SettingsButton" Command="{CompiledBinding Update.CheckForUpdatesCommand}" IsEnabled="{CompiledBinding !Update.IsBusy}">
+                                <Grid ColumnDefinitions="*, *" ColumnSpacing="8">
+                                    <TextBlock Grid.Column="0" HorizontalAlignment="Left" Text="{loc:Translate Key=settings.update}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" HorizontalAlignment="Right" Text="*" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
                             <TextBlock Text="{CompiledBinding Update.StatusMessage}" IsVisible="{CompiledBinding Update.HasStatusMessage}" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center"/>
 
                             <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4, 8"/>
 
                             <!-- ВЫХОД -->
-                            <Button Classes="SettingsButton" Content="{x:Static pages:SettingsPages.Logout}" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding LogoutCommand}"/>
+                            <Button Classes="SettingsButton" Content="{loc:Translate Key=settings.removeSection}" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="IndianRed" Command="{CompiledBinding LogoutCommand}"/>
 
                         </StackPanel>                        
                     </ScrollViewer>
@@ -151,7 +157,7 @@
             </Border>                
 
             <Border Grid.Row="1" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
-                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="НАЗАД" Command="{CompiledBinding BackToHomeCommand}" IsEnabled="{CompiledBinding !IsLoading}"/>
+                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="{loc:Translate Key=common.back}" Command="{CompiledBinding BackToHomeCommand}" IsEnabled="{CompiledBinding !IsLoading}"/>
             </Border>
 
         </Grid>

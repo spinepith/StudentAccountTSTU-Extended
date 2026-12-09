@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels.SettingsViewModels"
              xmlns:pages="using:StudentAccountTSTU.ViewModels.SettingsViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
@@ -16,7 +17,7 @@
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             TextAlignment="Center"
-                            Text="{x:Static pages:SettingsPages.CustomSchedule}"
+                            Text="{loc:Translate Key=settings.customSchedule}"
                             TextWrapping="Wrap"
                             Margin="8"/>
             </Border>
@@ -35,7 +36,7 @@
                                         <Image Source="/Assets/Settings/schedule-first-type.png" Stretch="Uniform" IsVisible="{CompiledBinding FirstTypeImage, Converter={x:Static ObjectConverters.IsNull}}"/>
                                         <Image Source="{CompiledBinding FirstTypeImage}" Stretch="Uniform" IsVisible="{CompiledBinding FirstTypeImage, Converter={x:Static ObjectConverters.IsNotNull}}"/>
                                     </Panel>
-                                    <RadioButton Grid.Row="1" Content="ОДНО ИЗОБРАЖЕНИЕ" HorizontalAlignment="Center" IsHitTestVisible="False" IsChecked="{CompiledBinding IsFirstTypeSelected}"/>
+                                    <RadioButton Grid.Row="1" Content="{loc:Translate Key=settings.oneImage}" HorizontalAlignment="Center" IsHitTestVisible="False" IsChecked="{CompiledBinding IsFirstTypeSelected}"/>
                                 
                                 </Grid>
                                 <RadioButton GroupName="Schedule" Opacity="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsChecked="{CompiledBinding IsFirstTypeSelected}"/>
@@ -54,7 +55,7 @@
                                         <Image Grid.Column="2" MaxHeight="256" Source="{CompiledBinding SecondTypeSecondImage}" Stretch="Uniform" IsVisible="{CompiledBinding !ShowSecondTypeDefault}"/>
 
                                     </Grid>
-                                    <RadioButton Grid.Row="1" Content="ДВА ИЗОБРАЖЕНИЯ" HorizontalAlignment="Center" IsHitTestVisible="False" IsChecked="{CompiledBinding IsSecondTypeSelected}"/>
+                                    <RadioButton Grid.Row="1" Content="{loc:Translate Key=settings.twoImages}" HorizontalAlignment="Center" IsHitTestVisible="False" IsChecked="{CompiledBinding IsSecondTypeSelected}"/>
                                 
                                 </Grid>
 
@@ -67,26 +68,26 @@
                         <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4"/>
 
                         <StackPanel Spacing="8" IsVisible="{CompiledBinding IsFirstTypeSelected}">
-                            <Button Content="НЕЧЕТНАЯ И ЧЕТНАЯ НЕДЕЛИ" Command="{CompiledBinding SelectFirstTypeImageCommand}"/>
+                            <Button Content="{loc:Translate Key=schedule.oddAndEven}" Command="{CompiledBinding SelectFirstTypeImageCommand}"/>
                         </StackPanel>
 
                         <Grid ColumnDefinitions="*, *" ColumnSpacing="16" IsVisible="{CompiledBinding IsSecondTypeSelected}">
-                            <Button Grid.Column="0" Content="НЕЧЕТНАЯ НЕДЕЛЯ" Command="{CompiledBinding SelectSecondTypeFirstImageCommand}"/>
-                            <Button Grid.Column="1" Content="ЧЕТНАЯ НЕДЕЛЯ" Command="{CompiledBinding SelectSecondTypeSecondImageCommand}"/>
+                            <Button Grid.Column="0" Content="{loc:Translate Key=schedule.oddWeek}" Command="{CompiledBinding SelectSecondTypeFirstImageCommand}"/>
+                            <Button Grid.Column="1" Content="{loc:Translate Key=schedule.evenWeek}" Command="{CompiledBinding SelectSecondTypeSecondImageCommand}"/>
                         </Grid>
 
                         <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4"/>
 
                         <StackPanel Spacing="8">
-                            <Button Content="ПРИМЕНИТЬ" Command="{CompiledBinding ApplyCommand}" IsEnabled="{CompiledBinding CanApply}"/>
-                            <Button Content="УДАЛИТЬ" Command="{CompiledBinding DeleteCommand}" IsEnabled="{CompiledBinding CanDelete}"/>
+                            <Button Content="{loc:Translate Key=common.apply}" Command="{CompiledBinding ApplyCommand}" IsEnabled="{CompiledBinding CanApply}"/>
+                            <Button Content="{loc:Translate Key=common.delete}" Command="{CompiledBinding DeleteCommand}" IsEnabled="{CompiledBinding CanDelete}"/>
                         </StackPanel>
 
                     </StackPanel>
                 </ScrollViewer>
             </Border>
 
-            <Button Grid.Row="2" MinHeight="48" Content="НАЗАД" Command="{CompiledBinding BackToAllSettingsCommand}"/>
+            <Button Grid.Row="2" MinHeight="48" Content="{loc:Translate Key=common.back}" Command="{CompiledBinding BackToAllSettingsCommand}"/>
 
         </Grid>
     </Border>
