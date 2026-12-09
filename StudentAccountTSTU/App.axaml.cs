@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Reflection;
+using System.Net.Http;
 
 using Avalonia;
 using Avalonia.Controls;
@@ -16,6 +17,7 @@ using StudentAccountTSTU.Services.Notifications;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Ratings;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Updates;
 using StudentAccountTSTU.Stores;
 using StudentAccountTSTU.ViewModels;
 using StudentAccountTSTU.Views.Desktop;
@@ -46,6 +48,10 @@ namespace StudentAccountTSTU {
             services.AddSingleton<OfflinePortalClient>();
             services.AddSingleton<IRatingHistoryStore, KeyValueRatingHistoryStore>();
             services.AddSingleton<ISnapshotStore, KeyValueSnapshotStore>();
+            services.AddSingleton<IReleaseClient>(_ => new GitHubReleaseClient(new HttpClient { Timeout = TimeSpan.FromSeconds(15) }));
+            services.AddSingleton<UpdateChecker>();
+            services.AddSingleton<UpdateStateStore>();
+            services.AddSingleton<UpdateViewModel>();
             services.AddSingleton<MarksDiffService>();
             services.AddSingleton<MarksChangeTracker>();
             services.AddSingleton<INotificationService>(
