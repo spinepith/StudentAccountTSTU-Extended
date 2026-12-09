@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using StudentAccountTSTU.Models;
+using StudentAccountTSTU.Services.Localization;
 
 namespace StudentAccountTSTU.ViewModels;
 
@@ -16,6 +17,14 @@ internal enum RatingChartScope {
 
 internal partial class RatingChartViewModel : ObservableObject {
     private IReadOnlyList<RatingSnapshot> _allSnapshots = Array.Empty<RatingSnapshot>();
+
+    internal RatingChartViewModel() {
+        if (LocalizationService.Current is { } localization)
+            localization.PropertyChanged += (_, args) => {
+                if (args.PropertyName == nameof(LocalizationService.Language))
+                    RebuildPoints();
+            };
+    }
 
     [ObservableProperty]
     private IReadOnlyList<RatingChartPoint> _points = Array.Empty<RatingChartPoint>();
@@ -81,22 +90,32 @@ internal partial class RatingChartViewModel : ObservableObject {
 
         var sameDayOnly = filtered.Count > 1 &&
             filtered.Select(s => s.SavedAt.ToLocalTime().Date).Distinct().Count() == 1;
+        var localization = LocalizationService.Current;
+        var language = localization?.Language ?? AppLanguage.Russian;
+        var culture = LocalizationService.GetCulture(language);
 
         Points = filtered.Select(s => {
             var local = s.SavedAt.ToLocalTime();
             var rank = GetRank(s)!.Value;
-            var scorePart = string.IsNullOrWhiteSpace(s.Score) ? string.Empty : $" · {s.Score} б.";
-            var dateLabel = sameDayOnly ? local.ToString("HH:mm") : local.ToString("dd.MM");
+            var scorePart = string.IsNullOrWhiteSpace(s.Score)
+                ? string.Empty
+                : localization?.Format("rating.scoreSuffix", s.Score) ?? $" · {s.Score}";
+            var dateLabel = sameDayOnly
+                ? local.ToString(language == AppLanguage.Russian ? "HH:mm" : "h:mm tt", culture)
+                : local.ToString(language == AppLanguage.Russian ? "dd.MM" : "MMM d", culture);
+            var placeText = localization?.Format("rating.place", rank) ?? $"Place: {rank}";
             return new RatingChartPoint(
                 s.SavedAt,
                 rank,
                 s.Score,
                 dateLabel,
-                $"{local:dd.MM.yyyy HH:mm}: {rank} место{scorePart}");
+                $"{localization?.FormatDateTime(local) ?? local.ToString("g", culture)}: {placeText}{scorePart}");
         }).ToList();
 
         HasEnoughData = Points.Count >= 2;
-        CurrentPlaceText = Points.Count > 0 ? $"{Points[^1].Rank} место" : null;
+        CurrentPlaceText = Points.Count > 0
+            ? localization?.Format("rating.place", Points[^1].Rank) ?? $"Place: {Points[^1].Rank}"
+            : null;
         DeltaText = ComputeDeltaText(Points);
     }
 

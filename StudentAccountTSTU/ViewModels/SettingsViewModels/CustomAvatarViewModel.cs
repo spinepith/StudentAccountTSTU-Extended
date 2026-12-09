@@ -12,6 +12,7 @@ using CommunityToolkit.Mvvm.Input;
 
 using StudentAccountTSTU.Services;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Localization;
 
 namespace StudentAccountTSTU.ViewModels.SettingsViewModels;
 
@@ -98,10 +99,10 @@ internal partial class CustomAvatarViewModel : ViewModelBase {
                 return;
 
             var options = new FilePickerOpenOptions {
-                Title = "Выберите фото",
+                Title = LocalizationService.Current?["settings.choosePhoto"] ?? "Choose a photo",
                 AllowMultiple = false,
                 FileTypeFilter = new[] {
-                    new FilePickerFileType("Изображения") {
+                    new FilePickerFileType(LocalizationService.Current?["settings.chooseImage"] ?? "Images") {
                         Patterns = new[] { "*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif" },
                         MimeTypes = new[] { "image/*" }
                     }

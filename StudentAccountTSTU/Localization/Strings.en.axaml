@@ -82,6 +82,8 @@
     <x:String x:Key="loc.en.settings.language">LANGUAGE</x:String>
     <x:String x:Key="loc.en.settings.russian">RUSSIAN</x:String>
     <x:String x:Key="loc.en.settings.english">ENGLISH</x:String>
+    <x:String x:Key="loc.en.info.description">This app helps you get study information from the student portal, including grades, schedule, and ranking.&#xA;&#xA;It works as if you opened the pages yourself and collected the information, but does it for you.&#xA;&#xA;The app does not interact directly with the university's internal systems, so the process may take a little longer.&#xA;&#xA;All information collected by the app stays on your device. Your data is not sent anywhere.</x:String>
+    <x:String x:Key="loc.en.info.author">Version {0}&#xA;Developed by a student in group BVT231&#xA;Vasilii Dubenskii</x:String>
     <x:String x:Key="loc.en.settings.blur">TRANSPARENT WINDOW</x:String>
     <x:String x:Key="loc.en.settings.update">CHECK FOR UPDATES</x:String>
     <x:String x:Key="loc.en.settings.customSchedule">CUSTOM SCHEDULE</x:String>

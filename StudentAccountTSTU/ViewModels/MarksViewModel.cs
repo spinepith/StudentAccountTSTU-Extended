@@ -59,8 +59,6 @@ internal partial class MarksViewModel : ViewModelBase {
     [ObservableProperty]
     private string? _currentUserName;
 
-    [ObservableProperty]
-    private string? _lastUpdated;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(GetDataCommand))]
@@ -279,9 +277,9 @@ internal partial class MarksViewModel : ViewModelBase {
     private async Task UpdateLastModifiedDate(string filePath) {
         var lastModified = await FileStorage.GetLastModifiedAsync(filePath);
         if (lastModified.HasValue)
-            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(lastModified.Value) ?? $"UPDATED {lastModified.Value:dd.MM.yyyy HH:mm}";
+            SetLastUpdated(lastModified.Value);
         else
-            LastUpdated = null;
+            ClearLastUpdated();
     }
 
     [RelayCommand]

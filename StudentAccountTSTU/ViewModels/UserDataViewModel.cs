@@ -49,8 +49,6 @@ internal partial class UserDataViewModel : ViewModelBase {
     [NotifyCanExecuteChangedFor(nameof(GetDataCommand))]
     private bool _isLoading;
 
-    [ObservableProperty]
-    private string? _lastUpdated;
 
     internal UserDataViewModel(Dictionary<string, Task?> activeLoadingTasks, IHttpService httpService, WebAccount.WebAccount webAccount) {
         _activeLoadingTasks = activeLoadingTasks;
@@ -136,7 +134,7 @@ internal partial class UserDataViewModel : ViewModelBase {
         UserData = await offlineClient.GetUserDataAsync();
         var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.UserData);
         if (savedAt.HasValue)
-            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(savedAt.Value.ToLocalTime()) ?? $"UPDATED {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+            SetLastUpdated(savedAt.Value.ToLocalTime());
     }
 
     private async Task LoadFromCacheAsync() {
@@ -154,9 +152,9 @@ internal partial class UserDataViewModel : ViewModelBase {
     private async Task UpdateLastModifiedDate(string filePath) {
         var lastModified = await FileStorage.GetLastModifiedAsync(filePath);
         if (lastModified.HasValue)
-            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(lastModified.Value) ?? $"UPDATED {lastModified.Value:dd.MM.yyyy HH:mm}";
+            SetLastUpdated(lastModified.Value);
         else
-            LastUpdated = null;
+            ClearLastUpdated();
     }
 
     private async Task<Bitmap?> LoadImageAsync(string path, string url, bool download) {

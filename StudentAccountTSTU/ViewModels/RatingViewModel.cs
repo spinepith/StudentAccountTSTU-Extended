@@ -13,6 +13,7 @@ using StudentAccountTSTU.Models;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Ratings;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Localization;
 
 using WebAccount.Models;
 
@@ -66,8 +67,6 @@ internal partial class RatingViewModel : ViewModelBase {
     [ObservableProperty]
     private string? _currentUserName;
 
-    [ObservableProperty]
-    private string? _lastUpdated;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(GetDataCommand))]
@@ -80,6 +79,12 @@ internal partial class RatingViewModel : ViewModelBase {
         _webAccount = webAccount;
         _groupName = groupName;
         _parentViewModel = parentViewModel;
+
+        if (LocalizationService.Current is { } localization)
+            localization.PropertyChanged += (_, args) => {
+                if (args.PropertyName == nameof(LocalizationService.Language))
+                    RefreshRatingTitles();
+            };
 
         CurrentGroup = _groupName;
 
@@ -112,8 +117,8 @@ internal partial class RatingViewModel : ViewModelBase {
 
             await SaveRatingSnapshotAsync(ratingData);
 
-            InstituteRating = ConvertToWrappedRating("Рейтинг института", ratingData.Headers, ratingData.Institute);
-            GroupRating = ConvertToWrappedRating("Рейтинг группы", ratingData.Headers, ratingData.Group);
+            InstituteRating = ConvertToWrappedRating("rating.instituteTitle", ratingData.Headers, ratingData.Institute);
+            GroupRating = ConvertToWrappedRating("rating.groupTitle", ratingData.Headers, ratingData.Group);
 
             await UpdateLastModifiedDate(ratingPath);
         }
@@ -155,12 +160,12 @@ internal partial class RatingViewModel : ViewModelBase {
         Chart.UpdateSnapshots(history);
     }
 
-    private RatingTableWrapper? ConvertToWrappedRating(string name, List<string>? headers, List<Rating.Student>? students) {
+    private RatingTableWrapper? ConvertToWrappedRating(string titleKey, List<string>? headers, List<Rating.Student>? students) {
         if (students is null || students.Count == 0)
             return null;
 
         return new RatingTableWrapper {
-            Name = name,
+            Name = LocalizationService.Current?[titleKey] ?? titleKey,
             Headers = headers,
             Students = students.Select(
                 student => new StudentRatingWrapper {
@@ -172,6 +177,13 @@ internal partial class RatingViewModel : ViewModelBase {
                 }
             ).ToList()
         };
+    }
+
+    private void RefreshRatingTitles() {
+        if (InstituteRating is not null)
+            InstituteRating.Name = LocalizationService.Current?["rating.instituteTitle"] ?? "Institute ranking";
+        if (GroupRating is not null)
+            GroupRating.Name = LocalizationService.Current?["rating.groupTitle"] ?? "Group ranking";
     }
 
     private bool CanUpdate() => !IsLoading && IsOnlineMode();
@@ -191,11 +203,11 @@ internal partial class RatingViewModel : ViewModelBase {
             if (InstituteRating is null && GroupRating is null && App.Services?.GetService<OfflinePortalClient>() is { } offlineClient) {
                 var ratingData = await offlineClient.GetRatingAsync(_groupName);
                 if (ratingData is not null) {
-                    InstituteRating = ConvertToWrappedRating("Рейтинг института", ratingData.Headers, ratingData.Institute);
-                    GroupRating = ConvertToWrappedRating("Рейтинг группы", ratingData.Headers, ratingData.Group);
+                    InstituteRating = ConvertToWrappedRating("rating.instituteTitle", ratingData.Headers, ratingData.Institute);
+                    GroupRating = ConvertToWrappedRating("rating.groupTitle", ratingData.Headers, ratingData.Group);
                     var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.RatingForGroup(_groupName));
                     if (savedAt.HasValue)
-                        LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(savedAt.Value.ToLocalTime()) ?? $"UPDATED {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+                        SetLastUpdated(savedAt.Value.ToLocalTime());
                 }
             }
             return;
@@ -215,8 +227,8 @@ internal partial class RatingViewModel : ViewModelBase {
         if (await FileStorage.CheckExistsAsync(path)) {
             var ratingData = await FileStorage.GetAsync<Rating>(path);
             if (ratingData is not null) {
-                InstituteRating = ConvertToWrappedRating("Рейтинг института", ratingData.Headers, ratingData.Institute);
-                GroupRating = ConvertToWrappedRating("Рейтинг группы", ratingData.Headers, ratingData.Group);
+                InstituteRating = ConvertToWrappedRating("rating.instituteTitle", ratingData.Headers, ratingData.Institute);
+                GroupRating = ConvertToWrappedRating("rating.groupTitle", ratingData.Headers, ratingData.Group);
                 await UpdateLastModifiedDate(path);
             }
         }
@@ -225,9 +237,9 @@ internal partial class RatingViewModel : ViewModelBase {
     private async Task UpdateLastModifiedDate(string filePath) {
         var lastModified = await FileStorage.GetLastModifiedAsync(filePath);
         if (lastModified.HasValue)
-            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(lastModified.Value) ?? $"UPDATED {lastModified.Value:dd.MM.yyyy HH:mm}";
+            SetLastUpdated(lastModified.Value);
         else
-            LastUpdated = null;
+            ClearLastUpdated();
     }
 
     [RelayCommand]

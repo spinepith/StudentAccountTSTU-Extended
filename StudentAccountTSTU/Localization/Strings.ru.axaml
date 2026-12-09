@@ -82,6 +82,8 @@
     <x:String x:Key="loc.ru.settings.language">ЯЗЫК</x:String>
     <x:String x:Key="loc.ru.settings.russian">РУССКИЙ</x:String>
     <x:String x:Key="loc.ru.settings.english">АНГЛИЙСКИЙ</x:String>
+    <x:String x:Key="loc.ru.info.description">Программа помогает автоматически получать учебные данные из личного кабинета студента: баллы, расписание, рейтинг и другие сведения.&#xA;&#xA;Она работает так, как если бы вы сами открывали страницы и получали информацию, только делает это за вас.&#xA;&#xA;Программа не взаимодействует напрямую с внутренними системами учебного заведения, поэтому процесс может занимать чуть больше времени.&#xA;&#xA;Всё, что программа собирает, остаётся только на вашем устройстве. Ваши данные никуда не отправляются.</x:String>
+    <x:String x:Key="loc.ru.info.author">Версия {0}&#xA;Разработано студентом группы БВТ231&#xA;Дубенский Василий</x:String>
     <x:String x:Key="loc.ru.settings.blur">ПРОЗРАЧНОЕ ОКНО</x:String>
     <x:String x:Key="loc.ru.settings.update">ПРОВЕРИТЬ ОБНОВЛЕНИЕ</x:String>
     <x:String x:Key="loc.ru.settings.customSchedule">СВОЕ РАСПИСАНИЕ</x:String>

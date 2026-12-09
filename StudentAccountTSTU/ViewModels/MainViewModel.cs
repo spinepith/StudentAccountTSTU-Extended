@@ -76,6 +76,10 @@ internal partial class MainViewModel : ViewModelBase {
                     OnPropertyChanged(nameof(OfflineBannerText));
             };
         }
+        _settings.PropertyChanged += (_, e) => {
+            if (e.PropertyName == nameof(Settings.Language))
+                OnPropertyChanged(nameof(OfflineBannerText));
+        };
 
         CurrentPage = new LoginViewModel(this, _settings, _webAccount);
     }

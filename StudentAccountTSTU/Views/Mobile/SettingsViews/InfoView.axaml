@@ -15,8 +15,7 @@
                 Background="{DynamicResource CardSurfaceBrush}"
                 CornerRadius="28"
                 Padding="4"
-                ClipToBounds="True"
-                IsVisible="{CompiledBinding CurrentPage, Converter={x:Static ObjectConverters.IsNull}}">
+                ClipToBounds="True">
             <Border BorderBrush="White" BorderThickness="2" CornerRadius="24">
                 <Grid RowDefinitions="*, *, *" RowSpacing="8">
 
