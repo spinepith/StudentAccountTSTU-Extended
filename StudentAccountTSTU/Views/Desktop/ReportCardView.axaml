@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:models="using:WebAccount.Models"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Desktop.ReportCardView"
@@ -30,7 +31,7 @@
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    TextAlignment="Center" 
-                                   Text="ЭКЗАМЕНЫ"
+                                   Text="{loc:Translate Key=report.exams}"
                                    TextWrapping="Wrap"
                                    Foreground="{DynamicResource SecondaryTextBrush}"
                                    Margin="8"/>
@@ -41,7 +42,7 @@
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    TextAlignment="Center" 
-                                   Text="ЗАЧЕТЫ"
+                                   Text="{loc:Translate Key=report.tests}"
                                    TextWrapping="Wrap"
                                    Foreground="{DynamicResource SecondaryTextBrush}"/>
 
@@ -64,7 +65,7 @@
                                         <ColumnDefinition Width="Auto" SharedSizeGroup="Col6"/>
                                         <ColumnDefinition Width="Auto" SharedSizeGroup="Col7"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Classes="Label" TextAlignment="Center" Text="Семестр" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Column="0" Classes="Label" TextAlignment="Center" Text="{loc:Translate Key=report.semester}" TextWrapping="Wrap"/>
                                     <TextBlock Grid.Column="1" Classes="Label" TextAlignment="Center" Text="{CompiledBinding ReportCard.Headers[0]}" TextWrapping="Wrap"/>
                                     <TextBlock Grid.Column="2" Classes="Label" TextAlignment="Center" Text="{CompiledBinding ReportCard.Headers[1]}" TextWrapping="Wrap"/>
                                     <TextBlock Grid.Column="3" Classes="Label" TextAlignment="Center" Text="{CompiledBinding ReportCard.Headers[2]}" TextWrapping="Wrap"/>
@@ -141,7 +142,7 @@
                                         <ColumnDefinition Width="Auto" SharedSizeGroup="Col6"/>
                                         <ColumnDefinition Width="Auto" SharedSizeGroup="Col7"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Classes="Label" TextAlignment="Center" Text="Семестр" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Column="0" Classes="Label" TextAlignment="Center" Text="{loc:Translate Key=report.semester}" TextWrapping="Wrap"/>
                                     <TextBlock Grid.Column="1" Classes="Label" TextAlignment="Center" Text="{CompiledBinding ReportCard.Headers[0]}" TextWrapping="Wrap"/>
                                     <TextBlock Grid.Column="2" Classes="Label" TextAlignment="Center" Text="{CompiledBinding ReportCard.Headers[1]}" TextWrapping="Wrap"/>
                                     <TextBlock Grid.Column="3" Classes="Label" TextAlignment="Center" Text="{CompiledBinding ReportCard.Headers[2]}" TextWrapping="Wrap"/>
@@ -202,7 +203,7 @@
                     </ScrollViewer>
                 </Border>
 
-                <Button Grid.ColumnSpan="2" Grid.Row="3" VerticalAlignment="Stretch" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+                <Button Grid.ColumnSpan="2" Grid.Row="3" VerticalAlignment="Stretch" Content="{loc:Translate Key=common.refresh}" Command="{CompiledBinding GetDataCommand}"/>
 
             </Grid>
         </Border>

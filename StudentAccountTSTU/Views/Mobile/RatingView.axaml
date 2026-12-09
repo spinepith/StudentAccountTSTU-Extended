@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:controls="using:StudentAccountTSTU.Controls"
              xmlns:models="using:StudentAccountTSTU.Models"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
@@ -47,7 +48,7 @@
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    TextAlignment="Center"
-                                   Text="РЕЙТИНГ"
+                                   Text="{loc:Translate Key=nav.rating}"
                                    TextWrapping="Wrap"
                                    Foreground="{DynamicResource SecondaryTextBrush}"
                                    IsVisible="{CompiledBinding InstituteRating, Converter={x:Static ObjectConverters.IsNull}}"/>
@@ -64,18 +65,18 @@
                                 <Border Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Padding="10,8" ClipToBounds="True">
                                     <StackPanel Spacing="6">
                                         <UniformGrid Columns="2" ColumnSpacing="4">
-                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsGroupScopeSelected}" Content="ГРУППА"
+                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsGroupScopeSelected}" Content="{loc:Translate Key=rating.group}"
                                                     Command="{CompiledBinding Chart.SelectScopeCommand}" CommandParameter="{x:Static vm:RatingChartScope.Group}"/>
-                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsInstituteScopeSelected}" Content="ИНСТИТУТ"
+                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsInstituteScopeSelected}" Content="{loc:Translate Key=rating.institute}"
                                                     Command="{CompiledBinding Chart.SelectScopeCommand}" CommandParameter="{x:Static vm:RatingChartScope.Institute}"/>
                                         </UniformGrid>
                                         <TextBlock Classes="Value" FontWeight="Bold" HorizontalAlignment="Center" Text="{CompiledBinding Chart.CurrentPlaceText}" IsVisible="{CompiledBinding Chart.CurrentPlaceText, Converter={x:Static ObjectConverters.IsNotNull}}"/>
                                         <UniformGrid Columns="3" ColumnSpacing="4">
-                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsWeekSelected}" Content="НЕДЕЛЯ"
+                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsWeekSelected}" Content="{loc:Translate Key=rating.week}"
                                                     Command="{CompiledBinding Chart.SelectPeriodCommand}" CommandParameter="{x:Static models:RatingPeriod.Week}"/>
-                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsMonthSelected}" Content="МЕСЯЦ"
+                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsMonthSelected}" Content="{loc:Translate Key=rating.month}"
                                                     Command="{CompiledBinding Chart.SelectPeriodCommand}" CommandParameter="{x:Static models:RatingPeriod.Month}"/>
-                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsAllTimeSelected}" Content="ВСЁ"
+                                            <Button Classes="PeriodButton" Classes.Selected="{CompiledBinding Chart.IsAllTimeSelected}" Content="{loc:Translate Key=rating.allTime}"
                                                     Command="{CompiledBinding Chart.SelectPeriodCommand}" CommandParameter="{x:Static models:RatingPeriod.AllTime}"/>
                                         </UniformGrid>
                                         <controls:RatingChartControl Height="140" Points="{CompiledBinding Chart.Points}"/>
@@ -89,7 +90,7 @@
                                             <TextBlock HorizontalAlignment="Center"
                                                         VerticalAlignment="Center"
                                                         TextAlignment="Center"
-                                                        Text="Рейтинг института"
+                                                        Text="{loc:Translate Key=rating.instituteTitle}"
                                                         TextWrapping="Wrap"
                                                         Foreground="{DynamicResource SecondaryTextBrush}"/> 
                                         </Grid>
@@ -128,7 +129,7 @@
                                             <TextBlock HorizontalAlignment="Center"
                                                        VerticalAlignment="Center"
                                                        TextAlignment="Center"
-                                                       Text="Рейтинг группы"
+                                                       Text="{loc:Translate Key=rating.groupTitle}"
                                                        TextWrapping="Wrap"
                                                        Foreground="{DynamicResource SecondaryTextBrush}"/>
                                         </Grid>
@@ -168,7 +169,7 @@
             </Border>
 
             <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
-                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="{loc:Translate Key=common.refresh}" Command="{CompiledBinding GetDataCommand}"/>
             </Border>
 
         </Grid>
@@ -178,7 +179,7 @@
         </Border>
 
         <Border Grid.Row="1" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
-            <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="НАЗАД" Command="{CompiledBinding BackToGroupsCommand}"/>
+            <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="{loc:Translate Key=common.back}" Command="{CompiledBinding BackToGroupsCommand}"/>
         </Border>
 
     </Grid>

@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Mobile.GroupsView"
@@ -35,7 +36,7 @@
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    TextAlignment="Center"
-                                   Text="ГРУППЫ"
+                                   Text="{loc:Translate Key=groups.title}"
                                    TextWrapping="Wrap"
                                    Foreground="{DynamicResource SecondaryTextBrush}"
                                    IsVisible="{CompiledBinding Groups, Converter={x:Static ObjectConverters.IsNull}}"/>
@@ -69,7 +70,7 @@
             </Border>
 
             <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
-                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="{loc:Translate Key=common.refresh}" Command="{CompiledBinding GetDataCommand}"/>
             </Border>
 
         </Grid>

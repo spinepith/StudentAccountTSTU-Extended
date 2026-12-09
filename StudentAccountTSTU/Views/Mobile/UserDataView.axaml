@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="450"
              x:Class="StudentAccountTSTU.Views.Mobile.UserDataView"
@@ -36,7 +37,7 @@
                                         <TextBlock HorizontalAlignment="Center"
                                                     VerticalAlignment="Center"
                                                     TextAlignment="Center"
-                                                    Text="ФОТО"
+                                                    Text="{loc:Translate Key=user.photo}"
                                                     TextWrapping="Wrap"
                                                     Foreground="{DynamicResource SecondaryTextBrush}"/>
                                     </Grid>
@@ -55,7 +56,7 @@
                                         <TextBlock HorizontalAlignment="Center"
                                                     VerticalAlignment="Center"
                                                     TextAlignment="Center"
-                                                    Text="ОСНОВНАЯ ИНФОРМАЦИЯ"
+                                                    Text="{loc:Translate Key=user.generalInfo}"
                                                     TextWrapping="Wrap"
                                                     Foreground="{DynamicResource SecondaryTextBrush}"/>
                                     </Grid>
@@ -109,7 +110,7 @@
                                         <TextBlock HorizontalAlignment="Center"
                                                     VerticalAlignment="Center"
                                                     TextAlignment="Center" 
-                                                    Text="ФИНАНСИРОВАНИЕ"
+                                                    Text="{loc:Translate Key=user.funding}"
                                                     TextWrapping="Wrap"
                                                     Foreground="{DynamicResource SecondaryTextBrush}"/>
                                     </Grid>
@@ -142,7 +143,7 @@
                                         <TextBlock HorizontalAlignment="Center"
                                                 VerticalAlignment="Center"
                                                 TextAlignment="Center" 
-                                                Text="ПРИКАЗЫ"
+                                                Text="{loc:Translate Key=user.orders}"
                                                 TextWrapping="Wrap"
                                                 Foreground="{DynamicResource SecondaryTextBrush}"/>
                                     </Grid>
@@ -216,7 +217,7 @@
             </Border>
 
             <Border Grid.Row="2" Background="{DynamicResource CardSurfaceBrush}" CornerRadius="28" ClipToBounds="True" Padding="4">
-                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="ОБНОВИТЬ" Command="{CompiledBinding GetDataCommand}"/>
+                <Button VerticalAlignment="Stretch" Background="{DynamicResource InnerSurfaceBrush}" CornerRadius="24" Content="{loc:Translate Key=common.refresh}" Command="{CompiledBinding GetDataCommand}"/>
             </Border>
 
         </Grid>
