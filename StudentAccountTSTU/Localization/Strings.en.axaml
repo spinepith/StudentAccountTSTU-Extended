@@ -42,13 +42,6 @@
     <x:String x:Key="loc.en.schedule.resultCount">Lessons found: {0}</x:String>
     <x:String x:Key="loc.en.schedule.noResults">No matches found</x:String>
     <x:String x:Key="loc.en.schedule.week">Week {0}</x:String>
-    <x:String x:Key="loc.en.weekday.monday">Mon</x:String>
-    <x:String x:Key="loc.en.weekday.tuesday">Tue</x:String>
-    <x:String x:Key="loc.en.weekday.wednesday">Wed</x:String>
-    <x:String x:Key="loc.en.weekday.thursday">Thu</x:String>
-    <x:String x:Key="loc.en.weekday.friday">Fri</x:String>
-    <x:String x:Key="loc.en.weekday.saturday">Sat</x:String>
-    <x:String x:Key="loc.en.weekday.sunday">Sun</x:String>
     <x:String x:Key="loc.en.schedule.oddAndEven">ODD AND EVEN WEEKS</x:String>
     <x:String x:Key="loc.en.schedule.oneImage">ONE IMAGE</x:String>
     <x:String x:Key="loc.en.schedule.twoImages">TWO IMAGES</x:String>
