@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 
@@ -136,7 +136,7 @@ internal partial class UserDataViewModel : ViewModelBase {
         UserData = await offlineClient.GetUserDataAsync();
         var savedAt = await offlineClient.GetSavedAtAsync(OfflineCacheSections.UserData);
         if (savedAt.HasValue)
-            LastUpdated = $"ОБНОВЛЕНО {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
+            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(savedAt.Value.ToLocalTime()) ?? $"UPDATED {savedAt.Value.ToLocalTime():dd.MM.yyyy HH:mm}";
     }
 
     private async Task LoadFromCacheAsync() {
@@ -154,7 +154,7 @@ internal partial class UserDataViewModel : ViewModelBase {
     private async Task UpdateLastModifiedDate(string filePath) {
         var lastModified = await FileStorage.GetLastModifiedAsync(filePath);
         if (lastModified.HasValue)
-            LastUpdated = $"ОБНОВЛЕНО {lastModified.Value:dd.MM.yyyy HH:mm}";
+            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(lastModified.Value) ?? $"UPDATED {lastModified.Value:dd.MM.yyyy HH:mm}";
         else
             LastUpdated = null;
     }

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -279,7 +279,7 @@ internal partial class MarksViewModel : ViewModelBase {
     private async Task UpdateLastModifiedDate(string filePath) {
         var lastModified = await FileStorage.GetLastModifiedAsync(filePath);
         if (lastModified.HasValue)
-            LastUpdated = $"ОБНОВЛЕНО {lastModified.Value:dd.MM.yyyy HH:mm}";
+            LastUpdated = StudentAccountTSTU.Services.Localization.LocalizationService.Current?.FormatUpdated(lastModified.Value) ?? $"UPDATED {lastModified.Value:dd.MM.yyyy HH:mm}";
         else
             LastUpdated = null;
     }

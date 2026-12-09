@@ -150,7 +150,7 @@
 
                                     <Grid RowDefinitions="Auto, *" IsVisible="{CompiledBinding ScheduleViewModel.Schedule, Converter={x:Static ObjectConverters.IsNotNull}}">
                                         
-                                        <TextBlock Grid.Row="0" Classes="Label" Text="{CompiledBinding ScheduleViewModel.CurrentWeek}" TextAlignment="Center" TextWrapping="Wrap"/>
+                                        <TextBlock Grid.Row="0" Classes="Label" Text="{CompiledBinding ScheduleViewModel.CurrentWeek, Converter={x:Static loc:WeekdayConverter.Instance}}" TextAlignment="Center" TextWrapping="Wrap"/>
 
                                         <ScrollViewer Grid.Row="1">
                                             <StackPanel Spacing="4" VerticalAlignment="Center">
@@ -176,7 +176,7 @@
                                                                         <DataTemplate>
                                                                             <Border>
                                                                                 <Grid ColumnDefinitions="*, *, 4*, *, *, 2*, *" ColumnSpacing="4">
-                                                                                    <TextBlock Grid.Column="0" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Day}" TextWrapping="Wrap"/>
+                                                                                    <TextBlock Grid.Column="0" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Day, Converter={x:Static loc:WeekdayConverter.Instance}}" TextWrapping="Wrap"/>
                                                                                     <TextBlock Grid.Column="1" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Pair}" TextWrapping="Wrap"/>
                                                                                     <TextBlock Grid.Column="2" Classes="Value" TextAlignment="Center" Text="{CompiledBinding Subject}" TextWrapping="Wrap"/>
                                                                                     <TextBlock Grid.Column="3" Classes="Value" TextAlignment="Center" Text="{CompiledBinding SubGroup}" TextWrapping="Wrap"/>
@@ -207,7 +207,7 @@
 
                                 <ScrollViewer IsVisible="{CompiledBinding ShowHomeCustomImage}">
                                     <StackPanel Spacing="4">
-                                        <TextBlock Classes="Label" Text="{CompiledBinding CurrentWeek}" TextAlignment="Center" TextWrapping="Wrap" IsVisible="{CompiledBinding ShowHomeCustomImageWeek}"/>
+                                        <TextBlock Classes="Label" Text="{CompiledBinding CurrentWeek, Converter={x:Static loc:WeekdayConverter.Instance}}" TextAlignment="Center" TextWrapping="Wrap" IsVisible="{CompiledBinding ShowHomeCustomImageWeek}"/>
                                         <Image Source="{CompiledBinding HomeCustomImage}" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </ScrollViewer>

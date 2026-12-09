@@ -10,6 +10,7 @@ using CommunityToolkit.Mvvm.Input;
 
 using StudentAccountTSTU.Services;
 using StudentAccountTSTU.Services.Storage;
+using StudentAccountTSTU.Services.Localization;
 using StudentAccountTSTU.ViewModels.SettingsViewModels;
 
 using WebAccount.Interfaces;
@@ -79,6 +80,11 @@ internal partial class HomeViewModel : ViewModelBase {
         _webAccount = webAccount;
         _settings = settings;
         _mainViewModel = mainViewModel;
+        if (LocalizationService.Current is { } localization)
+            localization.PropertyChanged += (_, args) => {
+                if (args.PropertyName == nameof(LocalizationService.Language))
+                    OnPropertyChanged(nameof(CurrentWeek));
+            };
 
         _ = InitializeAsync();
     }

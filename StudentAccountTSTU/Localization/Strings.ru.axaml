@@ -42,6 +42,13 @@
     <x:String x:Key="loc.ru.schedule.resultCount">Найдено занятий: {0}</x:String>
     <x:String x:Key="loc.ru.schedule.noResults">Совпадений не найдено</x:String>
     <x:String x:Key="loc.ru.schedule.week">Неделя {0}</x:String>
+    <x:String x:Key="loc.ru.weekday.monday">пн</x:String>
+    <x:String x:Key="loc.ru.weekday.tuesday">вт</x:String>
+    <x:String x:Key="loc.ru.weekday.wednesday">ср</x:String>
+    <x:String x:Key="loc.ru.weekday.thursday">чт</x:String>
+    <x:String x:Key="loc.ru.weekday.friday">пт</x:String>
+    <x:String x:Key="loc.ru.weekday.saturday">сб</x:String>
+    <x:String x:Key="loc.ru.weekday.sunday">вс</x:String>
     <x:String x:Key="loc.ru.schedule.oddAndEven">НЕЧЕТНАЯ И ЧЕТНАЯ НЕДЕЛИ</x:String>
     <x:String x:Key="loc.ru.schedule.oneImage">ОДНО ИЗОБРАЖЕНИЕ</x:String>
     <x:String x:Key="loc.ru.schedule.twoImages">ДВА ИЗОБРАЖЕНИЯ</x:String>
