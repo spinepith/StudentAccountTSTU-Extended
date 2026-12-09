@@ -137,3 +137,7 @@ export function setLocalStorageItem(key, value) {
 export function removeLocalStorageItem(key) {
     localStorage.removeItem(key);
 }
+
+export function reloadPage() {
+    window.location.reload();
+}
