@@ -2,7 +2,7 @@ using System;
 
 namespace StudentAccountTSTU.Services.Updates;
 
-internal enum ReleasePlatform {
+public enum ReleasePlatform {
     Windows,
     MacOS,
     Linux,

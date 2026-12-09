@@ -10,7 +10,7 @@ using StudentAccountTSTU.Models;
 
 namespace StudentAccountTSTU.Services.Updates;
 
-internal sealed class GitHubReleaseClient : IReleaseClient {
+internal sealed class GitHubReleaseClient : IReleaseClient, IDisposable {
     private static readonly Uri ReleasesUri = new("https://api.github.com/repos/spinepith/StudentAccountTSTU-Extended/releases?per_page=30");
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
     private readonly HttpClient _httpClient;
@@ -44,4 +44,6 @@ internal sealed class GitHubReleaseClient : IReleaseClient {
             throw new ReleaseClientException(ReleaseClientError.InvalidResponse, "GitHub returned an invalid release list.", exception);
         }
     }
+
+    public void Dispose() => _httpClient.Dispose();
 }
