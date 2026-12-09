@@ -13,6 +13,7 @@ using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
 
 using StudentAccountTSTU.Services;
+using StudentAccountTSTU.Services.Notes;
 using StudentAccountTSTU.Services.Notifications;
 using StudentAccountTSTU.Services.Offline;
 using StudentAccountTSTU.Services.Ratings;
@@ -47,6 +48,7 @@ namespace StudentAccountTSTU {
             services.AddSingleton<AppModeService>();
             services.AddSingleton<OfflinePortalClient>();
             services.AddSingleton<IRatingHistoryStore, KeyValueRatingHistoryStore>();
+            services.AddSingleton<INotesStore, KeyValueNotesStore>();
             services.AddSingleton<ISnapshotStore, KeyValueSnapshotStore>();
             services.AddSingleton<IReleaseClient>(_ => new GitHubReleaseClient(new HttpClient { Timeout = TimeSpan.FromSeconds(15) }));
             services.AddSingleton<UpdateChecker>();

@@ -65,4 +65,24 @@ public class RatingChartViewModelTests {
         };
         Assert.Equal("0", RatingChartViewModel.ComputeDeltaText(samePoints));
     }
+
+    [Fact]
+    public void SelectScope_SwitchesBetweenGroupAndInstituteRanks() {
+        var now = new DateTimeOffset(2026, 12, 5, 12, 0, 0, TimeSpan.Zero);
+        var vm = new TestableRatingChartViewModel(now);
+
+        vm.UpdateSnapshots(new[] {
+            new RatingSnapshot("ИСТ-41", 5, 25, "82", now.AddDays(-2)),
+            new RatingSnapshot("ИСТ-41", 3, 19, "88", now.AddDays(-1))
+        });
+
+        Assert.True(vm.IsGroupScopeSelected);
+        Assert.Equal("3 место", vm.CurrentPlaceText);
+        Assert.Equal("▲ +2", vm.DeltaText);
+
+        vm.SelectScopeCommand.Execute(RatingChartScope.Institute);
+        Assert.True(vm.IsInstituteScopeSelected);
+        Assert.Equal("19 место", vm.CurrentPlaceText);
+        Assert.Equal("▲ +6", vm.DeltaText);
+    }
 }

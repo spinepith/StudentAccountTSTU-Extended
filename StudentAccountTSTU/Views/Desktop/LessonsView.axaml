@@ -9,6 +9,16 @@
              x:Class="StudentAccountTSTU.Views.Desktop.LessonsView"
              x:DataType="vm:LessonsViewModel">
 
+    <UserControl.Styles>
+        <Style Selector="Button.NoteButton">
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="Button.NoteButton.HasNote">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentColor}"/>
+        </Style>
+    </UserControl.Styles>
+
     <Grid>
 
         <Border Classes.Blurred="{CompiledBinding IsLoading}"
@@ -58,17 +68,41 @@
                             </StackPanel>
                         </Border>
 
-                        <ItemsControl ItemsSource="{CompiledBinding Lessons}">
+                        <ItemsControl ItemsSource="{CompiledBinding LessonItems}">
 
                         <ItemsControl.ItemTemplate>
-                            <DataTemplate DataType="x:String">
-                                <Button MinHeight="64"
-                                        HorizontalAlignment="Stretch"
-                                        VerticalAlignment="Stretch"
-                                        Content="{CompiledBinding .}"
-                                        CornerRadius="24"
-                                        CommandParameter="{CompiledBinding .}"
-                                        Command="{CompiledBinding $parent[UserControl].((vm:LessonsViewModel)DataContext).SelectLessonCommand}"/>
+                            <DataTemplate DataType="vm:LessonListItem">
+                                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="4">
+                                    <Button Grid.Column="0"
+                                            MinHeight="64"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            Content="{CompiledBinding Name}"
+                                            CornerRadius="24"
+                                            CommandParameter="{CompiledBinding Name}"
+                                            Command="{CompiledBinding $parent[UserControl].((vm:LessonsViewModel)DataContext).SelectLessonCommand}"/>
+                                    <Button Grid.Column="1"
+                                            Classes="NoteButton"
+                                            Classes.HasNote="{CompiledBinding HasNote}"
+                                            MinWidth="60"
+                                            MinHeight="64"
+                                            CornerRadius="24"
+                                            ToolTip.Tip="{CompiledBinding NotePreview}"
+                                            IsVisible="{CompiledBinding CanHaveNote}"
+                                            CommandParameter="{CompiledBinding Name}"
+                                            Command="{CompiledBinding $parent[UserControl].((vm:LessonsViewModel)DataContext).OpenNoteCommand}">
+                                        <Grid Width="36" Height="36">
+                                            <TextBlock Text="✎" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <Border Width="9" Height="9" CornerRadius="5"
+                                                    Background="{DynamicResource AccentColor}"
+                                                    BorderBrush="{DynamicResource AppBackgroundBrush}"
+                                                    BorderThickness="1"
+                                                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                    Margin="0,2,2,0"
+                                                    IsVisible="{CompiledBinding HasNote}"/>
+                                        </Grid>
+                                    </Button>
+                                </Grid>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
 
