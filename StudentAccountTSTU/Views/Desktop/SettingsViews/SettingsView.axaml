@@ -144,6 +144,8 @@
                                 </Grid>
                             </Button>
 
+                            <Button Classes="SettingsButton" Content="ПРОВЕРИТЬ ОБНОВЛЕНИЯ" Command="{CompiledBinding Update.CheckForUpdatesCommand}" IsEnabled="{CompiledBinding !Update.IsBusy}"/>
+
                             <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4, 8"/>
 
                             <!-- ВЫХОД -->
