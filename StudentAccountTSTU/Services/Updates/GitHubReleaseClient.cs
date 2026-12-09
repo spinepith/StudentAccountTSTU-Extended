@@ -22,9 +22,25 @@ internal sealed class GitHubReleaseClient : IReleaseClient {
     }
 
     public async Task<IReadOnlyList<GitHubRelease>> GetReleasesAsync(CancellationToken cancellationToken = default) {
-        using var response = await _httpClient.GetAsync(ReleasesUri, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
-        response.EnsureSuccessStatusCode();
-        await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
-        return await JsonSerializer.DeserializeAsync<List<GitHubRelease>>(stream, JsonOptions, cancellationToken) ?? new List<GitHubRelease>();
+        try {
+            using var response = await _httpClient.GetAsync(ReleasesUri, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+            if (response.StatusCode is System.Net.HttpStatusCode.Forbidden or System.Net.HttpStatusCode.TooManyRequests &&
+                response.Headers.TryGetValues("X-RateLimit-Remaining", out var remaining) && remaining.Contains("0"))
+                throw new ReleaseClientException(ReleaseClientError.RateLimited, "GitHub API request limit reached.");
+            if (!response.IsSuccessStatusCode)
+                throw new ReleaseClientException(ReleaseClientError.Http, $"GitHub API returned {(int)response.StatusCode}.");
+
+            await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
+            return await JsonSerializer.DeserializeAsync<List<GitHubRelease>>(stream, JsonOptions, cancellationToken) ?? new List<GitHubRelease>();
+        }
+        catch (TaskCanceledException exception) when (!cancellationToken.IsCancellationRequested) {
+            throw new ReleaseClientException(ReleaseClientError.Timeout, "GitHub API request timed out.", exception);
+        }
+        catch (HttpRequestException exception) {
+            throw new ReleaseClientException(ReleaseClientError.Network, "Could not reach GitHub.", exception);
+        }
+        catch (JsonException exception) {
+            throw new ReleaseClientException(ReleaseClientError.InvalidResponse, "GitHub returned an invalid release list.", exception);
+        }
     }
 }
