@@ -138,6 +138,7 @@
                             </Button>
 
                             <Button Classes="SettingsButton" Content="ПРОВЕРИТЬ ОБНОВЛЕНИЯ" Command="{CompiledBinding Update.CheckForUpdatesCommand}" IsEnabled="{CompiledBinding !Update.IsBusy}"/>
+                            <TextBlock Text="{CompiledBinding Update.StatusMessage}" IsVisible="{CompiledBinding Update.HasStatusMessage}" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center"/>
 
                             <Border Height="2" HorizontalAlignment="Stretch" CornerRadius="8" Background="{DynamicResource InnerSurfaceBrush}" Margin="4, 8"/>
 
