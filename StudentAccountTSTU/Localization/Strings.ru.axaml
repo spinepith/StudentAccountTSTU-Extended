@@ -26,6 +26,10 @@
     <x:String x:Key="loc.ru.home.schedule">РАСПИСАНИЕ</x:String>
     <x:String x:Key="loc.ru.home.marks">БАЛЛЫ</x:String>
     <x:String x:Key="loc.ru.home.greeting">Здравствуйте!</x:String>
+    <x:String x:Key="loc.ru.home.personalDataLoading">ЛИЧНЫЕ ДАННЫЕ&#xA;загрузка</x:String>
+    <x:String x:Key="loc.ru.home.ratingLoading">РЕЙТИНГ&#xA;загрузка</x:String>
+    <x:String x:Key="loc.ru.home.scheduleLoading">РАСПИСАНИЕ&#xA;загрузка</x:String>
+    <x:String x:Key="loc.ru.home.marksLoading">БАЛЛЫ&#xA;загрузка</x:String>
     <x:String x:Key="loc.ru.lessons.title">ДИСЦИПЛИНЫ</x:String>
     <x:String x:Key="loc.ru.lessons.all">Все</x:String>
     <x:String x:Key="loc.ru.lessons.whatsNew">ЧТО НОВОГО</x:String>

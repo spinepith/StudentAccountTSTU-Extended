@@ -26,6 +26,10 @@
     <x:String x:Key="loc.en.home.schedule">SCHEDULE</x:String>
     <x:String x:Key="loc.en.home.marks">GRADES</x:String>
     <x:String x:Key="loc.en.home.greeting">Hello!</x:String>
+    <x:String x:Key="loc.en.home.personalDataLoading">PERSONAL DATA&#xA;loading</x:String>
+    <x:String x:Key="loc.en.home.ratingLoading">RANKING&#xA;loading</x:String>
+    <x:String x:Key="loc.en.home.scheduleLoading">SCHEDULE&#xA;loading</x:String>
+    <x:String x:Key="loc.en.home.marksLoading">GRADES&#xA;loading</x:String>
     <x:String x:Key="loc.en.lessons.title">COURSES</x:String>
     <x:String x:Key="loc.en.lessons.all">All</x:String>
     <x:String x:Key="loc.en.lessons.whatsNew">WHAT'S NEW</x:String>

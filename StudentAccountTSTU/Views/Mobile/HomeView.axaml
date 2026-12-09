@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="using:StudentAccountTSTU.Services.Localization"
              xmlns:lotie="using:Avalonia.Labs.Lottie"
              xmlns:vm="using:StudentAccountTSTU.ViewModels"
              mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="450"
@@ -55,7 +56,7 @@
                             <Panel IsVisible="{CompiledBinding !ShowHomeCustomImage}">
                                 <TextBlock HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
-                                            Text="РАСПИСАНИЕ&#xA;загрузка"
+                                            Text="{loc:Translate Key=home.scheduleLoading}"
                                             TextAlignment="Center"
                                             TextWrapping="Wrap"
                                             IsVisible="{CompiledBinding ScheduleViewModel.Schedule, Converter={x:Static ObjectConverters.IsNull}}"/>
@@ -130,7 +131,7 @@
 
                             <TextBlock HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
-                                        Text="БАЛЛЫ&#xA;загрузка"
+                                        Text="{loc:Translate Key=home.marksLoading}"
                                         TextAlignment="Center"
                                         TextWrapping="Wrap"
                                         IsVisible="{CompiledBinding MarksViewModel.Marks, Converter={x:Static ObjectConverters.IsNull}}"/>
